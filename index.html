@@ -12,7 +12,8 @@
 </select></label></div>
 <div class="grid" id="pictures"></div>
 <div class="row controls"><label><input id="confirm" type="checkbox"> 같은 차량의 같은 문입니다</label>
-<div class="buttons"><button id="undo">점 하나 취소</button><button id="redo">기준점 다시 지정</button></div></div>
+<div class="buttons"><button id="auto">자동 정렬</button><button id="redo">수동으로 지정</button><button id="undo">점 하나 취소</button></div></div>
+<p id="quality" role="status"></p>
 <section><div class="row"><div><small>02 &nbsp; / &nbsp; DETAIL</small><h2 id="status" aria-live="polite">같은 위치 확대</h2></div>
 <div class="buttons"><button id="heat" aria-pressed="false">차이 강조</button><button id="save">기록 저장 ↓</button></div></div>
 <div class="grid" id="details"><figure><canvas id="left" width="640" height="280"></canvas><figcaption>이전 · 위치 보정</figcaption></figure><figure><canvas id="right" width="640" height="280"></canvas><figcaption>이후 · 선택 위치</figcaption></figure></div>
@@ -21,4 +22,4 @@
 </section>
 <details><summary>기준점을 고르는 방법과 한계</summary><p>차문 테두리, 몰딩 끝처럼 두 장에 모두 보이는 고정된 지점을 고르세요. 자국을 둘러싸는 넓은 사각형으로, 두 장 모두 왼쪽 위 → 오른쪽 위 → 오른쪽 아래 → 왼쪽 아래 순서입니다. 배경이나 반사광은 기준점으로 쓰지 마세요.</p>
 <p>네 점으로 한 평면을 가정합니다. 곡면이나 틀린 기준점은 위치 오차를 만듭니다. 주변 윤곽이 어긋나거나 흐림·반사로 가려지면 비교를 보류하세요. 사진의 차이만으로 발생 시점이나 책임을 판단할 수 없습니다. 저장 파일은 사진 없이 좌표와 관찰 내용을 담습니다.</p></details>
-</main><script src="geometry.js"></script><script src="app.js"></script><script src="sample.js"></script></html>
+</main><script src="geometry.js"></script><script src="auto.js"></script><script src="app.js"></script><script src="sample.js"></script></html>

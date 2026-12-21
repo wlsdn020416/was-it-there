@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id);
 const panels=[];
 let box=null,history=[],drag=null,heat=false,serial=0;
+let alignment=null;
 const size=[1162,700];
 for(let i=0;i<2;i++){
   const el=document.createElement("article");
@@ -25,6 +26,7 @@ function clearSelection(){
   box=null;drag=null;heat=false;$("verdict").value="";
 }
 function resetPoints(){
+  alignment=null;
   history=[];clearSelection();
   for(const p of panels)p.points=[];
 }
@@ -53,12 +55,36 @@ function coords(p,e){
   return [((e.clientX-r.left)*size[0]/r.width-f.dx)/f.sw,((e.clientY-r.top)*size[1]/r.height-f.dy)/f.sh];
 }
 function ready(){return $("confirm").checked&&panels.every(p=>p.photo)}
-function matrix(){return ready()?fit(panels[1].points,panels[0].points):null}
+function matrix(){
+  if(!ready())return null;
+  return alignment?.ok?alignment.H:fit(panels[1].points,panels[0].points);
+}
+function autoAlign(){
+  if(!ready())return;
+  const previous=box;
+  resetPoints();
+  alignment=AutoAlign.photos(panels[0].photo,panels[1].photo);
+  if(alignment.ok)box=previous;
+  render();
+}
+function describeAlignment(){
+  if(!ready())return "";
+  if(!alignment)return "수동 정렬 · 두 사진에서 같은 순서로 네 점을 지정합니다.";
+  if(alignment.ok){
+    return "자동 정렬 · 일치점 "+alignment.inliers+"/"+alignment.matches+
+      "개 · 축소본 기준 평균 제곱근 오차 "+alignment.rmse.toFixed(2)+
+      "px. 주변 윤곽이 다르면 수동으로 지정하세요.";
+  }
+  const reasons={few:"공통 특징이 부족합니다",ratio:"사진 가로세로 비율이 다릅니다",
+    cluster:"특징점이 한 곳에 몰렸습니다",inconsistent:"특징점의 이동 방향이 일치하지 않습니다"};
+  return "자동 정렬 보류 · "+reasons[alignment.reason]+". 네 점을 직접 지정하세요.";
+}
 function start(i,e){
   if(!ready()||e.button!==0)return;
   const p=panels[i],xy=coords(p,e);
   if(!inside(xy))return;
-  if(p.points.length<4){
+  if(!alignment?.ok&&p.points.length<4){
+    alignment=null;
     p.points.push(xy);history.push(i);render();
   }else if(i===1&&matrix()){
     clearSelection();drag=xy;p.canvas.setPointerCapture(e.pointerId);render();
@@ -84,7 +110,7 @@ function draw(){
   panels.forEach((p,i)=>{
     const ctx=p.canvas.getContext("2d"),f=p.photo;
     ctx.clearRect(0,0,...size);
-    p.title.textContent=(i?"반납 후":"대여 전")+"  ·  "+(f?p.points.length+"/4":"사진을 선택하세요");
+    p.title.textContent=(i?"반납 후":"대여 전")+"  ·  "+(f?(alignment?.ok?"자동":p.points.length+"/4"):"사진을 선택하세요");
     if(!f)return;
     const pos=([x,y])=>[f.dx+x*f.sw,f.dy+y*f.sh];
     ctx.drawImage(f.canvas,f.dx,f.dy,f.sw,f.sh);
@@ -140,7 +166,10 @@ function details(h){
 }
 function render(){
   draw();
-  const h=matrix(),complete=panels.every(p=>p.points.length===4);
+  const h=matrix(),complete=alignment?.ok||panels.every(p=>p.points.length===4);
+  $("quality").textContent=describeAlignment();
+  $("auto").disabled=$("redo").disabled=!ready();
+  $("auto").setAttribute("aria-pressed",String(!!alignment?.ok));
   const valid=!!(h&&box&&box.every(inside)&&box.every(pt=>inside(project(h,pt))));
   const outside=!!(h&&box&&!valid);
   $("help").textContent=!panels.every(p=>p.photo)?"대여 전과 반납 후 사진을 각각 선택하세요.":
@@ -160,7 +189,8 @@ function render(){
   $("swap").disabled=!panels.every(p=>p.photo);
   if(valid)details(h);
 }
-$("confirm").onchange=()=>{clearSelection();render()};
+$("auto").onclick=autoAlign;
+$("confirm").onchange=()=>{resetPoints();if(ready())autoAlign();else render()};
 $("undo").onclick=()=>{panels[history.pop()].points.pop();clearSelection();render()};
 $("redo").onclick=()=>{resetPoints();render()};
 $("swap").onclick=()=>{
@@ -170,7 +200,8 @@ $("swap").onclick=()=>{
 };
 $("heat").onclick=()=>{heat=!heat;render()};
 $("save").onclick=()=>{
-  const record={version:"0.1",example:$("sample").value,coordinates:"normalized xy, top left",
+  const record={version:"0.2",alignment:alignment?.ok?{mode:"auto",...alignment}:{mode:"manual"},
+    example:$("sample").value,coordinates:"normalized xy, top left",
     photos:panels.map(p=>({dimensions:p.photo.original,sha256:p.photo.sha256||null,points:p.points})),
     after:box,before:box.map(pt=>project(matrix(),pt)),transform:matrix(),
     state:$("details").hidden?"outside":"ready",observation:$("verdict").value};
