@@ -19,7 +19,12 @@ def classify(model, before, after):
     if H is None:
         return {"decision": "deferred"}
     with Image.open(before) as a, Image.open(after) as b:
-        x = np.array([vector(*prepare(a.convert("RGB"), b.convert("RGB"), H))])
+        pair = prepare(a.convert("RGB"), b.convert("RGB"), H)
+    values = vector(*pair)
+    if model.get("features") == "light-v1":
+        from .light import extra
+        values += extra(*pair)
+    x = np.array([values])
     name = model["selected"]
     head = model["heads"][name]
     score = float(predict(head, x)[0])

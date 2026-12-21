@@ -1,4 +1,7 @@
 {
+  "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "resolution": 112,
+  "features": "light-v1",
   "selected": "fusion",
   "heads": {
     "v09": {

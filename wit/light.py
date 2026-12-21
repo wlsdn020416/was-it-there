@@ -76,7 +76,8 @@ def train():
         heads[name] = head
     validation = report(val, heads)
     selected = max(heads, key=lambda k: validation["scores"][k]["f1"])
-    return dict(selected=selected, heads=heads, validation=validation,
+    return dict(revision=old["revision"], resolution=old["resolution"], features="light-v1",
+                selected=selected, heads=heads, validation=validation,
                 train=report(train_rows, heads), augmented=len(augmented))
 
 
