@@ -1,0 +1,93 @@
+{
+  "gate": 0.9,
+  "segmentation": {
+    "frames": 72,
+    "missing": 0,
+    "mean_iou": 0.9643902910666318,
+    "min_iou": 0.9303699254142264,
+    "by_input": {
+      "real": 0.9611246747129295,
+      "swapped": 0.967655907420334
+    }
+  },
+  "results": {
+    "raw": {
+      "identity": {
+        "total": 12,
+        "deferred": 0,
+        "change": 0,
+        "control": 12
+      },
+      "background": {
+        "total": 12,
+        "deferred": 2,
+        "change": 10,
+        "control": 0
+      },
+      "view": {
+        "total": 24,
+        "deferred": 12,
+        "change": 12,
+        "control": 0
+      },
+      "both": {
+        "total": 24,
+        "deferred": 24,
+        "change": 0,
+        "control": 0
+      }
+    },
+    "raw+gate": {
+      "identity": {
+        "total": 12,
+        "deferred": 0,
+        "change": 0,
+        "control": 12
+      },
+      "background": {
+        "total": 12,
+        "deferred": 2,
+        "change": 10,
+        "control": 0
+      },
+      "view": {
+        "total": 24,
+        "deferred": 24,
+        "change": 0,
+        "control": 0
+      },
+      "both": {
+        "total": 24,
+        "deferred": 24,
+        "change": 0,
+        "control": 0
+      }
+    },
+    "cut+gate": {
+      "identity": {
+        "total": 12,
+        "deferred": 0,
+        "change": 0,
+        "control": 12
+      },
+      "background": {
+        "total": 12,
+        "deferred": 0,
+        "change": 12,
+        "control": 0
+      },
+      "view": {
+        "total": 24,
+        "deferred": 24,
+        "change": 0,
+        "control": 0
+      },
+      "both": {
+        "total": 24,
+        "deferred": 24,
+        "change": 0,
+        "control": 0
+      }
+    }
+  }
+}
