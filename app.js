@@ -200,7 +200,7 @@ $("swap").onclick=()=>{
 };
 $("heat").onclick=()=>{heat=!heat;render()};
 $("save").onclick=()=>{
-  const record={version:"0.3",alignment:alignment?.ok?{mode:"auto",...alignment}:{mode:"manual"},
+  const record={version:"0.4",alignment:alignment?.ok?{mode:"auto",...alignment}:{mode:"manual"},
     example:$("sample").value,coordinates:"normalized xy, top left",
     photos:panels.map(p=>({dimensions:p.photo.original,sha256:p.photo.sha256||null,points:p.points})),
     after:box,before:box.map(pt=>project(matrix(),pt)),transform:matrix(),
