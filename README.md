@@ -3,6 +3,8 @@
 
 [사진 두 장으로 배우는 컴퓨터 비전 · 학습 자료 8장](docs/study/README.md) — 정렬부터 DINOv2, 패치 비교, 평가까지 실제 코드와 합성 예제로 따라갑니다.
 
+[Track B v0.12 시점과 배경 변화 벤치마크](docs/12-views.md) — 배경만 바뀌어도 오탐, "정렬 성공"이 배경에 맞춰진 경우 확인
+
 [Track B v0.11 변화 위치 검토와 마스크 평가](docs/11-location.md)
 
 [Track B v0.10 밝기 보정과 새 사진 300쌍 평가](docs/10-light.md)
