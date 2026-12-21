@@ -50,18 +50,23 @@ def letterbox(image):
     return np.ascontiguousarray(np.asarray(canvas, dtype=np.float32).transpose(2, 0, 1)[None] / 255)
 
 
-def segment(image, runner):
+def segment(image, runner, *, include_weak=False):
     output, proto = runner.run(["output0", "output1"], {"images": letterbox(image)})
     if proto.shape != (1, 32, 160, 160) or not np.isfinite(proto).all():
         raise ValueError("분할 마스크 데이터 오류")
     # Validate all candidates first. NMS is per class and descending by score.
     retained = 0
-    for category, score, box, coeff in select(output, limit=8400):
-        if score < np.float32(FLOORS[category]):
+    weak_count = 0
+    for category, score, box, coeff in select(output, confidence=0.20 if include_weak else 0.35, limit=8400):
+        weak = score < np.float32(FLOORS[category])
+        if weak and (not include_weak or weak_count >= 20):
             continue
         mask = decode_mask(proto[0], coeff, box, image.size)
         if mask.any():
             yield category, score, mask
+            if weak:
+                weak_count += 1
+                continue
             retained += 1
             if retained == 20:
                 break
@@ -78,15 +83,20 @@ def add_section(folder, photos, polygons, encode, runner=None):
         image = image.copy()
         image.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
         rgb = np.array(image)
-        items = []
-        for category, score, mask in segment(image, runner):
+        items, weak = [], []
+        for category, score, mask in segment(image, runner, include_weak=len(photos) == 2):
+            if score < np.float32(FLOORS[category]):
+                filename = f"weak-{index}-{len(weak)}.png"
+                Image.fromarray(mask).save(folder / filename)
+                weak.append(dict(class_id=int(category), score=float(score), mask=filename))
+                continue
             filename = f"damage-{index}-{len(items)}.png"
             Image.fromarray(mask).save(folder / filename)
             color = COLORS[category]
             rgb[mask] = rgb[mask] * 0.4 + np.array(color) * 0.6
             items.append(dict(class_id=int(category), score=float(score), mask=filename,
                               pixels=int(mask.sum())))
-        metadata["photos"].append(dict(size=image.size, instances=items, query=polygon))
+        metadata["photos"].append(dict(size=image.size, instances=items, weak=weak, query=polygon))
         view = Image.fromarray(rgb)
         if polygon:
             points = [(round(x*(view.width-1)), round(y*(view.height-1))) for x, y in polygon]

@@ -49,7 +49,7 @@ def run(first, last, info, root, extractor=extract, *, damage=None):
     positional, nearest = change_maps(*extractor(first, last))
     maps = {"ssim": ssim, "dinov2": positional, "patchcore": nearest}
     scores = {key: top_score(grid) for key, grid in maps.items()}
-    metrics = dict(info, version="0.4", model=MODEL, revision=REVISION, layer="mean4",
+    metrics = dict(info, version="0.5", model=MODEL, revision=REVISION, layer="mean4",
                    input_size=SIDE, aggregation="top5pct_mean_ceil", scores=scores)
     root.mkdir(parents=True, exist_ok=True)
     folder = Path(tempfile.mkdtemp(prefix="wit-", dir=root))
@@ -64,7 +64,7 @@ body{{max-width:1100px;margin:5vh auto;padding:0 5%;font:16px/1.6 system-ui;colo
 main,section{{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}}section{{grid-template-columns:1fr 1fr;max-width:700px}}
 figure{{margin:0;background:white;padding:12px;border:1px solid #d8dfdb;border-radius:14px}}img{{width:100%;display:block;border-radius:8px}}
 figcaption{{margin:6px 0;font-weight:650}}small{{color:#12685d}}@media(max-width:640px){{main{{grid-template-columns:1fr}}}}
-</style><small>Was It There? &nbsp; / &nbsp; 0.4</small><h1>{title}</h1>
+</style><small>Was It There? &nbsp; / &nbsp; 0.5</small><h1>{title}</h1>
 <p>정렬한 두 영역을 각각 518 × 518로 맞췄습니다. 실제 길이나 손상 발생 시점을 추정하지 않습니다.</p>
 <section><figure><img alt="이전" src="{image_url(first)}"><figcaption>이전</figcaption></figure>
 <figure><img alt="이후" src="{image_url(last)}"><figcaption>이후</figcaption></figure></section>
@@ -80,7 +80,9 @@ figcaption{{margin:6px 0;font-weight:650}}small{{color:#12685d}}@media(max-width
 <small>이 HTML에는 선택한 사진 영역이 포함됩니다. 공유 전 확인하세요.</small></html>"""
     if damage is not None:
         from .damage import add_section
+        from .fusion import summarize
         html = html.replace("</html>", add_section(folder, *damage, image_url) + "</html>")
+        html = html.replace("</h1>", "</h1>" + summarize(folder, info, first, last, maps), 1)
     path = folder / "report.html"
     path.write_text(html, encoding="utf-8")
     return path
@@ -99,7 +101,7 @@ def single_photo(path, root):
 <title>Was It There? · 파손 후보</title><style>
 body{max-width:880px;margin:5vh auto;padding:0 5%;font:16px/1.7 system-ui;color:#123934;background:#f6f6f1}
 figure{margin:0;padding:16px;background:white;border-radius:18px}img{width:100%;border-radius:10px}
-figcaption{font-weight:bold}small{color:#166a5b}</style><small>Was It There? · 0.4</small>"""
+figcaption{font-weight:bold}small{color:#166a5b}</style><small>Was It There? · 0.5</small>"""
                       + section + "</html>", encoding="utf-8")
     return report
 

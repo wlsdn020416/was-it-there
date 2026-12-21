@@ -103,7 +103,11 @@ def test_full_photo_is_opt_in(tmp_path, monkeypatch):
     plain = run(*data, tmp_path, extractor=extract)
     assert not calls and not (plain.parent / "damage.json").exists()
     combined = run(*data, tmp_path, extractor=extract, damage=views)
+    assert not (plain.parent / "fusion.json").exists()
+    fusion = json.loads((combined.parent / "fusion.json").read_text(encoding="utf-8"))
+    assert fusion["decision"] == "uncertain" and fusion["visibility"] == "unchecked"
     single = single_photo(a, tmp_path)
+    assert not (single.parent / "fusion.json").exists()
     assert len(calls) == 2
     for path, count in [(plain, 5), (combined, 7), (single, 1)]:
         assert path.read_text(encoding="utf-8").count("data:image/png") == count
