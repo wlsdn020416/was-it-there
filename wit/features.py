@@ -38,5 +38,5 @@ def extract(before, after):
         states = model(pixel_values=torch.from_numpy(pixels).permute(0, 3, 1, 2),
                        output_hidden_states=True).hidden_states
         tokens = torch.stack([model.layernorm(layer) for layer in states[-4:]]).mean(0)
-        grid = SIDE // model.config.patch_size
+        grid = before.shape[0] // model.config.patch_size
         return tokens[:, 1:].reshape(2, grid, grid, -1).numpy()
