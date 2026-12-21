@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#172e2b;font:15px/1.55 system-ui,"Malgun Gothic",sans-serif}
+header,.row,.buttons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:16px max(4%,(100% - 1140px)/2);border-bottom:1px solid #d5ddd6;background:white}
+strong{font-size:21px;letter-spacing:-1px}span,small{color:#096e5c}small{font-size:12px;font-weight:700;letter-spacing:1px}
+main{width:92%;max-width:1140px;margin:30px auto}h1,h2{letter-spacing:-1.2px;margin:2px 0;font-size:clamp(26px,4vw,38px)}h2{font-size:23px}
+button,select,.pick{font:inherit;font-size:14px;color:inherit;border:1px solid #ccd6cd;border-radius:9px;background:white;padding:8px 13px;cursor:pointer}
+button:hover,.pick:hover,select:hover{border-color:#08705b}button:disabled{opacity:.45;cursor:default}#save,button[aria-pressed=true],.pick{background:#096653;color:white;border-color:transparent}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0}
+article,figure{margin:0;overflow:hidden;background:white;border:1px solid #dce1da;border-radius:15px}
+article .row{padding:10px 14px}canvas{display:block;width:100%}article canvas{aspect-ratio:1.66;background:#e4e8e3;cursor:crosshair;touch-action:none}
+.pick{padding:5px 11px;font-size:13px}.pick:focus-within{outline:3px solid #eab731}input[type=file]{width:1px;height:1px;position:absolute;opacity:0}
+p{color:#425852;margin:12px 0}input{accent-color:#096653}section{margin:22px 0;border-top:1px solid #cdd7d0;padding-top:22px}
+figure{position:relative}figcaption{position:absolute;top:10px;left:10px;color:white;background:#142e2bd9;font-size:12px;border-radius:6px;padding:4px 9px}
+details{border-top:1px solid #ccd6cd;padding:15px 0}summary{cursor:pointer}#help{font-weight:600}#help.error{color:#a13420}
+[hidden]{display:none!important}@media(max-width:680px){.grid{grid-template-columns:1fr;gap:10px}header small{font-size:10px}main{margin:18px auto}.buttons{gap:6px}button{font-size:13px;padding:7px 9px}}
