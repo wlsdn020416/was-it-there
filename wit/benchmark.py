@@ -86,7 +86,7 @@ def alignment(image):
     return errors
 
 
-def main():
+def dataset():
     path = Path("outputs/test-jijo.zip")
     path.parent.mkdir(exist_ok=True)
     if path.exists():
@@ -98,9 +98,13 @@ def main():
         raise ValueError("Unexpected dataset SHA256")
     if not path.exists():
         path.write_bytes(raw)
+    return ZipFile(io.BytesIO(raw))
+
+
+def main():
     totals = np.zeros((2, 3), dtype=int)
     rows = {}
-    with ZipFile(io.BytesIO(raw)) as archive:
+    with dataset() as archive:
         data = json.loads(archive.read("_annotations.coco.json"))
         for record in data["images"]:
             image = Image.open(io.BytesIO(archive.read(record["file_name"]))).convert("RGB")
@@ -115,7 +119,7 @@ def main():
     result = dict(images=len(rows), dent=totals[0].tolist(), scratch=totals[1].tolist(),
                   alignment=summary)
     print(json.dumps(result, indent=2))
-    path.with_name("benchmark.json").write_text(json.dumps(dict(**result, errors=rows), indent=2))
+    Path("outputs/benchmark.json").write_text(json.dumps(dict(**result, errors=rows), indent=2))
 
 
 if __name__ == "__main__":
