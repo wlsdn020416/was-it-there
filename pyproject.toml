@@ -1,0 +1,15 @@
+[project]
+name = "was-it-there"
+version = "0.3.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2",
+    "pillow>=11",
+    "scikit-image>=0.26",
+    "torch>=2.6",
+    "transformers>=5,<6",
+    "huggingface-hub>=1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
