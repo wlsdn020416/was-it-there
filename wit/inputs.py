@@ -30,7 +30,7 @@ def array(value, shape):
 
 def inputs(path, before, after, *, include_photos=False):
     record = json.loads(Path(path).read_text(encoding="utf-8-sig"))
-    if record.get("version") not in ("0.1", "0.2", "0.3", "0.4") or record.get("state") != "ready":
+    if record.get("version") not in ("0.1", "0.2", "0.3", "0.4", "0.5") or record.get("state") != "ready":
         raise ValueError("비교 가능한 상태에서 저장한 JSON을 선택하세요.")
     if record.get("example") != "real":
         raise ValueError("내 사진으로 저장한 기록이 필요합니다. 합성 시험은 --demo를 사용하세요.")
@@ -67,5 +67,9 @@ def inputs(path, before, after, *, include_photos=False):
         "after": box.tolist(), "transform": H.ravel()[:8].tolist(),
     }
     if include_photos:
+        visibility = record.get("visibility") if record["version"] == "0.5" else None
+        if record.get("observation") == "비교하기 어려워요":
+            visibility = "obscured"
+        pair[2]["visibility"] = visibility if visibility in ("clear", "obscured", "misaligned") else "unchecked"
         return pair, ([first, last], [points.tolist(), box.tolist()])
     return pair

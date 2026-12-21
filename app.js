@@ -23,7 +23,7 @@ function photo(canvas,original){
     dx:(size[0]-w*scale)/2,dy:(size[1]-h*scale)/2,sw:w*scale,sh:h*scale};
 }
 function clearSelection(){
-  box=null;drag=null;heat=false;$("verdict").value="";
+  box=null;drag=null;heat=false;$("verdict").value="";$("visibility").value="unchecked";
 }
 function resetPoints(){
   alignment=null;
@@ -182,7 +182,7 @@ function render(){
   $("hint").textContent=valid?"빗금은 사진 밖입니다. 주황색 강조는 RGB 차이이며 반사와 그림자도 포함합니다.":
     outside?"선택 범위 전체가 두 사진에 있어야 합니다. 다른 사진을 선택하거나 영역을 다시 지정하세요.":"기준점 네 곳과 자국을 지정하면 두 사진을 같은 배율로 보여줍니다.";
   $("details").hidden=!valid;
-  $("heat").disabled=$("verdict").disabled=!valid;
+  $("heat").disabled=$("verdict").disabled=$("visibility").disabled=!valid;
   $("save").disabled=!valid&&!outside;
   $("heat").setAttribute("aria-pressed",String(heat));
   $("undo").disabled=!history.length;
@@ -200,7 +200,8 @@ $("swap").onclick=()=>{
 };
 $("heat").onclick=()=>{heat=!heat;render()};
 $("save").onclick=()=>{
-  const record={version:"0.4",alignment:alignment?.ok?{mode:"auto",...alignment}:{mode:"manual"},
+  const record={version:"0.5",visibility:$("visibility").value,
+    alignment:alignment?.ok?{mode:"auto",...alignment}:{mode:"manual"},
     example:$("sample").value,coordinates:"normalized xy, top left",
     photos:panels.map(p=>({dimensions:p.photo.original,sha256:p.photo.sha256||null,points:p.points})),
     after:box,before:box.map(pt=>project(matrix(),pt)),transform:matrix(),

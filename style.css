@@ -13,3 +13,6 @@ p{color:#425852;margin:12px 0}input{accent-color:#096653}section{margin:22px 0;b
 figure{position:relative}figcaption{position:absolute;top:10px;left:10px;color:white;background:#142e2bd9;font-size:12px;border-radius:6px;padding:4px 9px}
 details{border-top:1px solid #ccd6cd;padding:15px 0}summary{cursor:pointer}#help{font-weight:600}#help.error{color:#a13420}
 [hidden]{display:none!important}@media(max-width:680px){.grid{grid-template-columns:1fr;gap:10px}header small{font-size:10px}main{margin:18px auto}.buttons{gap:6px}button{font-size:13px;padding:7px 9px}}
+.visibility{background:#e6f0eb;padding:14px 16px;border-radius:12px;margin:12px 0}
+.visibility select{max-width:100%}
+.visibility p{font-size:14px;margin:6px 0 0}
