@@ -25,8 +25,8 @@ def images(z):
         yield row["id"], digest, pic, boxes
 
 
-def build():
-    OUT.mkdir(parents=True, exist_ok=True)
+def build(root=OUT, *, exclude=()):
+    root.mkdir(parents=True, exist_ok=True)
     path = Path("outputs/jijo-valid.zip")
     if not path.exists():
         with urlopen(URL.replace("test.zip", "valid.zip"), timeout=60) as response:
@@ -37,7 +37,11 @@ def build():
         seen = {digest for _, digest, _, _ in images(old)}
     rows, skipped = [], []
     with ZipFile(path) as archive:
+        if exclude:
+            seen.update(d for k, d, _, _ in images(archive) if k in exclude)
         for key, digest, pic, boxes in images(archive):
+            if key in exclude:
+                continue
             if digest in seen:
                 skipped.append([key, "duplicate"])
                 continue
@@ -47,7 +51,7 @@ def build():
                 skipped.append([key, str(error)])
                 continue
             seen.add(digest)
-            folder = OUT / str(key)
+            folder = root / str(key)
             folder.mkdir(exist_ok=True)
             pic.save(folder / "before.png")
             group = []
@@ -58,7 +62,7 @@ def build():
                     image.save(folder / after)
                     group.append(dict(source_id=key, condition=name, label=label,
                                       before=f"{key}/before.png", after=f"{key}/{after}"))
-            paths = [dict(before=(OUT/r["before"]).resolve(), after=(OUT/r["after"]).resolve())
+            paths = [dict(before=(root/r["before"]).resolve(), after=(root/r["after"]).resolve())
                      for r in group]
             for r, H in zip(group, align(paths), strict=True):
                 rows.append(dict(**r, H=H))
@@ -66,7 +70,7 @@ def build():
                 break
     if len(rows) != 300:
         raise ValueError("Insufficient test groups")
-    (OUT/"pairs.json").write_text(json.dumps(dict(rows=rows, skipped=skipped)))
+    (root/"pairs.json").write_text(json.dumps(dict(rows=rows, skipped=skipped)))
     print(len(rows), skipped)
 
 

@@ -1,0 +1,50 @@
+﻿<!doctype html><html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Was It There? · 위치 검토</title>
+<style>
+body{background:#f5f6f1;color:#163c37;font:16px/1.6 system-ui;margin:4vh auto;padding:0 4%;max-width:1280px}
+header,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #bbcfc6}
+h1{font-size:clamp(22px,3vw,34px)}small{letter-spacing:.13em;color:#137363}
+button,select{font:inherit;padding:8px 12px;background:white;border:1px solid #acc3b8;border-radius:9px;color:inherit}
+button{cursor:pointer}button:hover{background:#e1f6ec}
+nav{margin:20px 0}#facts{font-weight:600;margin:16px 0}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr));gap:14px}
+figure{background:white;padding:12px;border-radius:12px;margin:0;border:1px solid #d5e0d9}
+img{display:block;width:100%;border-radius:6px}figcaption{font-weight:600;padding-bottom:8px}
+p{font-size:14px;color:#536c64}a{color:#09634f}
+</style>
+<header><h1>변화 위치 검토</h1><small>WAS IT THERE?　/　0.11</small></header>
+<nav><select id="filter" aria-label="사례 필터"><option>전체</option><option>합성 자국</option><option>대조군</option><option>IoU 0.5 미만</option><option>대조군 오표시</option><option>정렬 보류</option></select>
+<button id="prev">← 이전</button><button id="next">다음 →</button><span id="count"></span></nav>
+<div id="facts" aria-live="polite"></div>
+<main></main>
+<p>주황 윤곽은 변화 후보, 민트색 박스는 후보 범위입니다. 열지도는 두 영상의 밝기 차이를 보여줍니다. 반사광이나 배경도 강조될 수 있습니다. 사진을 누르면 원본 크기로 열립니다.</p>
+<p>변화 위치만으로 파손 여부나 발생 시점을 확정할 수 없습니다. 이 폴더에는 사진이 포함되어 있습니다.</p>
+<script>
+const rows=/*DATA*/;
+const el=id=>document.getElementById(id), grid=document.querySelector("main");
+const names={original:"기본","brightness0.6":"밝기 0.6배","brightness1.4":"밝기 1.4배",rot0_zoom1_15_dx0:"확대",rot10_zoom1_dx0:"회전 10°","rot0_zoom1.15_dx0":"확대 1.15배"};
+let list=rows, i=0;
+function show(){
+ grid.replaceChildren();
+ const r=list[i];
+ el("count").textContent=list.length?(i+1)+" / "+list.length:"";
+ el("prev").disabled=el("next").disabled=list.length<2;
+ if(!r){el("facts").textContent="해당 사례가 없습니다.";return}
+ const status=r.decision==="deferred"?"정렬 보류":r.decision==="control"?"변화 미감지":r.pixels?"변화 후보 "+r.boxes.length+"곳":"변화 감지 · 위치 미확정";
+ el("facts").textContent=[r.label?"사진 "+r.source+" · "+names[r.condition]:null,r.label?(r.label==="scratch"?"합성 자국":"대조군"):null,status,r.iou!=null?"IoU "+r.iou.toFixed(3):null].filter(Boolean).join("　/　");
+ function panel(key,title){
+ const fig=document.createElement("figure"), a=document.createElement("a"), img=new Image(), cap=document.createElement("figcaption");
+ img.src=a.href=r.folder+"/"+key+".png";img.alt=cap.textContent=title;
+ a.target="_blank";a.append(img);fig.append(cap,a);grid.append(fig);
+ }
+ panel("before","전 사진");panel("after","후 사진");
+ if(r.decision!=="deferred"){panel("overlay","변화 후보");panel("heat","밝기 보정 후 차이");panel("mask","예측 마스크")}
+ if(r.label==="scratch")panel("truth","합성 정답 마스크");
+}
+el("filter").hidden=!rows[0].label;
+el("filter").onchange=()=>{list=rows.filter(r=>[true,r.label==="scratch",r.label==="control",r.iou!=null&&r.iou<.5,r.label==="control"&&r.pixels>0,r.decision==="deferred"][el("filter").selectedIndex]);i=0;show()};
+el("next").onclick=()=>{i=(i+1)%list.length;show()};
+el("prev").onclick=()=>{i=(i+list.length-1)%list.length;show()};show();
+</script></html>

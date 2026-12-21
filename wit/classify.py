@@ -16,6 +16,10 @@ def classify(model, before, after):
     if model["revision"] != REVISION or model["resolution"] != RES:
         raise ValueError("Model and feature configuration do not match")
     H, = align([{"before": before.resolve(), "after": after.resolve()}])
+    return aligned_score(model, before, after, H)
+
+
+def aligned_score(model, before, after, H):
     if H is None:
         return {"decision": "deferred"}
     with Image.open(before) as a, Image.open(after) as b:
