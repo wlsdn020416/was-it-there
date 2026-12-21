@@ -28,9 +28,9 @@ def array(value, shape):
     return data
 
 
-def inputs(path, before, after):
+def inputs(path, before, after, *, include_photos=False):
     record = json.loads(Path(path).read_text(encoding="utf-8-sig"))
-    if record.get("version") not in ("0.1", "0.2", "0.3") or record.get("state") != "ready":
+    if record.get("version") not in ("0.1", "0.2", "0.3", "0.4") or record.get("state") != "ready":
         raise ValueError("비교 가능한 상태에서 저장한 JSON을 선택하세요.")
     if record.get("example") != "real":
         raise ValueError("내 사진으로 저장한 기록이 필요합니다. 합성 시험은 --demo를 사용하세요.")
@@ -62,7 +62,10 @@ def inputs(path, before, after):
         return np.asarray(img.transform((SIDE, SIDE), Image.Transform.PERSPECTIVE,
                                         coeff, resample=Image.Resampling.BILINEAR))
 
-    return warp(first, H), warp(last, np.eye(3)), {
+    pair = warp(first, H), warp(last, np.eye(3)), {
         "source": "photo", "sha256": [a["sha256"], b["sha256"]],
         "after": box.tolist(), "transform": H.ravel()[:8].tolist(),
     }
+    if include_photos:
+        return pair, ([first, last], [points.tolist(), box.tolist()])
+    return pair
