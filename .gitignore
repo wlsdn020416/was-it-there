@@ -1,0 +1,12 @@
+.orchestra/
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+data/
+outputs/
+*.jpg
+*.jpeg
+*.heic
+*.png
+*.mp4
