@@ -365,6 +365,7 @@ function renderResult() {
     : side.status === "held"
       ? `비교를 보류했어요. ${side.message} 반납 사진의 후보는 참고로만 보여드려요.`
       : side.message;
+  if (analysis?.dropped_outside_vehicle) banner.textContent += ` 차량 밖에서 나온 후보 ${analysis.dropped_outside_vehicle}개는 제외했어요.`;
   $("result-caption").textContent = side.status === "done"
     ? "반납 사진 · 후보를 누르거나, 비교하고 싶은 곳을 직접 누르세요"
     : "반납 사진 · 비교 보류 중이라 위치 비교는 할 수 없어요";

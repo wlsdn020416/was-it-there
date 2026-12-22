@@ -22,6 +22,16 @@
 | Codex | 부품 분할 후보 `Majorburn/yolov11-carparts-seg` 시험 (완료, `63d4391`, 2단계 후보로 보류) | `wit/parts.py`, `tests/test_parts.py`, `docs/14-parts.md`, `experiments/v14/` |
 | Claude Code | 기획 0.2, 핸드오프, README | `docs/01-prd.md`, `docs/archive/`, `docs/HANDOFF.md`, `README.md` |
 
+### 12/22 진행 결과
+
+| 항목 | 상태 | 위치 |
+|---|---|---|
+| 결과 JSON 형식 v1 | 완료 | [05-api.md](05-api.md) |
+| 4면 차량 분리 시험 | 완료. 전·후·좌·우 48/48 검출, IoU 0.956–0.966. 전면·후면 후보 6건은 파손 없는 사진이라 오탐 가능성이 높음(바닥 2건, 앞유리 2건) | [reports/15-four-sides.md](reports/15-four-sides.md) |
+| 분석 서버 | CPU에서 동작 확인(한 쌍 약 28초). GPU 서버 배포 전. 메모리 상한 0.1과 차량 밖 후보 제외를 Codex가 반영 중 | `server/`, `uv run --frozen uvicorn server.main:app --workers 1 --port 8000` |
+| 모바일 웹앱 | 1차 완료. 4면 촬영·결과·비교·요약·오프라인 시연을 가짜 서버, 실제 서버, 시연 데이터로 확인. 휴대폰 카메라 가이드는 HTTPS가 필요해 아직 미확인 | `web/`, `cd web; python -m http.server 8765` |
+| 오프라인 시연 데이터 | Carvana 1대로 정상·보류 2세트. 사진은 재배포 불가라 커밋하지 않음(`python -m server.demo`로 재생성) | `web/demo/` |
+
 다음 순서는 01-prd.md §15 일정을 따른다: 길거리 실차 첫 촬영과 기존 모델 확인, 서버 추론 API와 위치 맞추기(12/23) → 모바일 촬영 화면과 실루엣 가이드(12/24) → 결과·비교 화면과 오프라인 모드(12/25) → 웹앱으로 실차 재촬영과 결과표(12/26) → 발표 자료(12/27).
 
 ---
