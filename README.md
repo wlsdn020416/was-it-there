@@ -50,7 +50,7 @@ flowchart LR
 
 ```text
 was-it-there/
-├── web/            브라우저 앱 (1단계 모바일 웹앱으로 발전 중)
+├── web/            1단계 모바일 웹앱 (legacy/: v0.5 자국 비교 앱)
 ├── wit/            Python 분석 파이프라인과 실험 코드
 ├── tests/          Python(pytest)·JavaScript(node --test) 테스트
 ├── scripts/        Windows용 실행 파일 (.cmd)
@@ -81,7 +81,11 @@ uv run --frozen python -m pytest -q
 node --test tests/geometry.test.js tests/auto.test.js
 ```
 
-- 브라우저 앱: 저장소를 내려받아 `web/index.html`을 Chrome에서 열면 합성 예제로 시작한다.
+- 모바일 웹앱: `web/`을 정적 서버로 띄우고 휴대폰이나 브라우저로 연다. 분석 서버 주소는 첫 화면의 ‘분석 서버 설정’ 또는 `?server=` 주소 파라미터로 넣는다. 서버가 없으면 ‘오프라인 시연 보기’를 쓴다.
+  ```powershell
+  cd web; python -m http.server 8765   # http://127.0.0.1:8765
+  ```
+- 기존 자국 비교 앱(v0.5): `web/legacy/index.html`
 - 기존 분석 도구(SSIM·DINOv2 비교, 손상 후보 보고서): [docs/usage.md](docs/usage.md)
 - 첫 실행 때 모델 가중치(DINOv2, Mask2Former, CarDD YOLOv8)를 Hugging Face에서 내려받는다.
 

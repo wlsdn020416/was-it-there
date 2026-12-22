@@ -1,38 +1,152 @@
 <!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob: data:; connect-src 'none'">
-<title>Was It There? · 차량 사진 비교</title>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b34">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; media-src 'self' blob:">
+<title>Was It There? · 이거 원래 있었나?</title>
 <link rel="stylesheet" href="style.css">
-<header><strong><span>◩</span> Was It There?</strong><small>● &nbsp; 로컬 처리 · 외부 전송 없음</small></header>
-<main>
-<div class="row"><div><small>01 &nbsp; / &nbsp; PHOTO PAIR</small><h1>이거 원래 있었나?</h1></div>
-<div class="buttons"><button id="swap">⇄ 순서 바꾸기</button><button id="reset">초기화</button></div></div>
-<div class="row"><p id="help" role="status"></p><label>합성 예제 <select id="sample">
-<option value="new">새 자국</option><option value="same">기존 자국</option><option value="blank">변화 없음</option><option value="outside">이전 사진 밖</option><option value="real" disabled>내 사진</option>
-</select></label></div>
-<div class="grid" id="pictures"></div>
-<div class="row controls"><label><input id="confirm" type="checkbox"> 같은 차량의 같은 문입니다</label>
-<div class="buttons"><button id="auto">자동 정렬</button><button id="redo">수동으로 지정</button><button id="undo">점 하나 취소</button></div></div>
-<p id="quality" role="status"></p>
-<section><div class="row"><div><small>02 &nbsp; / &nbsp; DETAIL</small><h2 id="status" aria-live="polite">같은 위치 확대</h2></div>
-<div class="buttons"><button id="heat" aria-pressed="false">차이 강조</button><button id="save">기록 저장 ↓</button></div></div>
-<div class="grid" id="details"><figure><canvas id="left" width="640" height="280"></canvas><figcaption>이전 · 위치 보정</figcaption></figure><figure><canvas id="right" width="640" height="280"></canvas><figcaption>이후 · 선택 위치</figcaption></figure></div>
-<p id="hint"></p>
-<div class="visibility">
-<label>두 사진의 비교 조건
-<select id="visibility">
-<option value="unchecked">아직 확인하지 않음</option>
-<option value="clear">같은 위치가 양쪽 모두 선명함</option>
-<option value="obscured">반사·흐림·가림이 있음</option>
-<option value="misaligned">주변 윤곽이 맞지 않음</option>
-</select></label>
-<p>주변 윤곽과 가림을 먼저 확인하세요. 선명함을 확인한 기록만 CompareDamage.cmd에서 결합 판정을 시도합니다.</p>
+</head>
+<body>
+<header class="bar">
+  <button class="ghost" id="back" aria-label="뒤로" hidden>←</button>
+  <strong>Was It There?</strong>
+  <span class="mode" id="mode-badge" hidden></span>
+</header>
+
+<!-- 시작 -->
+<main id="home" class="screen">
+  <section class="hero">
+    <p class="eyebrow">렌터카 반납 전 셀프 점검</p>
+    <h1>이거 원래 있었나?</h1>
+    <p>대여 전과 반납 후, 차량 네 면을 같은 구도로 찍으면 손상 후보와 <b>같은 위치</b>를 나란히 보여드려요. 판단은 직접 하세요.</p>
+  </section>
+  <div class="stack">
+    <button class="primary big" id="start-live">사진 찍고 비교하기</button>
+    <button class="big" id="start-demo">오프라인 시연 보기</button>
+  </div>
+  <details class="panel" id="server-panel">
+    <summary>분석 서버 설정</summary>
+    <label class="field">서버 주소
+      <input id="server-url" type="url" inputmode="url" placeholder="https://….trycloudflare.com" autocomplete="off">
+    </label>
+    <div class="row">
+      <button id="server-check">연결 확인</button>
+      <span id="server-status" role="status"></span>
+    </div>
+  </details>
+  <p class="note">사진은 분석을 위해 서버로 전송되고, 서버는 처리 후 사진을 저장하지 않아요. 점수는 손상 확률이 아니며, 새 손상인지 기존 손상인지는 이용자가 확인해야 해요.</p>
+</main>
+
+<!-- 시연 세트 선택 -->
+<main id="demo-pick" class="screen" hidden>
+  <h2>시연 세트</h2>
+  <p class="note" id="demo-note"></p>
+  <div class="stack" id="demo-sets"></div>
+</main>
+
+<!-- 촬영 -->
+<main id="capture" class="screen" hidden>
+  <nav class="tabs" id="side-tabs" role="tablist" aria-label="차량 방향"></nav>
+  <p class="hint" id="side-hint"></p>
+  <div class="slots">
+    <article class="slot" data-slot="before">
+      <h3>대여 전</h3>
+      <div class="thumb" id="thumb-before"></div>
+      <div class="row">
+        <button class="camera-btn" data-slot="before">카메라</button>
+        <label class="file-btn">앨범<input type="file" accept="image/*" data-slot="before"></label>
+      </div>
+    </article>
+    <article class="slot" data-slot="after">
+      <h3>반납 후</h3>
+      <div class="thumb" id="thumb-after"></div>
+      <div class="row">
+        <button class="camera-btn" data-slot="after">카메라</button>
+        <label class="file-btn">앨범<input type="file" accept="image/*" data-slot="after"></label>
+      </div>
+    </article>
+  </div>
+  <p class="status-line" id="side-status" role="status" aria-live="polite"></p>
+  <div class="stack">
+    <button class="primary" id="open-result" disabled>결과 보기</button>
+    <button id="retry" hidden>다시 분석</button>
+    <button id="open-summary">차량 요약</button>
+  </div>
+</main>
+
+<!-- 카메라 -->
+<div id="camera" class="camera" hidden>
+  <video id="video" playsinline autoplay muted></video>
+  <div class="guide" id="camera-guide" aria-hidden="true"></div>
+  <p class="camera-tip" id="camera-tip"></p>
+  <div class="camera-bar">
+    <button class="ghost light" id="camera-cancel">취소</button>
+    <button class="shutter" id="shutter" aria-label="촬영"></button>
+    <button class="ghost light" id="camera-flip" aria-label="가이드 켜고 끄기">가이드</button>
+  </div>
 </div>
-<label>내 관찰 <select id="verdict"><option value="">아직 판단하지 않음</option><option>이전에도 비슷한 자국이 보여요</option><option>이전 사진에서는 확인되지 않아요</option><option>비교하기 어려워요</option></select></label>
-<details><summary>파손 후보와 변화 지도 비교하기 · 로컬 분석</summary>
-<p>사진 한 장에서 파손 후보만 보려면 Damage.cmd를 실행하세요. 대여 전후 두 사진의 파손 후보와 변화 지도를 함께 보려면 CompareDamage.cmd를 실행하세요. 두 보고서 모두 사진 전체가 포함됩니다. 파손 후보만으로 새로 생긴 손상인지 판단할 수 없습니다.</p>
-<p>내 사진 두 장을 선택해 정렬하고 자국을 지정한 뒤 기록을 저장하세요. Windows에서 프로젝트 폴더의 Compare.cmd를 열고 JSON → 대여 전 원본 → 반납 후 원본 순으로 고릅니다. uv가 필요하며 첫 실행에는 모델을 내려받습니다. 보고서에 사진 일부가 포함됩니다.</p></details>
-</section>
-<details><summary>기준점을 고르는 방법과 한계</summary><p>차문 테두리, 몰딩 끝처럼 두 장에 모두 보이는 고정된 지점을 고르세요. 자국을 둘러싸는 넓은 사각형으로, 두 장 모두 왼쪽 위 → 오른쪽 위 → 오른쪽 아래 → 왼쪽 아래 순서입니다. 배경이나 반사광은 기준점으로 쓰지 마세요.</p>
-<p>네 점으로 한 평면을 가정합니다. 곡면이나 틀린 기준점은 위치 오차를 만듭니다. 주변 윤곽이 어긋나거나 흐림·반사로 가려지면 비교를 보류하세요. 사진의 차이만으로 발생 시점이나 책임을 판단할 수 없습니다. 저장 파일은 사진 없이 좌표와 관찰 내용을 담습니다.</p></details>
-</main><script src="geometry.js"></script><script src="auto.js"></script><script src="app.js"></script><script src="sample.js"></script></html>
+
+<!-- 결과 -->
+<main id="result" class="screen" hidden>
+  <h2 id="result-title"></h2>
+  <div class="banner" id="result-banner" role="status"></div>
+  <figure class="view">
+    <canvas id="result-canvas" aria-label="반납 사진과 손상 후보"></canvas>
+    <figcaption id="result-caption">반납 사진 · 후보를 누르거나, 비교하고 싶은 곳을 직접 누르세요</figcaption>
+  </figure>
+  <ol class="cards" id="candidate-list"></ol>
+  <div class="stack">
+    <button id="result-recapture">사진 다시 고르기</button>
+    <button id="result-summary">차량 요약</button>
+  </div>
+</main>
+
+<!-- 비교 -->
+<main id="compare" class="screen" hidden>
+  <h2 id="compare-title"></h2>
+  <div class="pair">
+    <figure><canvas id="before-canvas"></canvas><figcaption>대여 전 · 같은 위치</figcaption></figure>
+    <figure><canvas id="after-canvas"></canvas><figcaption>반납 후</figcaption></figure>
+  </div>
+  <div class="row tools">
+    <button id="zoom-out" aria-label="넓게 보기">－</button>
+    <button id="zoom-in" aria-label="좁게 보기">＋</button>
+    <button id="toggle-outline" aria-pressed="true">후보 윤곽</button>
+  </div>
+  <p class="note" id="compare-note"></p>
+  <fieldset class="decision">
+    <legend>내 확인</legend>
+    <label><input type="radio" name="decision" value="seen_before"> 이전에도 비슷한 흔적이 보여요</label>
+    <label><input type="radio" name="decision" value="not_seen_before"> 이전 사진에서는 확인되지 않아요</label>
+    <label><input type="radio" name="decision" value="hard_to_compare"> 비교하기 어려워요</label>
+    <label class="field" id="reason-field" hidden>이유
+      <select id="reason">
+        <option value="reflection">반사</option>
+        <option value="occlusion">가림</option>
+        <option value="blur">흐림</option>
+        <option value="out_of_frame">범위 밖</option>
+        <option value="other">기타</option>
+      </select>
+    </label>
+    <label class="field">메모<input id="memo" type="text" maxlength="200" placeholder="선택"></label>
+  </fieldset>
+  <button class="primary" id="save-review">저장</button>
+</main>
+
+<!-- 요약 -->
+<main id="summary" class="screen" hidden>
+  <h2>차량 요약</h2>
+  <div class="cards" id="summary-cards"></div>
+  <div class="stack">
+    <button class="primary" id="download">기록 JSON 저장</button>
+    <button id="restart">처음부터</button>
+  </div>
+  <p class="note">기록에는 사진이 들어가지 않고, 사진의 해시와 좌표, 분석 결과, 내 확인만 담겨요.</p>
+</main>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

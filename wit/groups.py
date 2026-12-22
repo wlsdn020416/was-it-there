@@ -44,7 +44,7 @@ def align(group):
                 raise ValueError("Expected square benchmark input")
             raw.extend(pic.convert("L").tobytes())
     script = """
-    const {align}=require('./web/auto.js'), buf=require('fs').readFileSync(0);
+    const {align}=require('./web/legacy/auto.js'), buf=require('fs').readFileSync(0);
     const n=416*416;
     for(let i=n;i<buf.length;i+=n){
       const r=align(buf.subarray(0,n),buf.subarray(i,i+n),416,416);

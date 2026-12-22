@@ -1,7 +1,7 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {align,solve}=require("../web/auto.js");
-const {project}=require("../web/geometry.js");
+const {align,solve}=require("../web/legacy/auto.js");
+const {project}=require("../web/legacy/geometry.js");
 
 function fixture(){
   let seed=73;

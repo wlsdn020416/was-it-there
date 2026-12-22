@@ -27,7 +27,7 @@
 
 ### 실습 준비
 
-[저장소](https://github.com/wlsdn020416/was-it-there)를 열어 프로젝트 최상위 폴더에서 명령을 실행한다. 브라우저 실습은 [index.html](../../web/index.html)을 내려받은 저장소 안에서 Chrome으로 연다. GitHub의 파일 보기 화면에서는 프로그램이 실행되지 않는다.
+[저장소](https://github.com/wlsdn020416/was-it-there)를 열어 프로젝트 최상위 폴더에서 명령을 실행한다. 브라우저 실습은 [index.html](../../web/legacy/index.html)을 내려받은 저장소 안에서 Chrome으로 연다. GitHub의 파일 보기 화면에서는 프로그램이 실행되지 않는다.
 
 ```powershell
 uv sync --frozen

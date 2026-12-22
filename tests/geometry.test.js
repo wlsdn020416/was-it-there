@@ -1,6 +1,6 @@
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const {fit,project,rect,inside}=require("../web/geometry.js");
+const {fit,project,rect,inside}=require("../web/legacy/geometry.js");
 const points=rect([.2,.2],[.8,.8]);
 test("known perspective recovers interior location",()=>{
   const h=[.8,.01,.05,-.04,.92,.03,.12,-.03];
