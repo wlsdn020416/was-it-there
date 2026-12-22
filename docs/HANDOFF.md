@@ -1,8 +1,92 @@
-# 핸드오프 · 기획 0.2 전환 (2026-12-22)
+# 핸드오프 (2026-12-22 저녁 기준)
 
-다음 작업자가 이 문서만 보고 이어갈 수 있도록 정리했다.
+다음 작업자가 이 문서만 보고 이어갈 수 있도록 정리했다. 발표는 2026-12-28이다. 아래 "이전 기록" 절은 당시 상태를 남긴 것이고, 현재 구성은 이 절을 따른다.
 
-## 2026-12-22 기획 변경
+## 1. 서비스 흐름 (현재)
+
+1. **출발 전 등록:** 좌측면 → 우측면 → 전면 → 후면 순서로 찍는다. 한 장마다 `POST /api/v1/check`로 차량 크기와 방향(가로/세로 비율 1.7 기준)을 확인한다. 네 장은 **휴대폰 IndexedDB**(DB `was-it-there`, store `registration`)에만 저장하고 서버에는 남기지 않는다.
+2. **반납:** 출발 전 사진이 카메라에 반투명하게 겹쳐 보인다. 한 면을 찍을 때마다 `POST /api/v1/compare`로 분석하고, 네 면이 끝나면 결과 요약으로 넘어간다.
+3. **분석:** Mask2Former 차량 분리 → 차량 윤곽 기준 이동·배율 맞춤 → 윤곽 IoU 0.9 미만이면 보류 → CarDD 손상 후보(차량 밖 후보 제외) → **출발 전 사진에서도 같은 위치에 후보가 있으면 `existing_candidates`로 분리**(b3e5bc6, IoU ≥ 0.2 또는 중심 포함).
+4. **화면:** 새 후보만 기본으로 보이고, 기존 후보는 "보기"를 눌러야 회색 E1, E2…로 보인다(14363e7). 이용자가 위치마다 "이전에도 보임 / 확인되지 않음 / 비교 어려움"을 고른다.
+5. **기록:** 점검 리포트 PNG(`web/report.js`)와 원본 기록 JSON. "점검 끝내기"를 누르면 휴대폰에 저장된 출발 전 사진을 지운다.
+
+원칙은 그대로다. 프로그램은 후보와 근거만 보이고 사람이 확정한다. 점수는 확률이 아니다. 비교할 수 없으면 보류한다.
+
+## 2. 연구실 GPU 서버 운영
+
+- 접속: 연구실 PC에서 `ssh gpu24`(HostName `gpu-server`, 포트 2224, 연구실 공용 tailnet). 코드는 `~/work/was-it-there`.
+- 저장소가 비공개라 배포는 `git archive --format=tar.gz -o deploy.tgz HEAD server web wit` → `scp deploy.tgz gpu24:work/` → 서버에서 `tar -xzf`로 덮어쓴다. 서버 코드를 바꿨으면 uvicorn을 다시 띄운다. 웹 파일만 바꿨으면 재시작이 필요 없다.
+- 디스크: `~/work`(/dev/sdb1, 7TB, 약 6.5TB 여유)만 쓴다. 홈과 `/tmp`(컨테이너 기본 디스크)는 100% 사용 중이라 쓰지 않는다. 임시 파일이 생기는 작업은 `TMPDIR`을 `~/work` 아래로 지정한다.
+- GPU: L40S 46GB를 여러 사용자가 나눠 쓴다. 우리 프로세스는 `CUDA_MEMORY_FRACTION=0.1`(약 4.6GB) 상한을 지킨다. 학습도 같은 상한으로 한다. 2026-12-22 저녁 측정: 우리 분석 서버 1.9GB, GPU 전체 13.4GB 사용.
+
+### 실행 중인 프로세스와 다시 띄우는 법
+
+| 역할 | 명령(서버에서, `source ~/work/wit-env.sh` 후) | 로그 |
+|---|---|---|
+| 분석 서버 | `cd ~/work/was-it-there && nohup .venv/bin/uvicorn server.main:app --workers 1 --host 127.0.0.1 --port 8000 > ~/work/server.log 2>&1 < /dev/null &` | `~/work/server.log` |
+| 웹 정적 서버 | `cd ~/work/was-it-there && nohup python3 -m http.server 8765 --bind 127.0.0.1 --directory web > ~/work/web.log 2>&1 < /dev/null &` | `~/work/web.log` |
+| Tailscale(개인 tailnet, 사용자 공간 모드) | `nohup ~/work/bin/tailscaled --tun=userspace-networking --statedir=$HOME/work/tailscale --socket=$HOME/work/tailscale/tailscaled.sock > ~/work/tailscaled.log 2>&1 < /dev/null &` | `~/work/tailscaled.log` |
+
+- 종료는 `pgrep -af "uvicorn|http.server|tailscaled"`로 PID를 확인하고 `kill <PID>`로 한다. `pkill` 패턴은 SSH 세션까지 끊은 적이 있어 쓰지 않는다.
+- `ssh gpu24 '... & ...'`처럼 한 줄에 백그라운드 실행을 섞으면 SSH가 돌아오지 않는다. 서버에 접속한 셸에서 실행하거나 `nohup ... < /dev/null &` 형태를 지킨다.
+
+### 고정 주소 (Tailscale Funnel)
+
+- 주소: 문서에 적지 않는다(아래 `funnel status`로 확인). `/` → 127.0.0.1:8765(웹), `/api` → 127.0.0.1:8000/api(분석 서버). **주소는 공유하지 않는다.** 아는 사람은 누구나 서버를 쓸 수 있다.
+- 노드: 개인 tailnet, 이름 `was-it-there`, 태그 `tag:wit`, 100.123.0.6. Funnel 설정은 `~/work/tailscale` 상태에 저장돼 tailscaled를 다시 띄우면 복원된다. 확인: `~/work/bin/tailscale --socket=$HOME/work/tailscale/tailscaled.sock funnel status`.
+- 다시 설정해야 하면: 같은 CLI로 `funnel --bg --set-path / http://127.0.0.1:8765`, `funnel --bg --set-path /api http://127.0.0.1:8000/api`.
+- 개인 tailnet 정책(관리자 콘솔에서 사용자가 직접 편집): `tagOwners tag:wit → autogroup:admin`, `nodeAttrs tag:wit → funnel`, grants `autogroup:member → *`, `* → tag:wit`(Funnel 중계가 노드에 닿게 하는 규칙). 맥북·아이폰은 다른 기기에서 접근하지 못하게 막았다(아이폰 확인, 맥북 미확인).
+- 알려진 문제: Tailscale이 없는 기기는 첫 TLS 연결에 약 17초가 걸린다. 이후 요청은 0.1–0.2초다. 시연 직전에 한 번 접속해 둔다.
+- 연구실 공용 tailnet(`tail244304`)에는 Funnel 권한이 없고, 그 설정은 건드리지 않는다.
+
+### 집에서 접속 (확인 전)
+
+맥북은 개인 tailnet 기기라 `ssh gpu_user24@100.123.0.6`(포트 22)으로 서버 컨테이너의 sshd에 닿을 수 있다. 서버 쪽 tailscaled가 켜져 있어야 한다. 처음에는 비밀번호로 들어가 공개키를 등록한다. 서버나 컨테이너가 재시작되면 tailscaled가 꺼지므로 연구실 경로로 들어가 다시 띄운다.
+
+## 3. 실험 결과와 결정 (12/22)
+
+| 보고서 | 질문 | 결과 | 결정 |
+|---|---|---|---|
+| [17-patch](reports/17-patch.md) (e6cfa75) | 후보 위치 조각을 SSIM 등으로 비교해 "변화 없음"을 거를 수 있나 | 놓침 5%에서 변화 없는 위치 79/161 숨김. 문제의 크롭 0.599 후보는 못 숨김 | 기준값 방식은 보류 |
+| [18-pair-model](reports/18-pair-model.md) (61a48e5) | DINOv2 특징 + 로지스틱 회귀 전후 분류기 | 137/161 숨김, 0.599 후보 숨김(0.205). 학습 차량 기준으로는 7/80 놓침 | 실차 검증 후 결정 |
+| [19-kairess](reports/19-kairess.md) (d424110) | kairess U-Net을 손상 탐지기로 | 긁힘 재현율 6.6%(CarDD 5.8%), 오탐 802(CarDD 43) | 탐지기 교체 불채택. 설명은 [models/kairess-unet.md](models/kairess-unet.md) |
+| [20-pair-kairess](reports/20-pair-kairess.md) (7d87787) | 전후 분류기 특징에 kairess 인코더 추가 | DINOv2+kairess 병행 137/161 숨김, 놓침 7→3/80. 외부 세트 새 손상 17/18, 기존·무변화 전부 정답 | 병행 권고, 실차 검증 필요 |
+
+- **외부 평가 세트(학습 금지):** `outputs/external/`. Carvana 뒤 6대(0795e132d090, 08a646be6b30, 0cdf5b5d0ce1, 0ce66b539f52, 0d1a9caf4350, 0d3adbbc9a8b) 측면에 JijoJS **valid** 손상 부위를 차 폭 7–11%로 붙이고 재촬영처럼 0.96배·이동·밝기 1.08을 줬다. 조건 A 무변화 6, B 새 손상 18, C 기존 손상 18. 정답 위치 `gt_boxes.json`. 생성 스크립트는 저장소 밖에 있어 필요하면 `wit/`로 옮긴다.
+- **학습·개발용:** Carvana 앞 6대, JijoJS test, 합성 트랙 B, 길거리 샘플 변화 없는 4쌍.
+- **가장 큰 병목:** 차 전체 사진에서 작은 손상을 찾는 탐지기. 외부 세트에서 CarDD는 0/18, 2×3 조각 탐지로도 2/18이었다. 전후 분류기는 정답 위치를 주면 잘 가린다.
+- **현재 서버에 들어간 것은 CarDD + 기존 후보 분리까지다.** 전후 분류기는 아직 서버에 넣지 않았다.
+
+## 4. AI Hub "차량 파손 이미지" (진행 중)
+
+- 사용자 명의로 승인받아 서버 `~/work/aihub/data`에 내려받는 중(datasetkey 581). 받는 파일: TS_damage(28GB, 61873), TL_damage(277MB, 34367), VS_damage(4GB, 34369), VL_damage(35MB, 34371). 부위(damage_part)와 견적서는 받지 않았다.
+- 스크립트 `~/work/aihub/get.sh`(`list`, `list 581`, `download 581 <filekey,...>`, `status`). API 키는 화면·셸 기록·명령 인자에 남지 않게 권한 600 임시 파일로 넘기고, 끝나면 지운다(`aihubshell-safe`는 키를 `-H @파일`로 넘기도록 고친 사본). **키는 사용자가 직접 입력한다.**
+- 이용 조건: 연구·개발 목적, 출처 표기 필수(한국지능정보사회진흥원 사업 결과임을 밝힘), 원본의 제3자 제공·재배포 금지, 개인정보 발견 시 신고·삭제. 저장소와 `web/`에 절대 두지 않는다. 학습이 끝나면 원본은 지운다(사용한 filekey와 설정은 보고서에 남긴다).
+- 다음: 라벨로 근접 사진 비율(사진 대비 손상 크기)을 확인 → 우리 구도에 맞춘 YOLOv8 분할 학습(GPU 10% 상한) → 공개 벤치마크·외부 세트·길거리 사진으로 CarDD와 비교 → 나을 때만 서버 반영.
+
+## 5. 남은 일
+
+| 날짜 | 할 일 |
+|---|---|
+| 12/23 | 길거리 촬영: 흠집 보이는 차 5–10대, 같은 면 두 번(평가 전용). 서버에서 1차 학습 |
+| 12/24–25 | 평가, 2차 학습, 길거리 결과를 `docs/reports/16-street.md`에 기록 |
+| 12/26 | 결과가 나으면 서버 반영(탐지기, 전후 분류기). 문서 정리 |
+| 12/27 | 발표 자료, 휴대폰 시연 리허설. 새 실험은 하지 않는다 |
+| 발표 후 | 연구실 서버의 분석 서버·웹 서버·tailscaled를 끄고 AI Hub 원본을 지운다 |
+
+## 6. 작업 분담과 규칙
+
+- Claude Code(Herdr 탭 2): 문서, 웹앱, 배포. Codex(탭 1, `t5k`): 모델, 서버, 실험. 서로의 영역(`web/` ↔ `server/`)은 작업 지시 없이 바꾸지 않는다.
+- push와 연구실 서버 반영은 사용자 승인 후에만 한다. Codex는 push하지 않는다.
+- 사진·가중치·외부 데이터는 `outputs/`(git 제외) 또는 서버 `~/work`에만 둔다. 길거리 샘플 원본(`C:\Users\Woori\Desktop\smaple`)과 Carvana 사진은 커밋하지 않는다. 문서용 사진은 번호판·얼굴을 가린다.
+- 기획서 PDF는 `outputs/make-proposal.cjs`로 `docs/박진우_기획서.pdf`에 만들고 커밋하지 않는다.
+- 비밀번호·토큰·API 키는 Claude가 입력하지 않는다. 로그인, OAuth, 정책 승인은 사용자가 한다.
+
+---
+
+## 이전 기록: 2026-12-22 오전 기획 0.2 전환
+
+> 이 절의 GitHub Pages, cloudflared 터널, 오프라인 시연 모드는 이후 제거·변경됐다. 현재 구성은 위 1–6절을 따른다.
 
 발표(2026-12-28)와 포트폴리오를 위해 기획을 0.2로 바꿨다. 자세한 내용은 [01-prd.md](01-prd.md), 이전 기획은 [archive/01-prd-v0.1.md](archive/01-prd-v0.1.md)에 있다.
 
