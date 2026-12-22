@@ -57,7 +57,8 @@ def test_api(monkeypatch):
     monkeypatch.setattr(damage, "segment", lambda image, runner: [(1, 0.5, mask)])
     files = {"before": ("b.jpg", data), "after": ("a.jpg", data)}
     with TestClient(main.app) as client:
-        assert client.get("/api/v1/health").json()["models_loaded"]
+        health = client.get("/api/v1/health").json()
+        assert health["models_loaded"] and health["gpu_memory_mb"] is None
         url = "/api/v1/compare"
 
         def post():
@@ -72,7 +73,47 @@ def test_api(monkeypatch):
         monkeypatch.setattr(engine, "mask", lambda image: None)
         held = post().json()
         assert held["status"] == "held" and held["candidates"][0]["before"] is None
+        assert held["dropped_outside_vehicle"] == 0
         files["after"] = ("bad.jpg", b"bad")
         assert post().json()["hold_reasons"][0]["code"] == "image_unreadable"
         files["after"] = ("large.jpg", data + bytes(main.MAX_FILE))
         assert post().status_code == 400
+
+
+def test_after_vehicle_overlap_includes_half(monkeypatch):
+    engine = Engine.__new__(Engine)
+    engine.runner = None
+    vehicle = np.zeros((100, 80), bool)
+    vehicle[:, :40] = True
+    masks = iter([None, vehicle])
+    monkeypatch.setattr(engine, "mask", lambda image: next(masks))
+    half = np.ones_like(vehicle)
+    below = half.copy()
+    below[0, 0] = False
+    monkeypatch.setattr(damage, "segment", lambda image, runner: [
+        (0, 0.8, below), (1, 0.7, half), (2, 0.6, vehicle)])
+    result = engine.compare("left", photo(), photo())
+    assert result["status"] == "held"
+    assert result["dropped_outside_vehicle"] == 1
+    assert [(c["id"], c["label"]) for c in result["candidates"]] == [
+        ("c1", "scratch"), ("c2", "crack")]
+
+
+def test_cuda_cap_and_peak(monkeypatch):
+    from unittest.mock import Mock
+    import torch
+    from wit import segment
+
+    cap = Mock()
+    monkeypatch.delenv("CUDA_MEMORY_FRACTION", raising=False)
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "set_per_process_memory_fraction", cap)
+    monkeypatch.setattr(torch.cuda, "max_memory_allocated", lambda: 2140 * 1024**2)
+    monkeypatch.setattr(segment, "segmenter", lambda: (None, Mock()))
+    monkeypatch.setattr(damage, "session", lambda: None)
+    with TestClient(main.app) as client:
+        cap.assert_called_once_with(0.1)
+        assert client.get("/api/v1/health").json()["gpu_memory_mb"] == 2140
+    monkeypatch.setenv("CUDA_MEMORY_FRACTION", "0.08")
+    Engine()
+    cap.assert_called_with(0.08)

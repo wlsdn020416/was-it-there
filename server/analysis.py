@@ -12,6 +12,7 @@ from skimage.measure import find_contours
 from wit import damage, segment
 from wit.views_seg import GATE
 
+MIN_VEHICLE_OVERLAP = 0.5
 LABELS = ("dent", "scratch", "crack", "glass_shatter", "lamp_broken", "tire_flat")
 MESSAGES = {
     "vehicle_missing_before": "대여 전 사진에서 차를 찾지 못했어요. 차 한 면 전체가 나온 사진을 골라 주세요.",
@@ -111,7 +112,7 @@ class Engine:
 
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         if self.device == "cuda":
-            fraction = float(os.getenv("CUDA_MEMORY_FRACTION", "0.5"))
+            fraction = float(os.getenv("CUDA_MEMORY_FRACTION", "0.1"))
             if not 0 < fraction <= 1:
                 raise ValueError("CUDA_MEMORY_FRACTION must be in (0, 1]")
             torch.cuda.set_per_process_memory_fraction(fraction)
@@ -136,15 +137,24 @@ class Engine:
         before, first = decode(before_data)
         after, second = decode(after_data)
         vehicle_start = perf_counter()
-        vehicles, alignment, holds = align(self.mask(before), self.mask(after))
+        before_mask, after_mask = self.mask(before), self.mask(after)
+        vehicles, alignment, holds = align(before_mask, after_mask)
         damage_start = perf_counter()
-        candidates = [candidate(i, category, score, mask, alignment)
-                      for i, (category, score, mask) in enumerate(damage.segment(after, self.runner), 1)]
+        candidates = []
+        dropped = 0
+        for category, score, mask in damage.segment(after, self.runner):
+            # A missing vehicle mask cannot establish that a candidate is outside.
+            if vehicles["after"]["found"]:
+                overlap = np.count_nonzero(mask & after_mask) / np.count_nonzero(mask)
+                if overlap < MIN_VEHICLE_OVERLAP:
+                    dropped += 1
+                    continue
+            candidates.append(candidate(len(candidates) + 1, category, score, mask, alignment))
         end = perf_counter()
         return dict(version="1", request_id=uuid4().hex, side=side,
                     status="held" if holds else "ok", hold_reasons=holds,
                     images=dict(before=first, after=second), vehicle=vehicles,
-                    alignment=alignment, candidates=candidates,
+                    alignment=alignment, candidates=candidates, dropped_outside_vehicle=dropped,
                     models=dict(vehicle=dict(name=segment.MODEL, revision=segment.REVISION),
                                 damage=dict(name=damage.REPO, revision=damage.REVISION)),
                     timing_ms=dict(vehicle=round((damage_start - vehicle_start) * 1000),

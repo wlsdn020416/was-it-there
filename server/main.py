@@ -63,7 +63,13 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "P
 
 @app.get("/api/v1/health")
 async def health():
-    return dict(ok=True, version="1", device=app.state.engine.device, models_loaded=True)
+    device = app.state.engine.device
+    peak = None
+    if device == "cuda":
+        import torch
+
+        peak = round(torch.cuda.max_memory_allocated() / (1024 ** 2))
+    return dict(ok=True, version="1", device=device, models_loaded=True, gpu_memory_mb=peak)
 
 
 def error(status, code):
