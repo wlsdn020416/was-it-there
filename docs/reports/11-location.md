@@ -1,6 +1,6 @@
 ﻿# Track B v0.11 · 변화 위치 검토
 
-[평가 요약](../experiments/v11/summary.json) · [분류 모델 및 데이터 출처](10-light.md)
+[평가 요약](../../experiments/v11/summary.json) · [분류 모델 및 데이터 출처](10-light.md)
 
 ## 실행
 

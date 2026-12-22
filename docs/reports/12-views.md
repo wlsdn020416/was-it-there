@@ -1,6 +1,6 @@
 # Track B v0.12 · 시점과 배경 변화 벤치마크
 
-[평가 요약](../experiments/v12/summary.json) · [사용 사진 해시](../experiments/v12/files.json) · [분류 모델](10-light.md)
+[평가 요약](../../experiments/v12/summary.json) · [사용 사진 해시](../../experiments/v12/files.json) · [분류 모델](10-light.md)
 
 ## 목적
 

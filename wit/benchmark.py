@@ -66,7 +66,7 @@ def alignment(image):
     cases = list(variants(image))
     raw = b"".join(pic.convert("L").tobytes() for _, pic, _ in cases)
     script = """
-    const {align}=require('./auto.js'), data=require('fs').readFileSync(0);
+    const {align}=require('./web/auto.js'), data=require('fs').readFileSync(0);
     const size=416, n=size*size;
     for(let i=0;i<data.length;i+=n){
       const r=align(data.subarray(0,n),data.subarray(i,i+n),size,size);

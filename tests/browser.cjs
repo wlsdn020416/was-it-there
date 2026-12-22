@@ -10,7 +10,7 @@ const path=require("node:path");
  page.on("pageerror",e=>errors.push(e.message));
  page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
  page.setDefaultTimeout(4000);
- await page.goto(pathToFileURL(path.resolve("index.html")).href);
+ await page.goto(pathToFileURL(path.resolve("web/index.html")).href);
  assert.deepEqual(errors,[]);
  assert(await page.isVisible("#details"));
  await page.selectOption("#visibility","clear");

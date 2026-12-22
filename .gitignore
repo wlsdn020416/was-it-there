@@ -1,12 +1,40 @@
-.orchestra/
+# Python
 .venv/
 __pycache__/
+*.py[cod]
 .pytest_cache/
-.env
-data/
+.ruff_cache/
+
+# Node
+node_modules/
+
+# 실행 결과와 원본 데이터 (저장소 밖 또는 outputs/에서 관리)
 outputs/
+data/
+photos/
+*.onnx
+*.pt
+*.safetensors
+
+# 사진·영상: 번호판과 얼굴이 담길 수 있어 기본적으로 제외
 *.jpg
 *.jpeg
-*.heic
 *.png
+*.webp
+*.heic
 *.mp4
+*.mov
+# README·문서용으로 번호판과 얼굴을 가린 이미지만 예외로 허용
+!docs/assets/**
+
+# 비밀값
+.env
+.env.*
+
+# 편집기·도구
+.obsidian/
+.orchestra/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

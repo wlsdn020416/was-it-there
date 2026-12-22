@@ -13,7 +13,7 @@
 
 ## 재현
 
-저장소 루트에서 Node.js, uv 및 CPU로 실행한다. 실험 결과는 outputs/track-b에 덮어쓴다. 학습 결과와 평가 기록은 [experiments/v09](../experiments/v09)에 따로 보관했다.
+저장소 루트에서 Node.js, uv 및 CPU로 실행한다. 실험 결과는 outputs/track-b에 덮어쓴다. 학습 결과와 평가 기록은 [experiments/v09](../../experiments/v09)에 따로 보관했다.
 
 ```powershell
 $env:OMP_NUM_THREADS='4'

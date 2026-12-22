@@ -1,6 +1,6 @@
 # Track B v0.13 · 문과 범퍼 근접 사진의 차량 분할
 
-[실험 요약 JSON](../experiments/v13/closeups.json) · [v0.13 핸드오프](HANDOFF.md)
+[실험 요약 JSON](../../experiments/v13/closeups.json) · [v0.13 핸드오프](../HANDOFF.md)
 
 ## 질문
 

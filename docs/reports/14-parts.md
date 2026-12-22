@@ -1,6 +1,6 @@
 # v0.14 · 차량 부품 분할 후보 평가
 
-[사진별 결과와 실행 설정](../experiments/v14/cpu.json) · [근접 사진 구성](13-closeups.md)
+[사진별 결과와 실행 설정](../../experiments/v14/cpu.json) · [근접 사진 구성](13-closeups.md)
 
 ## 목적
 
@@ -45,7 +45,7 @@ uv run --frozen --with ultralytics==8.4.252 --with torchvision==0.29.2 python -m
 
 ## 결과
 
-각 조건은 12장이다. 마스크 수에는 같은 라벨의 여러 검출도 포함했다. [CPU 결과](../experiments/v14/cpu.json)의 summary에는 조건별 부품 이름과 개수, rows에는 사진별 이름과 개수, 시간(ms)이 있다.
+각 조건은 12장이다. 마스크 수에는 같은 라벨의 여러 검출도 포함했다. [CPU 결과](../../experiments/v14/cpu.json)의 summary에는 조건별 부품 이름과 개수, rows에는 사진별 이름과 개수, 시간(ms)이 있다.
 
 | 조건 | 미검출 사진 | 마스크 합계 | 장당 CPU 중앙값 |
 |---|---:|---:|---:|
