@@ -1,0 +1,85 @@
+"""Run with uv run uvicorn server.main:app --workers 1."""
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import asynccontextmanager
+import logging
+
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from starlette.datastructures import UploadFile
+from starlette.formparsers import MultiPartException, MultiPartParser
+
+from .analysis import Engine, InvalidPhoto, reason
+
+MAX_FILE = 20 * 1024 * 1024
+MAX_BODY = 2 * MAX_FILE + 64 * 1024
+SIDES = ("front", "rear", "left", "right")
+
+
+class MemoryParser(MultiPartParser):
+    # The stream is capped below this threshold, so uploads never roll to disk.
+    spool_max_size = MAX_BODY + 1
+
+
+async def bounded_stream(request):
+    size = 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > MAX_BODY:
+            raise MultiPartException("Request too large")
+        yield chunk
+
+
+async def read_pair(request):
+    if request.headers.get("content-type", "").split(";")[0].lower() != "multipart/form-data":
+        raise InvalidPhoto()
+    parser = MemoryParser(request.headers, bounded_stream(request), max_files=2, max_fields=1)
+    form = await parser.parse()
+    try:
+        side = form.get("side")
+        files = [form.get(name) for name in ("before", "after")]
+        if side not in SIDES or any(not isinstance(f, UploadFile) or
+                                    not f.size or f.size > MAX_FILE for f in files):
+            raise InvalidPhoto()
+        return side, await files[0].read(), await files[1].read()
+    finally:
+        await form.close()
+
+
+@asynccontextmanager
+async def lifespan(app):
+    with ThreadPoolExecutor(max_workers=1) as worker:
+        app.state.worker = worker
+        app.state.lock = asyncio.Lock()
+        app.state.engine = await asyncio.get_running_loop().run_in_executor(worker, Engine)
+        yield
+
+
+app = FastAPI(lifespan=lifespan)
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"],
+                   allow_headers=["*"])
+
+
+@app.get("/api/v1/health")
+async def health():
+    return dict(ok=True, version="1", device=app.state.engine.device, models_loaded=True)
+
+
+def error(status, code):
+    return JSONResponse(dict(version="1", status="error", hold_reasons=[reason(code)]),
+                        status_code=status)
+
+
+@app.post("/api/v1/compare")
+async def compare(request: Request):
+    async with app.state.lock:
+        try:
+            args = await read_pair(request)
+            return await asyncio.get_running_loop().run_in_executor(
+                app.state.worker, app.state.engine.compare, *args)
+        except (InvalidPhoto, MultiPartException):
+            return error(400, "image_unreadable")
+        except Exception:
+            logging.exception("Comparison failed")
+            return error(503, "server_busy")
