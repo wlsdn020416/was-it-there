@@ -28,9 +28,17 @@
 |---|---|---|
 | 결과 JSON 형식 v1 | 완료 | [05-api.md](05-api.md) |
 | 4면 차량 분리 시험 | 완료. 전·후·좌·우 48/48 검출, IoU 0.956–0.966. 전면·후면 후보 6건은 파손 없는 사진이라 오탐 가능성이 높음(바닥 2건, 앞유리 2건) | [reports/15-four-sides.md](reports/15-four-sides.md) |
-| 분석 서버 | CPU에서 동작 확인(한 쌍 약 28초). GPU 서버 배포 전. 메모리 상한 0.1과 차량 밖 후보 제외를 Codex가 반영 중 | `server/`, `uv run --frozen uvicorn server.main:app --workers 1 --port 8000` |
+| 분석 서버 | CPU 약 29초, 연구실 GPU 약 0.3초. 메모리 상한 0.1, 차량 밖 후보 제외 반영 | `server/`, `uv run --frozen uvicorn server.main:app --workers 1 --port 8000` |
 | 모바일 웹앱 | 1차 완료. 4면 촬영·결과·비교·요약·오프라인 시연을 가짜 서버, 실제 서버, 시연 데이터로 확인. 휴대폰 카메라 가이드는 HTTPS가 필요해 아직 미확인 | `web/`, `cd web; python -m http.server 8765` |
 | 오프라인 시연 데이터 | Carvana 1대로 정상·보류 2세트. 사진은 재배포 불가라 커밋하지 않음(`python -m server.demo`로 재생성) | `web/demo/` |
+
+### 연구실 GPU 서버 배포 (12/22)
+
+- 접속: `ssh gpu24` (`~/.ssh/config`에 등록, 키 로그인). 코드는 `~/work/was-it-there`. 저장소가 비공개라 `git archive`로 만든 압축 파일을 `scp`로 보낸다.
+- 모든 설치물은 `~/work`(별도 디스크, 6.6TB 여유)에 둔다. 시스템 디스크(`/`)는 공용이고 여유가 20GB 안팎이라 쓰지 않는다. 환경 변수는 `~/work/wit-env.sh`(uv, Python, uv 캐시, Hugging Face 캐시 경로).
+- 설치: `. ~/work/wit-env.sh && cd ~/work/was-it-there && uv sync --frozen --python 3.14`. Python 버전을 지정하지 않으면 uv가 3.15를 골라 onnxruntime 설치가 실패한다.
+- 실행: `nohup .venv/bin/uvicorn server.main:app --workers 1 --host 127.0.0.1 --port 8000 > ~/work/server.log 2>&1 &` (PID는 `~/work/server.pid`). 외부 공개(터널)는 아직 하지 않았다.
+- 측정(시연 사진, 2026-12-22): 한 쌍 약 0.3초(차량 분리 0.11–0.17초 GPU, 손상 검출 0.16초 CPU). 이 PC CPU는 약 29초. 서버 GPU 최대 할당 637MB(상한 10% ≈ 4.6GB). 같은 입력 3회 결과 동일. 측정 시 다른 사용자 포함 GPU 전체 사용량 12.9GB/46GB.
 
 다음 순서는 01-prd.md §15 일정을 따른다: 길거리 실차 첫 촬영과 기존 모델 확인, 서버 추론 API와 위치 맞추기(12/23) → 모바일 촬영 화면과 실루엣 가이드(12/24) → 결과·비교 화면과 오프라인 모드(12/25) → 웹앱으로 실차 재촬영과 결과표(12/26) → 발표 자료(12/27).
 
