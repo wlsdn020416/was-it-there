@@ -80,6 +80,59 @@ def test_api(monkeypatch):
         assert post().status_code == 400
 
 
+def test_registration_check(monkeypatch):
+    from unittest.mock import Mock
+
+    engine = Engine.__new__(Engine)
+    engine.runner = None
+    monkeypatch.setattr(main, "Engine", lambda: engine)
+    detector = Mock(side_effect=AssertionError("registration must skip damage detection"))
+    monkeypatch.setattr(damage, "segment", detector)
+    segmenter = Mock()
+    monkeypatch.setattr(engine, "mask", segmenter)
+    data = photo()
+    with TestClient(main.app) as client:
+        def post(side, content=data):
+            return client.post("/api/v1/check", data={"side": side},
+                               files={"photo": ("test.jpg", content)})
+
+        # EXIF rotation makes this an 80 x 100 image. A 51 x 30 box is exactly 1.7.
+        mask = np.zeros((100, 80), bool)
+        mask[23:53, 9:60] = True
+        segmenter.return_value = mask
+        response = post("left")
+        assert response.status_code == 200
+        result = response.json()
+        assert result["status"] == "ok" and result["hold_reasons"] == []
+        assert result["image"] == {"width": 80, "height": 100}
+        assert result["vehicle"]["ratio"] == 1.7
+        assert result["request_id"] and result["side"] == "left"
+        assert set(result["timing_ms"]) == {"vehicle", "total"}
+        assert "candidates" not in result
+        segmenter.assert_called_once()
+        assert post("rear").json()["hold_reasons"][0]["code"] == "orientation_mismatch"
+        mask[:, 59] = False
+        assert post("right").json()["hold_reasons"][0]["code"] == "orientation_mismatch"
+        assert post("front").json()["status"] == "ok"
+        mask[:] = False
+        mask[:20, :40] = True
+        assert post("left").json()["status"] == "ok"
+        mask[0, 0] = False
+        assert post("front").json()["hold_reasons"][0]["code"] == "vehicle_too_small"
+        segmenter.return_value = None
+        missing = post("rear").json()
+        assert missing["status"] == "held"
+        assert missing["hold_reasons"][0]["code"] == "vehicle_missing"
+        assert missing["vehicle"] == dict(found=False, area=0, ratio=None, bbox=None)
+        assert post("unknown").status_code == 400
+        assert post("left", b"bad").json()["hold_reasons"][0]["code"] == "image_unreadable"
+        segmenter.side_effect = RuntimeError("out of memory")
+        busy = post("left")
+        assert busy.status_code == 503
+        assert busy.json()["hold_reasons"][0]["code"] == "server_busy"
+        detector.assert_not_called()
+
+
 def test_after_vehicle_overlap_includes_half(monkeypatch):
     engine = Engine.__new__(Engine)
     engine.runner = None

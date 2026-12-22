@@ -31,18 +31,18 @@ async def bounded_stream(request):
         yield chunk
 
 
-async def read_pair(request):
+async def read_photos(request, fields):
     if request.headers.get("content-type", "").split(";")[0].lower() != "multipart/form-data":
         raise InvalidPhoto()
-    parser = MemoryParser(request.headers, bounded_stream(request), max_files=2, max_fields=1)
+    parser = MemoryParser(request.headers, bounded_stream(request), max_files=len(fields), max_fields=1)
     form = await parser.parse()
     try:
         side = form.get("side")
-        files = [form.get(name) for name in ("before", "after")]
+        files = [form.get(name) for name in fields]
         if side not in SIDES or any(not isinstance(f, UploadFile) or
                                     not f.size or f.size > MAX_FILE for f in files):
             raise InvalidPhoto()
-        return side, await files[0].read(), await files[1].read()
+        return [side, *[await photo.read() for photo in files]]
     finally:
         await form.close()
 
@@ -77,15 +77,23 @@ def error(status, code):
                         status_code=status)
 
 
-@app.post("/api/v1/compare")
-async def compare(request: Request):
+async def analyze(request, operation, fields):
     async with app.state.lock:
         try:
-            args = await read_pair(request)
-            return await asyncio.get_running_loop().run_in_executor(
-                app.state.worker, app.state.engine.compare, *args)
+            args = await read_photos(request, fields)
+            return await asyncio.get_running_loop().run_in_executor(app.state.worker, operation, *args)
         except (InvalidPhoto, MultiPartException):
             return error(400, "image_unreadable")
         except Exception:
-            logging.exception("Comparison failed")
+            logging.exception("Photo analysis failed")
             return error(503, "server_busy")
+
+
+@app.post("/api/v1/check")
+async def check(request: Request):
+    return await analyze(request, app.state.engine.check, ("photo",))
+
+
+@app.post("/api/v1/compare")
+async def compare(request: Request):
+    return await analyze(request, app.state.engine.compare, ("before", "after"))

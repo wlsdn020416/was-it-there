@@ -4,7 +4,7 @@
 
 ## 원칙
 
-- 서버는 **한 요청에 한 방향의 전후 사진 한 쌍**을 처리한다. 4면은 웹앱이 요청 네 번으로 나눠 보낸다.
+- 한 요청에 한 방향을 처리한다. 출발 전 등록 점검은 사진 한 장, 반납 비교는 전후 한 쌍을 보낸다.
 - 서버는 사진을 **저장하지 않는다.** 응답에는 사진이나 크롭 이미지를 넣지 않고 좌표만 넣는다. 확대 화면은 웹앱이 자기가 가진 원본에서 잘라 그린다.
 - **좌표는 모두 정규화 좌표**다. EXIF 방향을 바로잡은 사진의 왼쪽 위가 (0, 0), 오른쪽 아래가 (1, 1)이다. 서버는 `ImageOps.exif_transpose`, 웹앱은 `createImageBitmap(file, {imageOrientation: "from-image"})`로 같은 방향을 맞춘다.
 - 점수는 손상 확률이 아니다. 화면에 "확률"로 표시하지 않는다.
@@ -18,6 +18,30 @@
 ```
 
 `gpu_memory_mb`는 CUDA일 때 서버가 지금까지 가장 많이 쓴 GPU 메모리(`torch.cuda.max_memory_allocated`)다. CPU면 `null`. 공용 GPU 사용량을 확인하는 용도다. 위 숫자는 형식 예시이며 측정값이 아니다.
+
+### `POST /api/v1/check`
+
+출발 전 사진을 등록할 때 `multipart/form-data`로 `side`(front, rear, left, right)와 `photo`(JPEG·PNG 한 장, 20 MiB 이하)를 보낸다. 차량 분리만 실행하며 서버에 사진을 저장하지 않는다.
+
+```json
+{
+  "version": "1", "request_id": "b6f1c2", "side": "left",
+  "status": "ok", "hold_reasons": [],
+  "image": {"width": 1600, "height": 1200},
+  "vehicle": {"found": true, "bbox": [0.1, 0.25, 0.9, 0.75], "area": 0.31, "ratio": 2.1333333333333333},
+  "timing_ms": {"vehicle": 82, "total": 100}
+}
+```
+
+HTTP 200에서 기준을 통과하면 `ok`, 다음 순서로 처음 해당하는 사유가 있으면 `held`와 사유 한 건을 반환한다.
+
+| 코드 | 조건 |
+|---|---|
+| `vehicle_missing` | 차량 미검출. bbox와 ratio는 null, area는 0 |
+| `vehicle_too_small` | 차량 마스크 면적이 사진의 10% 미만 |
+| `orientation_mismatch` | 좌·우측면에서 ratio가 1.7 미만이거나 전·후면에서 1.7 이상 |
+
+ratio는 EXIF 보정 후 차량 경계 상자의 픽셀 너비를 픽셀 높이로 나눈 값이다. 측면과 전후면의 구도 차이를 확인하는 휴리스틱이며 좌우 또는 앞뒤를 개별 식별하지 않는다. 기준은 `server/analysis.py`의 `SIDE_RATIO_THRESHOLD`에서 관리한다. 시간 단위는 밀리초다. 잘못된 요청은 HTTP 400 `image_unreadable`, 처리 실패는 HTTP 503 `server_busy`로 아래 공통 오류 형식을 따른다.
 
 ### `POST /api/v1/compare`
 

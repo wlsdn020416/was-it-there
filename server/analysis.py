@@ -13,8 +13,12 @@ from wit import damage, segment
 from wit.views_seg import GATE
 
 MIN_VEHICLE_OVERLAP = 0.5
+MIN_VEHICLE_AREA = 0.1
+SIDE_RATIO_THRESHOLD = 1.7
 LABELS = ("dent", "scratch", "crack", "glass_shatter", "lamp_broken", "tire_flat")
 MESSAGES = {
+    "vehicle_missing": "차를 찾지 못했어요. 차 한 면 전체가 나오도록 다시 찍어 주세요.",
+    "orientation_mismatch": "선택한 방향과 차량 구도가 맞지 않아요. 방향을 확인하고 가이드에 맞춰 다시 찍어 주세요.",
     "vehicle_missing_before": "대여 전 사진에서 차를 찾지 못했어요. 차 한 면 전체가 나온 사진을 골라 주세요.",
     "vehicle_missing_after": "반납 사진에서 차를 찾지 못했어요. 가이드에 맞춰 다시 찍어 주세요.",
     "silhouette_mismatch": "두 사진의 구도가 달라요. 가이드에 맞춰 다시 찍어 주세요.",
@@ -61,7 +65,7 @@ def align(before, after):
              if not info["found"]]
     result = dict(method="mask_similarity", after_to_before=None, silhouette_iou=0.0,
                   gate=GATE, passed=False)
-    if any(info["found"] and info["area"] < 0.1 for info in vehicles.values()):
+    if any(info["found"] and info["area"] < MIN_VEHICLE_AREA for info in vehicles.values()):
         holds.append(reason("vehicle_too_small"))
     if holds:
         return vehicles, result, holds
@@ -131,6 +135,33 @@ class Engine:
                 self.model(**inputs), threshold=segment.SCORE, target_sizes=[image.size[::-1]])
         wanted = {self.model.config.label2id[name] for name in segment.VEHICLES}
         return segment.largest(result["segmentation"].cpu().numpy(), result["segments_info"], wanted)
+
+    def check(self, side, photo_data):
+        start = perf_counter()
+        image, _ = decode(photo_data)
+        vehicle_start = perf_counter()
+        info = vehicle(self.mask(image))
+        info["ratio"] = None
+        holds = []
+        if not info["found"]:
+            holds.append(reason("vehicle_missing"))
+        else:
+            x0, y0, x1, y1 = info["bbox"]
+            # Recover integral pixel extents before testing the ratio boundary.
+            width = round((x1 - x0) * image.width)
+            height = round((y1 - y0) * image.height)
+            info["ratio"] = width / height
+            looks_sideways = info["ratio"] >= SIDE_RATIO_THRESHOLD
+            if info["area"] < MIN_VEHICLE_AREA:
+                holds.append(reason("vehicle_too_small"))
+            elif looks_sideways != (side in ("left", "right")):
+                holds.append(reason("orientation_mismatch"))
+        end = perf_counter()
+        return dict(version="1", request_id=uuid4().hex, side=side,
+                    status="held" if holds else "ok", hold_reasons=holds,
+                    image=dict(width=image.width, height=image.height), vehicle=info,
+                    timing_ms=dict(vehicle=round((end - vehicle_start) * 1000),
+                                   total=round((end - start) * 1000)))
 
     def compare(self, side, before_data, after_data):
         start = perf_counter()
