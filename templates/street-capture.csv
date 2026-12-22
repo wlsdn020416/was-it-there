@@ -1,0 +1,8 @@
+pair_id,set,car_color,body,file_1,file_2,file_close,damage_note,time,light,background,reflection,notes
+A-01,A,,,A-01-1.jpg,A-01-2.jpg,,,,,,,
+A-02,A,,,A-02-1.jpg,A-02-2.jpg,,,,,,,
+A-03,A,,,A-03-1.jpg,A-03-2.jpg,,,,,,,
+B-04,B,,,B-04-1.jpg,B-04-2.jpg,B-04-close.jpg,,,,,,
+B-05,B,,,B-05-1.jpg,B-05-2.jpg,B-05-close.jpg,,,,,,
+C-06,C,,,C-06-1.jpg,C-06-2.jpg,,,,,,,
+D-07,D,,,D-07-1.jpg,D-07-2.jpg,,,,,,,
