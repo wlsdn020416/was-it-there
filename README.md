@@ -76,7 +76,7 @@ uv run --frozen python -m pytest -q
 
 | 읽을 순서 | 확인할 내용 |
 |---|---|
-| [01 · 제품 기획서 0.2](docs/01-prd.md) | 사용 흐름, 화면 문구, 범위, 완료 조건, 일정 ([0.1 보존본](docs/archive/01-prd-v0.1.md)) |
+| [01 · 상품 기획서 0.2](docs/01-prd.md) | 문제, 목표 사용자, 핵심 기능, 성공 지표, 로드맵 ([0.1 보존본](docs/archive/01-prd-v0.1.md)) |
 | [02 · 촬영 및 평가 계획](docs/02-pilot.md) | 첫 8장, 전체 36쌍, 정답과 실패 기준 |
 | [03 · 선행 연구와 구현 순서](docs/03-engineering.md) | 쏘카·CarDD, 기존 코드의 이식 범위 |
 | [촬영 체크리스트 CSV](templates/capture.csv) | 세션과 조건이 미리 배정된 빈 기록지 |
