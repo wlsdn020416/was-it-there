@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'">
+<title>사진 가리기 · Was It There?</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #172b36; background: #f4f6f6; font: 16px/1.55 system-ui, sans-serif; word-break: keep-all }
+main { max-width: 1120px; margin: auto; padding: clamp(16px,4vw,44px) }
+h1 { font-size: clamp(25px,4vw,34px); margin: 0; letter-spacing: -.05em }
+p { margin: 6px 0 18px; color: #48606c }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 }
+button { font: inherit; font-weight: 650; color: inherit; background: white; border: 1px solid #bdcbd0; border-radius: 10px; padding: 10px 16px; min-height: 46px; cursor: pointer }
+button:disabled { opacity: .5; cursor: default }
+button:focus-visible { outline: 3px solid #eb9320 }
+#save { margin-left: auto; background: #006859; color: white; border-color: transparent }
+#stage { min-height: 36vh; display: grid; place-items: center; background: #17262e; border-radius: 14px; overflow: hidden; color: #d7e4e9 }
+canvas { display: block; max-width: 100%; max-height: 64vh; touch-action: none; cursor: crosshair; user-select: none }
+[hidden] { display: none }
+footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; color: #47606b; font-size: 14px }
+output { font-weight: 650; color: #075e53 }
+@media (max-width: 540px) {
+  nav { display: grid; grid-template-columns: 1fr 1fr }
+  button { padding: 9px 6px }
+  #save { margin: 0 }
+  #stage { min-height: 26vh }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>사진 가리기</h1>
+  <p>번호판과 얼굴을 넉넉하게 감싸도록 손가락이나 마우스로 드래그하세요.</p>
+  <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+  <nav aria-label="사진 편집">
+    <button id="open">사진 열기</button>
+    <button id="undo" disabled>하나 되돌리기</button>
+    <button id="clear" disabled>모두 지우기</button>
+    <button id="save" disabled>JPEG 저장</button>
+  </nav>
+  <div id="stage">
+    <span id="empty">사진을 열어 편집을 시작하세요.</span>
+    <canvas hidden aria-label="사진 위에 가릴 영역을 드래그하세요"></canvas>
+  </div>
+  <footer>
+    <output aria-live="polite">가린 영역 0개</output>
+    <span>기기에서만 처리하며 저장한 JPEG에는 위치 정보와 EXIF가 없습니다.</span>
+  </footer>
+</main>
+<script>
+"use strict";
+const file = document.querySelector("#file");
+const openButton = document.querySelector("#open");
+const undo = document.querySelector("#undo");
+const clearButton = document.querySelector("#clear");
+const save = document.querySelector("#save");
+const statusText = document.querySelector("output");
+const canvas = document.querySelector("canvas");
+const context = canvas.getContext("2d", {alpha: false});
+const tile = document.createElement("canvas");
+const sample = tile.getContext("2d");
+const rectangles = [];
+let photo = null;
+let drag = null;
+let busy = false;
+
+function update(message) {
+  openButton.disabled = busy || !!drag;
+  undo.disabled = clearButton.disabled = save.disabled = busy || !!drag || !rectangles.length;
+  statusText.textContent = message || "가린 영역 " + rectangles.length + "개";
+}
+
+function mosaic({x, y, w, h}) {
+  // Average only the selected pixels into at most four blocks on the long edge.
+  const block = Math.max(12, Math.ceil(Math.max(w, h) / 4));
+  tile.width = Math.ceil(w / block);
+  tile.height = Math.ceil(h / block);
+  sample.imageSmoothingQuality = "high";
+  sample.drawImage(canvas, x, y, w, h, 0, 0, tile.width, tile.height);
+  context.imageSmoothingEnabled = false;
+  context.drawImage(tile, x, y, w, h);
+}
+
+function render() {
+  context.drawImage(photo, 0, 0);
+  rectangles.forEach(mosaic);
+  update();
+}
+
+openButton.onclick = () => file.click();
+file.onchange = async () => {
+  const selected = file.files[0];
+  if (!selected) return;
+  file.value = "";
+  busy = true;
+  update("사진을 여는 중입니다.");
+  try {
+    const image = await createImageBitmap(selected, {imageOrientation: "from-image"});
+    photo?.close();
+    photo = image;
+    canvas.width = image.width;
+    canvas.height = image.height;
+    rectangles.length = 0;
+    canvas.hidden = false;
+    document.querySelector("#empty").hidden = true;
+    render();
+    busy = false;
+    update();
+  } catch {
+    busy = false;
+    update("사진을 열 수 없습니다. JPEG 또는 PNG를 선택하세요.");
+  }
+};
+
+function point(event) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: Math.max(0, Math.min(canvas.width, (event.clientX - rect.left) * canvas.width / rect.width)),
+    y: Math.max(0, Math.min(canvas.height, (event.clientY - rect.top) * canvas.height / rect.height))
+  };
+}
+
+function selection(event) {
+  const end = point(event);
+  const x = Math.floor(Math.min(drag.x, end.x));
+  const y = Math.floor(Math.min(drag.y, end.y));
+  return {x, y, w: Math.ceil(Math.max(drag.x, end.x)) - x,
+                h: Math.ceil(Math.max(drag.y, end.y)) - y};
+}
+
+canvas.onpointerdown = event => {
+  if (busy || drag || event.button !== 0 || !photo) return;
+  canvas.setPointerCapture(event.pointerId);
+  drag = {...point(event), id: event.pointerId};
+  update();
+};
+canvas.onpointermove = event => {
+  if (event.pointerId !== drag?.id) return;
+  const {x, y, w, h} = selection(event);
+  render();
+  context.strokeStyle = "#ffbc47";
+  context.lineWidth = 2 * canvas.width / canvas.getBoundingClientRect().width;
+  context.strokeRect(x, y, w, h);
+};
+canvas.onpointerup = event => {
+  if (event.pointerId !== drag?.id) return;
+  const box = selection(event);
+  if (box.w > 1 && box.h > 1) rectangles.push(box);
+  drag = null;
+  render();
+};
+canvas.onpointercancel = canvas.onlostpointercapture = event => {
+  if (event.pointerId !== drag?.id) return;
+  drag = null;
+  render();
+};
+undo.onclick = () => {
+  rectangles.pop();
+  render();
+};
+clearButton.onclick = () => {
+  rectangles.length = 0;
+  render();
+};
+save.onclick = () => {
+  busy = true;
+  update("JPEG를 만드는 중입니다.");
+  canvas.toBlob(blob => {
+    busy = false;
+    if (!blob) {
+      update("저장에 실패했습니다. 사진 크기를 줄여 다시 시도하세요.");
+      return;
+    }
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "redacted-" + Date.now() + ".jpg";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    update("가린 영역 " + rectangles.length + "개 · JPEG 저장 요청 완료");
+  }, "image/jpeg", 0.94);
+};
+</script>
+</body>
+</html>
