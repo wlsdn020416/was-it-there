@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b3b34">
+<meta name="theme-color" content="#212529">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; media-src 'self' blob:">
 <title>Was It There? · 이거 원래 있었나?</title>
 <link rel="stylesheet" href="style.css">
@@ -11,23 +11,12 @@
 <body>
 <header class="bar">
   <button class="ghost" id="back" aria-label="뒤로" hidden>←</button>
-  <strong>Was It There?</strong>
+  <strong><i class="bow" aria-hidden="true"></i>Was It There?</strong>
   <span class="mode" id="mode-badge" hidden></span>
-</header>
-
-<!-- 시작 -->
-<main id="home" class="screen">
-  <section class="hero">
-    <p class="eyebrow">렌터카 반납 전 셀프 점검</p>
-    <h1>이거 원래 있었나?</h1>
-    <p>대여 전과 반납 후, 차량 네 면을 같은 구도로 찍으면 손상 후보와 <b>같은 위치</b>를 나란히 보여드려요. 판단은 직접 하세요.</p>
-  </section>
-  <div class="stack">
-    <button class="primary big" id="start-live">사진 찍고 비교하기</button>
-    <button class="big" id="start-demo">오프라인 시연 보기</button>
-  </div>
-  <details class="panel" id="server-panel">
+  <a href="tools/redact.html" target="_blank" rel="noopener">사진 가리기</a>
+  <details id="server-panel">
     <summary>분석 서버 설정</summary>
+    <div class="panel">
     <label class="field">서버 주소
       <input id="server-url" type="url" inputmode="url" placeholder="https://….trycloudflare.com" autocomplete="off">
     </label>
@@ -35,8 +24,44 @@
       <button id="server-check">연결 확인</button>
       <span id="server-status" role="status"></span>
     </div>
+    </div>
   </details>
-  <p class="note">사진은 분석을 위해 서버로 전송되고, 서버는 처리 후 사진을 저장하지 않아요. 점수는 손상 확률이 아니며, 새 손상인지 기존 손상인지는 이용자가 확인해야 해요.</p>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div>
+      <h1>Was It There?</h1>
+      <h2>이거 원래 있었나?</h2>
+      <p>렌터카를 반납하기 전, 흠집이 처음부터 있었는지 대여 전 사진과 나란히 비교해 보세요.</p>
+      <div class="row">
+        <button class="primary big" id="start-live">사진 찍고 비교하기 <span aria-hidden="true">→</span></button>
+        <button class="big" id="start-demo">오프라인 시연 보기</button>
+      </div>
+    </div>
+    <img src="inspection.webp" alt="" width="960" height="720">
+  </section>
+  <section class="features" aria-label="차량 점검 순서">
+    <article>
+      <i class="symbol photo" aria-hidden="true"></i>
+      <h3>차량 네 면 촬영</h3>
+      <p>가이드에 맞춰 앞뒤와 양옆을 찍어요. 앨범에 있는 사진도 쓸 수 있어요.</p>
+    </article>
+    <article>
+      <i class="symbol inspect" aria-hidden="true"></i>
+      <h3>같은 위치 비교</h3>
+      <p>표시된 손상 후보나 궁금한 곳을 누르면 두 사진의 같은 부분을 확대해 보여줘요.</p>
+    </article>
+    <article>
+      <i class="symbol record" aria-hidden="true"></i>
+      <h3>확인 기록 저장</h3>
+      <p>위치마다 확인한 내용과 메모를 남기고 차량 한 대의 기록을 파일로 저장해요.</p>
+    </article>
+  </section>
+  <footer>
+    <strong>Was It There?</strong>
+    <div>분석 서버는 전송된 사진을 처리한 뒤 저장하지 않아요.<br>점수는 손상 확률이 아니며, 기존 손상 여부는 사진을 보고 직접 확인해 주세요.</div>
+  </footer>
 </main>
 
 <!-- 시연 세트 선택 -->

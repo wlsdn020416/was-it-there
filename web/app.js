@@ -52,6 +52,17 @@ function show(id, {push = true} = {}) {
 }
 $("back").onclick = () => show(state.history.pop() || "home", {push: false});
 
+const serverPanel = $("server-panel");
+document.addEventListener("click", (event) => {
+  if (!serverPanel.contains(event.target)) serverPanel.open = false;
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && serverPanel.open) {
+    serverPanel.open = false;
+    serverPanel.querySelector("summary").focus();
+  }
+});
+
 let toastTimer = 0;
 function toast(message) {
   const el = $("toast");
