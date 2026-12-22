@@ -130,12 +130,14 @@ function layout({record, sides, labels}) {
       : !side.before || !side.after ? missing + " 사진 필요"
       : targets.length ? `위치 ${targets.length}곳   ·   확인 ${reviewed}곳`
       : side.analysis?.status === "ok" ? "표시된 후보 없음" : "";
+    const existing = side.analysis?.status === "ok" ? side.analysis.existing_candidates?.length || 0 : 0;
+    const detailText = existing ? `${detail}${detail ? "   ·   " : ""}기존 ${existing}곳 제외` : detail;
     add(83, (ctx, y) => {
       ctx.fillStyle = "#e1e9f1";
       ctx.fillRect(MARGIN, y, CONTENT, 2);
       text(ctx, name, MARGIN, y + 21, 35, INK, 700);
       text(ctx, status, 245, y + 22, 33, color, 700);
-      text(ctx, detail, 520, y + 23, 31, MUTED);
+      text(ctx, detailText, 520, y + 23, 31, MUTED);
     });
     for (const hold of side.analysis?.hold_reasons || []) paragraph(hold.message, AMBER);
   }

@@ -268,7 +268,8 @@ function applyAnalysis(side, data) {
   side.analysis = data;
   side.status = data.status === "ok" ? "done" : data.status === "held" ? "held" : "error";
   side.message = (data.hold_reasons || []).map((r) => r.message).join(" ") ||
-    (data.status === "ok" ? `손상 후보 ${data.candidates.length}개` : "");
+    (data.status === "ok" ? `손상 후보 ${data.candidates.length}개` +
+      (data.existing_candidates?.length ? ` · 기존 ${data.existing_candidates.length}개 제외` : "") : "");
 }
 
 // ---------- 시작 ----------
@@ -574,6 +575,10 @@ function fitCanvas(canvas, aspect) {
 function targetsOf(side) {
   const list = [];
   (side.analysis?.candidates || []).forEach((c, i) => list.push({id: c.id, number: i + 1, kind: "candidate", candidate: c}));
+  // 출발 전에도 있던 후보는 숨기되, 펼쳤거나 이미 확인한 것은 보인다
+  (side.analysis?.existing_candidates || []).forEach((c, i) => {
+    if (side.showExisting || side.reviews[c.id]) list.push({id: c.id, number: `E${i + 1}`, kind: "candidate", existing: true, candidate: c});
+  });
   side.userTargets.forEach((u, i) => list.push({id: u.id, number: i + 1, kind: "user", point: u.after_point}));
   return list;
 }
@@ -592,6 +597,18 @@ function renderResult() {
       ? `비교를 보류했어요. ${side.message} 반납 사진의 후보는 참고로만 보여드려요.`
       : side.message;
   if (analysis?.dropped_outside_vehicle) banner.textContent += ` 차량 밖에서 나온 후보 ${analysis.dropped_outside_vehicle}개는 제외했어요.`;
+  const existing = side.status === "done" ? analysis.existing_candidates?.length || 0 : 0;
+  if (existing) {
+    const line = document.createElement("span");
+    line.className = "existing-line";
+    line.textContent = `출발 전 사진의 같은 위치에도 있던 후보 ${existing}개는 제외했어요. `;
+    const toggle = document.createElement("button");
+    toggle.className = "link";
+    toggle.textContent = side.showExisting ? "숨기기" : "보기";
+    toggle.onclick = () => { side.showExisting = !side.showExisting; renderResult(); };
+    line.append(toggle);
+    banner.append(line);
+  }
   for (const warning of analysisWarnings(state.side, side)) {
     const line = document.createElement("span");
     line.className = "warn-line";
@@ -616,8 +633,8 @@ function renderResult() {
     li.className = "card";
     const review = side.reviews[t.id];
     const title = t.kind === "candidate" ? (t.candidate.label_ko || LABELS[t.candidate.label] || t.candidate.label) : "직접 지정한 위치";
-    const detail = t.kind === "candidate" ? `점수 ${t.candidate.score.toFixed(2)} · 확률 아님` : "내가 누른 곳";
-    li.innerHTML = `<span class="badge ${t.kind === "user" ? "user" : ""}">${t.kind === "user" ? "U" + t.number : t.number}</span>
+    const detail = t.existing ? "출발 전 같은 위치에도 후보 있음" : t.kind === "candidate" ? `점수 ${t.candidate.score.toFixed(2)} · 확률 아님` : "내가 누른 곳";
+    li.innerHTML = `<span class="badge ${t.kind === "user" ? "user" : t.existing ? "existing" : ""}">${t.kind === "user" ? "U" + t.number : t.number}</span>
       <div><b></b><small>${detail}</small></div>`;
     li.querySelector("b").textContent = title;
     if (review) {
@@ -649,13 +666,14 @@ function drawResultCanvas(side) {
       ctx.beginPath();
       poly.forEach(([x, y], i) => (i ? ctx.lineTo(x * W, y * H) : ctx.moveTo(x * W, y * H)));
       ctx.closePath();
+      const color = t.existing ? "#7b8794" : "#ff7a1a";
       ctx.lineWidth = 3 * ratio;
-      ctx.strokeStyle = "#ff7a1a";
-      ctx.fillStyle = "rgba(255,122,26,.22)";
+      ctx.strokeStyle = color;
+      ctx.fillStyle = t.existing ? "rgba(123,135,148,.22)" : "rgba(255,122,26,.22)";
       ctx.fill();
       ctx.stroke();
       const [x0, y0] = t.candidate.after.bbox;
-      label(ctx, String(t.number), x0 * W, y0 * H, "#ff7a1a");
+      label(ctx, String(t.number), x0 * W, y0 * H, color);
     } else {
       const [x, y] = t.point;
       ctx.beginPath();
@@ -778,7 +796,7 @@ function renderCompare(loadReview = false) {
     const poly = target.kind === "candidate"
       ? (target.candidate.after.polygon?.length ? target.candidate.after.polygon : boxPolygon(target.candidate.after.bbox))
       : circle(target.point, 0.012);
-    const color = target.kind === "candidate" ? "#ff7a1a" : "#2f6fed";
+    const color = target.existing ? "#7b8794" : target.kind === "candidate" ? "#ff7a1a" : "#2f6fed";
     strokePolygon(afterView, poly, color, false);
     strokePolygon(beforeView, poly.map((p) => applyMatrix(m, p)), color, true);
   }
@@ -847,6 +865,7 @@ function renderSummary() {
     if (side.status === "empty") items.push(side.before ? "반납 사진을 아직 찍지 않았어요" : "출발 전 사진이 없어요");
     if (side.status === "done") {
       const details = [`손상 후보 ${side.analysis.candidates.length}개`];
+      if (side.analysis.existing_candidates?.length) details.push(`기존 ${side.analysis.existing_candidates.length}개 제외`);
       if (side.userTargets.length) details.push(`직접 지정 ${side.userTargets.length}곳`);
       if (targets.length) details.push(`확인 ${reviewed}/${targets.length}`);
       items.push(details.join(" · "));
