@@ -14,8 +14,10 @@
 ### `GET /api/v1/health`
 
 ```json
-{"ok": true, "version": "1", "device": "cuda", "models_loaded": true}
+{"ok": true, "version": "1", "device": "cuda", "models_loaded": true, "gpu_memory_mb": 2140}
 ```
+
+`gpu_memory_mb`는 CUDA일 때 서버가 지금까지 가장 많이 쓴 GPU 메모리(`torch.cuda.max_memory_allocated`)다. CPU면 `null`. 공용 GPU 사용량을 확인하는 용도다. 위 숫자는 형식 예시이며 측정값이 아니다.
 
 ### `POST /api/v1/compare`
 
@@ -83,6 +85,7 @@
 | `alignment.silhouette_iou` | 행렬로 옮긴 반납 차량 마스크와 대여 전 차량 마스크의 IoU |
 | `alignment.passed` | `silhouette_iou ≥ gate`. `false`면 `status`는 `held` |
 | `candidates` | 반납 사진의 손상 후보. `status`가 `held`여도 반납 사진의 후보는 보여줄 수 있도록 채운다. 이때 `before`는 `null` |
+| `dropped_outside_vehicle` | 손상 후보 중 반납 사진 차량 마스크와 겹치는 비율이 0.5 미만이라 뺀 개수. 이 기준은 2026-12-22 길거리 사진을 보기 전에 정했다 |
 | `candidates[].label` | `dent` 찌그러짐 · `scratch` 긁힘 · `crack` 균열 · `glass_shatter` 유리 파손 · `lamp_broken` 램프 파손 · `tire_flat` 타이어 공기압 저하 의심 |
 | `candidates[].after.polygon` | 후보 마스크의 단순화 다각형(꼭짓점 64개 이하) |
 | `candidates[].before.inside` | 옮긴 위치가 대여 전 사진 안에 완전히 들어오는지. `false`면 그 후보는 "범위 밖"으로 보류 |
