@@ -43,11 +43,14 @@ def test_batch_uses_engine_and_counts_all_rows(tmp_path, monkeypatch):
     totals = report["overall"]
     assert (totals["total"], totals["captured"], totals["analyzed"]) == (4, 3, 2)
     assert totals["missing"] == totals["held"] == totals["errors"] == 1
-    assert totals["candidates"] == totals["dropped_outside_vehicle"] == 2
+    assert totals["candidates"] == 1  # Only the held pair keeps its unmatched candidate.
+    assert totals["dropped_outside_vehicle"] == 2
     assert report["by_set"]["C"]["hold_reasons"] == {"vehicle_missing_before": 1}
     assert report["by_side"]["right"]["ok"] == 1
     assert json.loads((dest / "D-04-R.json").read_text(encoding="utf-8"))["status"] == "error"
     with Image.open(dest / "C-03-L.jpg") as image:
         assert image.size == (120, 80)
         assert image.getpixel((60, 40))[2] < 230
-    assert json.loads((dest / "A-01-RS.json").read_text(encoding="utf-8"))["version"] == "1"
+    result = json.loads((dest / "A-01-RS.json").read_text(encoding="utf-8"))
+    assert result["version"] == "1"
+    assert result["candidates"] == [] and len(result["existing_candidates"]) == 1

@@ -89,11 +89,20 @@ ratio는 EXIF 보정 후 차량 경계 상자의 픽셀 너비를 픽셀 높이�
       "before": {"bbox": [0.40, 0.58, 0.46, 0.61], "inside": true}
     }
   ],
+  "existing_candidates": [
+    {
+      "id": "e1", "label": "scratch", "label_ko": "긁힘", "score": 0.68,
+      "after": {"bbox": [0.5, 0.4, 0.6, 0.5], "polygon": [[0.5, 0.4], [0.6, 0.4], [0.6, 0.5], [0.5, 0.5]]},
+      "before": {"bbox": [0.485, 0.4088, 0.5862, 0.51], "inside": true},
+      "matched_before": {"bbox": [0.485, 0.4088, 0.5862, 0.51], "label": "dent", "label_ko": "찌그러짐", "score": 0.54, "iou": 1.0}
+    }
+  ],
+  "before_candidate_count": 1,
   "models": {
     "vehicle": {"name": "facebook/mask2former-swin-tiny-coco-instance", "revision": "22c4a2f…"},
     "damage":  {"name": "sosa123454321/cekicin-cardd-yolov8s-seg-onnx", "revision": "e1d63c4…"}
   },
-  "timing_ms": {"vehicle": 210, "damage": 45, "total": 300}
+  "timing_ms": {"vehicle": 210, "damage_before": 44, "damage": 45, "total": 340}
 }
 ```
 
@@ -108,11 +117,21 @@ ratio는 EXIF 보정 후 차량 경계 상자의 픽셀 너비를 픽셀 높이�
 | `alignment.after_to_before` | 반납 사진의 정규화 좌표 `(x, y)`를 대여 전 사진 좌표로 옮기는 2×3 행렬. `x' = a·x + b·y + c`, `y' = d·x + e·y + f`. 이동·배율(필요하면 작은 회전)만 쓴다. 이용자가 직접 누른 위치도 웹앱이 이 행렬로 옮긴다 |
 | `alignment.silhouette_iou` | 행렬로 옮긴 반납 차량 마스크와 대여 전 차량 마스크의 IoU |
 | `alignment.passed` | `silhouette_iou ≥ gate`. `false`면 `status`는 `held` |
-| `candidates` | 반납 사진의 손상 후보. `status`가 `held`여도 반납 사진의 후보는 보여줄 수 있도록 채운다. 이때 `before`는 `null` |
+| `candidates` | 출발 전 후보와 대응되지 않은 반납 후보(c1, c2, …). 보류 시 대조를 건너뛰므로 반납 후보를 그대로 담고 각 `before`는 `null`이다. |
+| `existing_candidates` | 출발 전에도 같은 위치에서 후보가 검출된 반납 후보(e1, e2, …). 기존 후보 구조에 `matched_before`를 추가한다. 정렬 보류 시 빈 배열이다. |
+| `existing_candidates[].matched_before` | 출발 전 실제 검출 상자 `bbox`와 `label`, `label_ko`, `score`, 반납 후보를 옮긴 상자와의 `iou`. 두 상자 모두 출발 전 사진의 정규화 좌표를 사용한다. |
+| `before_candidate_count` | 출발 전 후보 중 차량 마스크와 50% 이상 겹치는 후보 수. 출발 전 차량 미검출 시 0이다. |
+| `timing_ms.damage_before` | 출발 전 손상 후보 추출·필터 시간(ms). `damage`는 반납 후보 처리와 대조 시간이다. |
 | `dropped_outside_vehicle` | 손상 후보 중 반납 사진 차량 마스크와 겹치는 비율이 0.5 미만이라 뺀 개수. 이 기준은 2026-12-22 길거리 사진을 보기 전에 정했다 |
 | `candidates[].label` | `dent` 찌그러짐 · `scratch` 긁힘 · `crack` 균열 · `glass_shatter` 유리 파손 · `lamp_broken` 램프 파손 · `tire_flat` 타이어 공기압 저하 의심 |
 | `candidates[].after.polygon` | 후보 마스크의 단순화 다각형(꼭짓점 64개 이하) |
 | `candidates[].before.inside` | 옮긴 위치가 대여 전 사진 안에 완전히 들어오는지. `false`면 그 후보는 "범위 밖"으로 보류 |
+
+### 기존 후보 대조
+
+정렬을 통과한 경우에만 반납 후보의 `before.bbox`를 출발 전 후보 상자와 비교한다. IoU가 0.2 이상이거나 옮긴 상자의 중심이 출발 전 상자 안(경계 포함)에 있으면 기존 후보로 분류한다. 라벨이 달라도 대조하며, 여러 후보가 일치하면 IoU가 가장 높은 후보를 선택한다. 동률이면 먼저 검출된 후보를 사용한다.
+
+두 목록은 사진에서 검출된 위치의 일치 여부를 나타낸다. 출발 전 후보가 없더라도 실제 손상의 발생 시점은 이용자가 사진을 보고 확인해야 한다.
 
 ### 보류·오류 코드
 

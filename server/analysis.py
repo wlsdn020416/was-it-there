@@ -10,9 +10,11 @@ from PIL import Image, ImageOps
 from skimage.measure import find_contours
 
 from wit import damage, segment
+from wit.benchmark import iou as box_iou
 from wit.views_seg import GATE
 
 MIN_VEHICLE_OVERLAP = 0.5
+EXISTING_MATCH_IOU = 0.2
 MIN_VEHICLE_AREA = 0.1
 SIDE_RATIO_THRESHOLD = 1.7
 LABELS = ("dent", "scratch", "crack", "glass_shatter", "lamp_broken", "tire_flat")
@@ -110,6 +112,28 @@ def candidate(index, category, score, mask, alignment):
                 score=float(score), after=dict(bbox=box, polygon=polygon), before=before)
 
 
+def on_vehicle(mask, vehicle_mask):
+    return np.count_nonzero(mask & vehicle_mask) >= MIN_VEHICLE_OVERLAP * np.count_nonzero(mask)
+
+
+def existing_match(mapped, previous):
+    """Pick the qualifying box with highest IoU, keeping detector order for ties."""
+    box = np.asarray(mapped)
+    cx, cy = (box[:2] + box[2:]) / 2
+    best = None
+    for detection in previous:
+        bounds = detection["bbox"]
+        x0, y0, x1, y1 = bounds
+        # Normalization and projection can put exact threshold hits a few ulps below 0.2.
+        overlap = round(float(box_iou(box, np.asarray(bounds))), 14)
+        contains = x0 <= cx <= x1 and y0 <= cy <= y1
+        if overlap < EXISTING_MATCH_IOU and not contains:
+            continue
+        if best is None or overlap > best["iou"]:
+            best = dict(detection, iou=overlap)
+    return best
+
+
 class Engine:
     def __init__(self):
         import torch
@@ -170,24 +194,38 @@ class Engine:
         vehicle_start = perf_counter()
         before_mask, after_mask = self.mask(before), self.mask(after)
         vehicles, alignment, holds = align(before_mask, after_mask)
+        before_start = perf_counter()
+        previous = []
+        if vehicles["before"]["found"]:
+            for category, score, mask in damage.segment(before, self.runner):
+                if on_vehicle(mask, before_mask):
+                    previous.append(dict(bbox=bbox(mask), label=LABELS[category],
+                                         label_ko=damage.LABELS[category], score=float(score)))
         damage_start = perf_counter()
         candidates = []
+        existing = []
         dropped = 0
         for category, score, mask in damage.segment(after, self.runner):
             # A missing vehicle mask cannot establish that a candidate is outside.
-            if vehicles["after"]["found"]:
-                overlap = np.count_nonzero(mask & after_mask) / np.count_nonzero(mask)
-                if overlap < MIN_VEHICLE_OVERLAP:
-                    dropped += 1
-                    continue
-            candidates.append(candidate(len(candidates) + 1, category, score, mask, alignment))
+            if vehicles["after"]["found"] and not on_vehicle(mask, after_mask):
+                dropped += 1
+                continue
+            item = candidate(len(candidates) + 1, category, score, mask, alignment)
+            match = existing_match(item["before"]["bbox"], previous) if alignment["passed"] else None
+            if match is None:
+                candidates.append(item)
+            else:
+                item.update(id=f"e{len(existing) + 1}", matched_before=match)
+                existing.append(item)
         end = perf_counter()
         return dict(version="1", request_id=uuid4().hex, side=side,
                     status="held" if holds else "ok", hold_reasons=holds,
                     images=dict(before=first, after=second), vehicle=vehicles,
                     alignment=alignment, candidates=candidates, dropped_outside_vehicle=dropped,
+                    existing_candidates=existing, before_candidate_count=len(previous),
                     models=dict(vehicle=dict(name=segment.MODEL, revision=segment.REVISION),
                                 damage=dict(name=damage.REPO, revision=damage.REVISION)),
-                    timing_ms=dict(vehicle=round((damage_start - vehicle_start) * 1000),
+                    timing_ms=dict(vehicle=round((before_start - vehicle_start) * 1000),
+                                   damage_before=round((damage_start - before_start) * 1000),
                                    damage=round((end - damage_start) * 1000),
                                    total=round((end - start) * 1000)))

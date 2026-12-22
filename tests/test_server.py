@@ -5,7 +5,7 @@ from PIL import Image
 from fastapi.testclient import TestClient
 
 from server import main
-from server.analysis import Engine, align, candidate, decode, damage
+from server.analysis import Engine, align, candidate, decode, damage, existing_match
 
 
 def photo():
@@ -69,10 +69,14 @@ def test_api(monkeypatch):
         assert response.headers["access-control-allow-origin"] == "*"
         result = response.json()
         assert result["status"] == "ok" and result["images"]["after"]["width"] == 80
-        assert result["candidates"][0]["label"] == "scratch"
+        assert result["candidates"] == []
+        assert result["existing_candidates"][0]["matched_before"]["label"] == "scratch"
+        assert result["before_candidate_count"] == 1
+        assert "damage_before" in result["timing_ms"]
         monkeypatch.setattr(engine, "mask", lambda image: None)
         held = post().json()
         assert held["status"] == "held" and held["candidates"][0]["before"] is None
+        assert held["existing_candidates"] == [] and held["before_candidate_count"] == 0
         assert held["dropped_outside_vehicle"] == 0
         files["after"] = ("bad.jpg", b"bad")
         assert post().json()["hold_reasons"][0]["code"] == "image_unreadable"
@@ -150,6 +154,58 @@ def test_after_vehicle_overlap_includes_half(monkeypatch):
     assert result["dropped_outside_vehicle"] == 1
     assert [(c["id"], c["label"]) for c in result["candidates"]] == [
         ("c1", "scratch"), ("c2", "crack")]
+
+
+def test_existing_match_threshold_and_center():
+    mapped = [0.1, 0.1, 0.4, 0.4]
+    # The center is outside both boxes. Only the first reaches 0.2 IoU.
+    edge = dict(bbox=[0.3, 0.1, 0.6, 0.4])
+    assert existing_match(mapped, [edge])["iou"] == 0.2
+    assert existing_match(mapped, [dict(bbox=[0.301, 0.1, 0.601, 0.4])]) is None
+    tiny = dict(bbox=[0.24, 0.24, 0.26, 0.26])
+    assert existing_match(mapped, [tiny])["iou"] < 0.2
+    assert existing_match(mapped, [tiny, edge])["bbox"] == edge["bbox"]
+
+
+def test_existing_candidates_use_projected_location(monkeypatch):
+    engine = Engine.__new__(Engine)
+    engine.runner = None
+
+    def rectangle(x, width=6):
+        mask = np.zeros((100, 80), bool)
+        mask[30:60, x:x + width] = True
+        return mask
+
+    masks = iter([rectangle(16, 60), rectangle(0, 60)])
+    monkeypatch.setattr(engine, "mask", lambda image: next(masks))
+    detections = iter([
+        [(0, 0.7, rectangle(24)), (1, 0.9, rectangle(0))],
+        [(1, 0.8, rectangle(8)), (1, 0.6, rectangle(40))],
+    ])
+    monkeypatch.setattr(damage, "segment", lambda image, runner: next(detections))
+    result = engine.compare("left", photo(), photo())
+    assert result["before_candidate_count"] == 1
+    assert result["dropped_outside_vehicle"] == 0
+    new, = result["candidates"]
+    old, = result["existing_candidates"]
+    assert new["id"] == "c1" and new["after"]["bbox"][0] == 0.5
+    assert old["id"] == "e1" and old["label"] == "scratch"
+    assert old["matched_before"] == dict(bbox=[0.3, 0.3, 0.375, 0.6],
+                                         label="dent", label_ko="찌그러짐", score=0.7, iou=1)
+
+
+def test_misaligned_pair_keeps_after_candidates(monkeypatch):
+    engine = Engine.__new__(Engine)
+    engine.runner = None
+    full = np.ones((100, 80), bool)
+    masks = iter([full, np.tri(100, 80, dtype=bool)])
+    monkeypatch.setattr(engine, "mask", lambda image: next(masks))
+    monkeypatch.setattr(damage, "segment", lambda image, runner: [(0, 0.7, full)])
+    result = engine.compare("front", photo(), photo())
+    assert result["hold_reasons"][0]["code"] == "silhouette_mismatch"
+    assert result["before_candidate_count"] == 1
+    assert result["existing_candidates"] == []
+    assert result["candidates"][0]["before"] is None
 
 
 def test_cuda_cap_and_peak(monkeypatch):
