@@ -1,5 +1,6 @@
 // Was It There? 1단계 모바일 웹앱. 결과 형식은 docs/05-api.md(v1)를 따른다.
 import {SIDES, guideSVG} from "./guides.js";
+import {buildReportPNG} from "./report.js";
 
 const $ = (id) => document.getElementById(id);
 const API_VERSION = "1";
@@ -17,7 +18,12 @@ const params = new URLSearchParams(location.search);
 // 로컬 개발처럼 포트가 다를 때만 ?server=로 지정한다.
 const SERVER = (params.get("server") || location.origin).replace(/\/+$/, "");
 
+// 차량 윤곽(bbox) 가로/세로 비율. 측면은 길고 전·후면은 정사각형에 가깝다. docs/reports/16-street.md 측정값 참고.
+const SIDE_MIN_RATIO = 1.7;
+
 const state = {
+  flow: "register",            // register: 출발 전 등록, return: 반납
+  registration: null,          // IndexedDB에 저장된 출발 전 사진
   side: "left",
   sides: {},
   target: null,
@@ -38,6 +44,50 @@ function resetSides() {
 }
 resetSides();
 
+// ---------- 휴대폰 저장소(IndexedDB) ----------
+// 출발 전 사진은 서버가 아니라 이 휴대폰에만 둔다. 한 번에 한 건만 보관한다.
+const DB_NAME = "was-it-there", STORE = "registration", KEY = "current";
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function dbRequest(mode, fn) {
+  const db = await openDB();
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, mode);
+      const req = fn(tx.objectStore(STORE));
+      tx.oncomplete = () => resolve(req?.result);
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  } finally {
+    db.close();
+  }
+}
+const loadRegistration = () => dbRequest("readonly", (s) => s.get(KEY)).catch(() => null);
+const saveRegistration = (value) => dbRequest("readwrite", (s) => s.put(value, KEY));
+const deleteRegistration = () => dbRequest("readwrite", (s) => s.delete(KEY));
+
+function formatTime(iso) {
+  const d = new Date(iso);
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+let confirmDelete = false;
+function renderHome() {
+  const reg = state.registration;
+  confirmDelete = false;
+  $("home-registered").hidden = !reg;
+  if (reg) $("home-registered").textContent = `${formatTime(reg.created_at)}에 출발 전 사진 ${Object.keys(reg.sides).length}장을 등록했어요`;
+  $("start-main").querySelector("span").textContent = reg ? "반납 사진 찍기" : "출발 전 사진 등록";
+  $("start-sub").hidden = !reg;
+  $("start-sub").textContent = "등록 삭제";
+}
+
 // ---------- 화면 전환 ----------
 const SCREENS = ["home", "capture", "result", "compare", "summary"];
 function show(id, {push = true} = {}) {
@@ -47,6 +97,7 @@ function show(id, {push = true} = {}) {
   $("toast").hidden = true;
   $("back").hidden = id === "home";
   window.scrollTo(0, 0);
+  if (id === "home") renderHome();
   if (id === "capture") renderCapture();
   if (id === "result") renderResult();
   if (id === "compare") renderCompare(true);
@@ -104,9 +155,23 @@ async function setPhoto(sideId, slot, blob, name) {
   side.userTargets = [];
   side.status = side.before && side.after ? "ready" : "empty";
   side.message = "";
+  side.check = null;
+  if (state.flow === "register") {
+    advanceSide(sideId);
+    renderCapture();
+    checkPhoto(sideId, photo);
+    return;
+  }
   renderCapture();
   if (side.before && side.after) analyze(sideId);
 }
+// 다음에 찍을 면으로 넘어간다
+function advanceSide(sideId) {
+  const slot = phaseSlot();
+  const next = SIDES.find((s) => !state.sides[s.id][slot]);
+  if (next && sideId === state.side) state.side = next.id;
+}
+const phaseSlot = () => (state.flow === "register" ? "before" : "after");
 
 // ---------- 서버 ----------
 async function fetchWithTimeout(url, options = {}, ms = 90000) {
@@ -140,13 +205,65 @@ async function analyze(sideId) {
     side.status = "error";
     side.message = error.name === "AbortError" ? "서버 응답이 너무 늦어요. 잠시 후 다시 시도해 주세요." : "분석 서버에 연결하지 못했어요. 잠시 후 다시 분석해 주세요.";
   }
-  // 지금 보고 있는 면의 분석이 끝나면 결과 화면으로 바로 넘어간다
-  if (side.analysis && state.side === sideId && !$("capture").hidden && $("camera").hidden && $("redact").hidden) {
-    show("result");
+  // 출발 전 사진이 있는 면의 분석이 모두 끝나면 전체 결과로 넘어간다
+  const pending = SIDES.some((s) => {
+    const x = state.sides[s.id];
+    return x.before && !["done", "held", "error"].includes(x.status);
+  });
+  if (!pending && !$("capture").hidden && $("camera").hidden && $("redact").hidden) {
+    show("summary");
     return;
   }
-  renderCapture();
+  if (!$("capture").hidden) renderCapture();
 }
+// ---------- 방향 검사 ----------
+// 고른 면과 사진 속 차량 모양이 맞는지 본다. 측면과 전·후면만 구분하고, 좌·우나 앞·뒤는 구분하지 못한다.
+function vehicleRatio(vehicle, photo) {
+  if (!vehicle?.found || !vehicle.bbox || !photo) return null;
+  const [x0, y0, x1, y1] = vehicle.bbox;
+  const h = (y1 - y0) * photo.height;
+  return h > 0 ? ((x1 - x0) * photo.width) / h : null;
+}
+function orientationWarning(sideId, ratio) {
+  if (ratio == null) return "";
+  const isSide = sideId === "left" || sideId === "right";
+  if (isSide && ratio < SIDE_MIN_RATIO) return "옆면이 아니라 앞이나 뒤에서 찍은 사진 같아요.";
+  if (!isSide && ratio >= SIDE_MIN_RATIO) return "앞이나 뒤가 아니라 옆면을 찍은 사진 같아요.";
+  return "";
+}
+function analysisWarnings(sideId, side) {
+  const v = side.analysis?.vehicle;
+  if (!v) return [];
+  const out = [];
+  const before = orientationWarning(sideId, vehicleRatio(v.before, side.before));
+  const after = orientationWarning(sideId, vehicleRatio(v.after, side.after));
+  if (before) out.push(`출발 전 사진: ${before}`);
+  if (after) out.push(`반납 사진: ${after}`);
+  return out;
+}
+// 등록 사진 확인: 차량 분리만 하는 /api/v1/check로 차가 잘 보이는지와 방향을 본다. 서버는 사진을 저장하지 않는다.
+async function checkPhoto(sideId, photo) {
+  const side = state.sides[sideId];
+  const token = side.token;
+  side.check = {state: "busy", message: "차량이 잘 보이는지 확인하고 있어요…"};
+  renderCapture();
+  try {
+    const form = new FormData();
+    form.append("side", sideId);
+    form.append("photo", await uploadBlob(photo), "photo.jpg");
+    const response = await fetchWithTimeout(`${SERVER}/api/v1/check`, {method: "POST", body: form}, 30000);
+    const data = await response.json();
+    if (token !== side.token) return;
+    if (!response.ok || data.version !== API_VERSION) throw new Error();
+    const message = (data.hold_reasons || []).map((r) => r.message).join(" ");
+    side.check = data.status === "ok" ? {state: "done", message: "차량이 잘 보여요."} : {state: "warn", message};
+  } catch {
+    if (token !== side.token) return;
+    side.check = null;   // 확인을 못 해도 등록은 할 수 있다
+  }
+  if (!$("capture").hidden) renderCapture();
+}
+
 function applyAnalysis(side, data) {
   side.analysis = data;
   side.status = data.status === "ok" ? "done" : data.status === "held" ? "held" : "error";
@@ -155,72 +272,143 @@ function applyAnalysis(side, data) {
 }
 
 // ---------- 시작 ----------
-$("start-live").onclick = () => show("capture");
+function startRegister() {
+  resetSides();
+  state.flow = "register";
+  state.side = "left";
+  show("capture");
+}
+async function startReturn() {
+  resetSides();
+  state.flow = "return";
+  const reg = state.registration;
+  for (const s of SIDES) {
+    const saved = reg.sides[s.id];
+    if (saved) state.sides[s.id].before = await photoFromBlob(saved.blob, saved.name);
+  }
+  state.side = "left";
+  show("capture");
+}
+$("start-main").onclick = () => (state.registration ? startReturn() : startRegister());
+$("start-sub").onclick = async () => {
+  if (!confirmDelete) {
+    confirmDelete = true;
+    $("start-sub").textContent = "한 번 더 누르면 삭제";
+    return;
+  }
+  await deleteRegistration().catch(() => {});
+  state.registration = null;
+  renderHome();
+  toast("등록한 사진을 지웠어요.");
+};
 
 // ---------- 촬영 화면 ----------
 const STATUS_TEXT = {empty: "미촬영", ready: "준비", busy: "분석 중", done: "완료", held: "보류", error: "오류"};
 const STATUS_CLASS = {done: "done", held: "held", error: "error", busy: "busy"};
 
+function tabState(side) {
+  if (state.flow === "register") {
+    if (!side.before) return {text: "미촬영", cls: ""};
+    if (side.check?.state === "warn") return {text: "확인 필요", cls: "held"};
+    return {text: "촬영함", cls: "done"};
+  }
+  if (!side.before) return {text: "사진 없음", cls: ""};
+  if (!side.after) return {text: "미촬영", cls: ""};
+  return {text: STATUS_TEXT[side.status], cls: STATUS_CLASS[side.status] || ""};
+}
+function setThumb(el, photo, sideId, alt) {
+  el.replaceChildren();
+  if (photo) {
+    const img = document.createElement("img");
+    img.src = photo.url;
+    img.alt = alt;
+    el.append(img);
+  } else {
+    el.innerHTML = guideSVG(sideId);
+  }
+}
 function renderCapture() {
-  const photoCount = Object.values(state.sides).reduce((sum, s) =>
-    sum + Number(!!s.before) + Number(!!s.after), 0);
-  $("photo-count").textContent = `사진 ${photoCount} / ${SIDES.length * 2}장`;
+  const register = state.flow === "register";
+  const slot = phaseSlot();
+  const taken = SIDES.filter((s) => state.sides[s.id][slot]).length;
+  $("capture-title").textContent = register ? "출발 전 사진 등록" : "반납 사진";
+  $("photo-count").textContent = `${taken} / ${SIDES.length}면`;
   const tabs = $("side-tabs");
   tabs.replaceChildren();
   for (const s of SIDES) {
-    const side = state.sides[s.id];
+    const t = tabState(state.sides[s.id]);
     const button = document.createElement("button");
     button.setAttribute("role", "tab");
     button.setAttribute("aria-selected", String(s.id === state.side));
-    const partial = side.status === "empty" && (side.before || side.after);
-    button.innerHTML = `<span>${s.ko}</span><span class="dot ${STATUS_CLASS[side.status] || ""}">${partial ? "1 / 2장" : STATUS_TEXT[side.status]}</span>`;
+    button.innerHTML = `<span>${s.ko}</span><span class="dot ${t.cls}">${t.text}</span>`;
     button.onclick = () => { state.side = s.id; renderCapture(); };
     tabs.append(button);
   }
   const meta = SIDES.find((s) => s.id === state.side);
   const side = state.sides[state.side];
-  $("side-hint").textContent = meta.hint;
-  for (const slot of ["before", "after"]) {
-    const thumb = $(`thumb-${slot}`);
-    thumb.replaceChildren();
-    if (side[slot]) {
-      const img = document.createElement("img");
-      img.src = side[slot].url;
-      img.alt = `${meta.ko} ${slot === "before" ? "대여 전" : "반납 후"} 사진`;
-      thumb.append(img);
-    } else {
-      thumb.innerHTML = guideSVG(state.side);
-    }
+  $("side-hint").textContent = register ? meta.hint : `${meta.hint} 카메라에 출발 전 사진이 겹쳐 보여요.`;
+  $("ref-slot").hidden = register;
+  if (!register) setThumb($("thumb-ref"), side.before, state.side, `${meta.ko} 출발 전 사진`);
+  $("main-label").textContent = register ? `${meta.ko} · 출발 전` : `${meta.ko} · 반납`;
+  setThumb($("thumb-main"), side[slot], state.side, `${meta.ko} ${register ? "출발 전" : "반납"} 사진`);
+  $("redact-main").hidden = !side[slot] || side.status === "busy";
+
+  const status = $("side-status");
+  if (register) {
+    status.textContent = side.check?.message || (side.before ? "찍었어요. 다른 면도 찍어 주세요." : "가이드에 맞춰 찍어 주세요.");
+    status.dataset.state = side.check?.state || (side.before ? "done" : "");
+  } else if (!side.before) {
+    status.textContent = "이 면은 출발 전 사진이 없어 비교할 수 없어요.";
+    status.dataset.state = "held";
+  } else {
+    const warnings = side.analysis ? analysisWarnings(state.side, side) : [];
+    status.textContent = [side.message || "출발 전 사진과 같은 구도로 찍어 주세요.", ...warnings].join(" ");
+    status.dataset.state = warnings.length && side.status === "done" ? "warn" : side.status;
   }
-  for (const button of document.querySelectorAll(".redact-btn")) {
-    button.hidden = !side[button.dataset.slot] || side.status === "busy";
+  const done = $("capture-done");
+  if (register) {
+    done.textContent = taken === SIDES.length ? "등록 완료" : `등록 완료 (${SIDES.length - taken}면 남음)`;
+    done.disabled = taken !== SIDES.length;
+  } else {
+    done.textContent = "전체 결과 보기";
+    done.disabled = !SIDES.some((s) => state.sides[s.id].analysis);
   }
-  const prompt = side.before ? "반납 후 사진을 추가하면 분석을 시작해요."
-    : side.after ? "대여 전 사진을 추가하면 분석을 시작해요." : "두 사진을 모두 찍으면 바로 분석해요.";
-  $("side-status").textContent = side.message || prompt;
-  $("side-status").dataset.state = side.status;
-  $("open-result").disabled = !side.analysis || side.status === "error";
-  $("open-result").textContent = side.status === "held" ? "보류 사유 보기" : "결과 보기";
-  $("retry").hidden = !(side.status === "error" && side.before && side.after);
+  $("retry").hidden = !(!register && side.status === "error" && side.before && side.after);
 }
-$("open-result").onclick = () => show("result");
+$("capture-done").onclick = async () => {
+  if (state.flow !== "register") { show("summary"); return; }
+  const sides = {};
+  for (const s of SIDES) {
+    const photo = state.sides[s.id].before;
+    sides[s.id] = {blob: photo.blob, name: photo.name, sha256: photo.sha256};
+  }
+  const registration = {version: 1, created_at: new Date().toISOString(), sides};
+  try {
+    await saveRegistration(registration);
+  } catch {
+    toast("휴대폰에 저장하지 못했어요. 저장 공간을 확인해 주세요.");
+    return;
+  }
+  state.registration = registration;
+  resetSides();
+  state.history = [];
+  show("home", {push: false});
+  toast("출발 전 사진을 등록했어요. 반납할 때 ‘반납 사진 찍기’를 눌러 주세요.");
+};
 $("retry").onclick = () => analyze(state.side);
-for (const input of document.querySelectorAll('input[type="file"][data-slot]')) {
-  input.onchange = () => {
-    const file = input.files[0];
-    input.value = "";
-    if (file) setPhoto(state.side, input.dataset.slot, file, file.name);
-  };
-}
+$("file-main").onchange = () => {
+  const input = $("file-main");
+  const file = input.files[0];
+  input.value = "";
+  if (file) setPhoto(state.side, phaseSlot(), file, file.name);
+};
 
 // ---------- 카메라 ----------
 let stream = null;
 let cameraSlot = null;
-for (const button of document.querySelectorAll(".camera-btn")) {
-  button.onclick = () => openCamera(button.dataset.slot);
-}
-function fallbackToFile(slot) {
-  const input = document.querySelector(`input[type="file"][data-slot="${slot}"]`);
+$("camera-main").onclick = () => openCamera(phaseSlot());
+function fallbackToFile() {
+  const input = $("file-main");
   input.setAttribute("capture", "environment");
   input.click();
   input.removeAttribute("capture");
@@ -241,8 +429,13 @@ async function openCamera(slot) {
   $("camera-guide").innerHTML = guideSVG(state.side);
   $("camera-guide").hidden = false;
   $("camera-flip").setAttribute("aria-pressed", "true");
+  const before = state.flow === "return" ? state.sides[state.side].before : null;
+  $("ghost-photo").hidden = !before;
+  if (before) $("ghost-photo").src = before.url;
   const meta = SIDES.find((s) => s.id === state.side);
-  $("camera-tip").textContent = `${meta.ko} · ${slot === "before" ? "대여 전" : "반납 후"} — ${meta.hint}`;
+  $("camera-tip").textContent = before
+    ? `${meta.ko} · 반납 — 겹쳐 보이는 출발 전 사진에 차를 맞춰 찍어 주세요.`
+    : `${meta.ko} · 출발 전 — ${meta.hint}`;
   $("camera").hidden = false;
 }
 function closeCamera() {
@@ -255,6 +448,7 @@ $("camera-cancel").onclick = closeCamera;
 $("camera-flip").onclick = () => {
   const guide = $("camera-guide");
   guide.hidden = !guide.hidden;
+  if (state.flow === "return" && state.sides[state.side].before) $("ghost-photo").hidden = guide.hidden;
   $("camera-flip").setAttribute("aria-pressed", String(!guide.hidden));
 };
 $("shutter").onclick = () => {
@@ -342,7 +536,7 @@ redactCanvas.onpointercancel = (event) => {
   redact.drag = null;
   renderRedact();
 };
-for (const button of document.querySelectorAll(".redact-btn")) button.onclick = () => openRedact(button.dataset.slot);
+$("redact-main").onclick = () => openRedact(phaseSlot());
 $("redact-cancel").onclick = closeRedact;
 $("redact-undo").onclick = () => { redact.boxes.pop(); renderRedact(); };
 function redactedBlob() {
@@ -398,6 +592,12 @@ function renderResult() {
       ? `비교를 보류했어요. ${side.message} 반납 사진의 후보는 참고로만 보여드려요.`
       : side.message;
   if (analysis?.dropped_outside_vehicle) banner.textContent += ` 차량 밖에서 나온 후보 ${analysis.dropped_outside_vehicle}개는 제외했어요.`;
+  for (const warning of analysisWarnings(state.side, side)) {
+    const line = document.createElement("span");
+    line.className = "warn-line";
+    line.textContent = `⚠ ${warning} ${meta.ko}이 맞는지 확인해 주세요.`;
+    banner.append(line);
+  }
   $("result-caption").textContent = side.status === "done"
     ? "반납 사진 · 후보를 누르거나, 비교하고 싶은 곳을 직접 누르세요"
     : "반납 사진 · 비교 보류 중이라 위치 비교는 할 수 없어요";
@@ -498,7 +698,7 @@ $("result-canvas").onclick = (event) => {
   state.zoom = 3;
   show("compare");
 };
-$("result-recapture").onclick = () => show("capture");
+$("result-recapture").onclick = () => show("capture");   // 이 면의 반납 사진을 다시 찍는다
 $("result-summary").onclick = () => show("summary");
 
 // ---------- 비교 화면 ----------
@@ -627,6 +827,8 @@ window.addEventListener("resize", () => {
 
 // ---------- 요약과 저장 ----------
 function renderSummary() {
+  confirmFinish = false;
+  $("finish").textContent = "점검 끝내기";
   const box = $("summary-cards");
   box.replaceChildren();
   let reviewCount = 0;
@@ -642,7 +844,7 @@ function renderSummary() {
       targetCount += targets.length;
     }
     const items = [];
-    if (side.status === "empty") items.push(side.before || side.after ? "사진 한 장이 더 필요해요" : "아직 찍지 않았어요");
+    if (side.status === "empty") items.push(side.before ? "반납 사진을 아직 찍지 않았어요" : "출발 전 사진이 없어요");
     if (side.status === "done") {
       const details = [`손상 후보 ${side.analysis.candidates.length}개`];
       if (side.userTargets.length) details.push(`직접 지정 ${side.userTargets.length}곳`);
@@ -650,6 +852,7 @@ function renderSummary() {
       items.push(details.join(" · "));
     }
     if (side.status === "held" || side.status === "error") items.push(side.message || "비교를 보류했어요");
+    items.push(...analysisWarnings(s.id, side).map((w) => `⚠ ${w}`));
     for (const t of targets) {
       const r = side.reviews[t.id];
       if (!r) continue;
@@ -697,7 +900,8 @@ function buildRecord() {
   }
   return {record_version: "1", created_at: new Date().toISOString(), mode: "live", sides};
 }
-$("download").onclick = () => {
+$("download-json").onclick = (event) => {
+  event.preventDefault();
   const blob = new Blob([JSON.stringify(buildRecord(), null, 2)], {type: "application/json"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -705,10 +909,48 @@ $("download").onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
-$("restart").onclick = () => {
+let confirmFinish = false;
+$("finish").onclick = async () => {
+  if (!confirmFinish) {
+    confirmFinish = true;
+    $("finish").textContent = "한 번 더 누르면 출발 전 사진을 지워요";
+    return;
+  }
+  await deleteRegistration().catch(() => {});
+  state.registration = null;
   resetSides();
   state.history = [];
   show("home", {push: false});
+  toast("점검을 끝내고 출발 전 사진을 지웠어요.");
+};
+$("download").onclick = async () => {
+  const button = $("download");
+  button.disabled = true;
+  button.textContent = "리포트 만드는 중…";
+  try {
+    const sides = {};
+    for (const s of SIDES) {
+      const side = state.sides[s.id];
+      sides[s.id] = {meta: s, before: side.before, after: side.after, analysis: side.analysis,
+        reviews: side.reviews, targets: side.status === "done" || side.status === "held" ? targetsOf(side) : []};
+    }
+    const blob = await buildReportPNG({record: buildRecord(), sides, labels: {decisions: DECISIONS, reasons: REASONS, damage: LABELS}});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `was-it-there-report-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "")}.png`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    toast("점검 리포트를 저장했어요.");
+  } catch {
+    toast("리포트를 만들지 못했어요. 원본 기록(JSON)은 아래 링크로 저장할 수 있어요.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "점검 리포트 저장";
+  }
 };
 
+loadRegistration().then((reg) => {
+  state.registration = reg || null;
+  renderHome();
+});
 show("home", {push: false});

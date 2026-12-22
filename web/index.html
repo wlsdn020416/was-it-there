@@ -22,9 +22,11 @@
     <div>
       <h1>Was It There?</h1>
       <h2>이거 원래 있었나?</h2>
-      <p>렌터카에 보이는 흠집, 처음부터 있었을까요?<br>대여 전과 반납 후 사진을 나란히 비교해 보세요.</p>
+      <p id="home-copy">렌터카에 보이는 흠집, 처음부터 있었을까요?<br>출발 전에 네 면을 찍어 두고, 반납할 때 같은 위치를 비교해 보세요.</p>
+      <p class="registered" id="home-registered" hidden></p>
       <div class="row">
-        <button class="primary big" id="start-live"><i class="symbol photo" aria-hidden="true"></i>사진 비교 시작</button>
+        <button class="primary big" id="start-main"><i class="symbol photo" aria-hidden="true"></i><span>출발 전 사진 등록</span></button>
+        <button class="big" id="start-sub" hidden>등록 삭제</button>
       </div>
     </div>
     <img src="inspection.webp" alt="" width="960" height="720">
@@ -32,57 +34,52 @@
   <section class="features" aria-label="차량 점검 순서">
     <article>
       <i class="symbol photo" aria-hidden="true"></i>
-      <h3>차량 네 면 촬영</h3>
-      <p>가이드에 맞춰 앞뒤와 양옆을 찍어요. 앨범에 있는 사진도 쓸 수 있어요.</p>
+      <h3>출발 전 네 면 등록</h3>
+      <p>가이드에 맞춰 앞뒤와 양옆을 찍어 두면 이 휴대폰에만 저장돼요.</p>
     </article>
     <article>
       <i class="symbol inspect" aria-hidden="true"></i>
-      <h3>같은 위치 비교</h3>
-      <p>표시된 손상 후보나 궁금한 곳을 누르면 두 사진의 같은 부분을 확대해 보여줘요.</p>
+      <h3>반납 때 같은 위치 비교</h3>
+      <p>출발 전 사진을 겹쳐 보며 다시 찍으면, 손상 후보와 같은 위치의 출발 전 모습을 나란히 보여줘요.</p>
     </article>
     <article>
       <i class="symbol record" aria-hidden="true"></i>
-      <h3>확인 기록 저장</h3>
-      <p>위치마다 확인한 내용과 메모를 남기고 차량 한 대의 기록을 파일로 저장해요.</p>
+      <h3>점검 리포트 저장</h3>
+      <p>위치마다 확인한 내용과 메모를 남기고 한 장짜리 리포트로 저장해요.</p>
     </article>
   </section>
   <footer>
     <strong>Was It There?</strong>
-    <div>분석 서버는 전송된 사진을 처리한 뒤 저장하지 않아요.<br>점수는 손상 확률이 아니며, 기존 손상 여부는 사진을 보고 직접 확인해 주세요.</div>
+    <div>출발 전 사진은 이 휴대폰에만 저장되고, 분석 서버는 받은 사진을 처리한 뒤 저장하지 않아요.<br>점수는 손상 확률이 아니며, 기존 손상 여부는 사진을 보고 직접 확인해 주세요.</div>
   </footer>
 </main>
 
 <!-- 촬영 -->
 <main id="capture" class="screen" hidden>
   <div class="screen-title">
-    <h2>차량 사진</h2>
+    <h2 id="capture-title">출발 전 사진 등록</h2>
     <span id="photo-count"></span>
   </div>
   <nav class="tabs" id="side-tabs" role="tablist" aria-label="차량 방향"></nav>
   <p class="hint" id="side-hint"></p>
-  <div class="slots">
-    <article class="slot" data-slot="before">
-      <h3>대여 전</h3>
-      <div class="thumb" id="thumb-before"></div>
-      <div class="row">
-        <button class="camera-btn primary" data-slot="before">카메라</button>
-        <label class="file-btn">앨범<input type="file" accept="image/*" data-slot="before"></label>
-      </div>
-      <button class="redact-btn" data-slot="before" hidden>번호판·얼굴 가리기</button>
+  <div class="slots" id="slots">
+    <article class="slot ref" id="ref-slot" hidden>
+      <h3>출발 전</h3>
+      <div class="thumb" id="thumb-ref"></div>
     </article>
-    <article class="slot" data-slot="after">
-      <h3>반납 후</h3>
-      <div class="thumb" id="thumb-after"></div>
+    <article class="slot" id="main-slot">
+      <h3 id="main-label">출발 전</h3>
+      <div class="thumb" id="thumb-main"></div>
       <div class="row">
-        <button class="camera-btn primary" data-slot="after">카메라</button>
-        <label class="file-btn">앨범<input type="file" accept="image/*" data-slot="after"></label>
+        <button class="camera-btn primary" id="camera-main">카메라</button>
+        <label class="file-btn">앨범<input type="file" accept="image/*" id="file-main"></label>
       </div>
-      <button class="redact-btn" data-slot="after" hidden>번호판·얼굴 가리기</button>
+      <button class="redact-btn" id="redact-main" hidden>번호판·얼굴 가리기</button>
     </article>
   </div>
   <p class="status-line" id="side-status" role="status" aria-live="polite"></p>
   <div class="stack">
-    <button class="primary" id="open-result" disabled>결과 보기</button>
+    <button class="primary" id="capture-done" disabled>등록 완료</button>
     <button id="retry" hidden>다시 분석</button>
   </div>
 </main>
@@ -91,6 +88,7 @@
 <div id="camera" class="camera" hidden>
   <div class="finder">
     <video id="video" playsinline autoplay muted></video>
+    <img class="ghost-photo" id="ghost-photo" alt="" hidden>
     <div class="guide" id="camera-guide" aria-hidden="true"></div>
   </div>
   <p class="camera-tip" id="camera-tip"></p>
@@ -123,8 +121,8 @@
   </figure>
   <ol class="cards" id="candidate-list"></ol>
   <div class="stack">
-    <button id="result-recapture">사진 다시 고르기</button>
-    <button class="primary" id="result-summary">차량 요약</button>
+    <button id="result-recapture">이 면 다시 찍기</button>
+    <button class="primary" id="result-summary">전체 결과</button>
   </div>
 </main>
 
@@ -169,14 +167,14 @@
 
 <!-- 요약 -->
 <main id="summary" class="screen" hidden>
-  <h2>차량 요약</h2>
+  <h2 id="summary-title">반납 점검 결과</h2>
   <p id="review-count"></p>
   <div class="cards" id="summary-cards"></div>
   <div class="stack">
-    <button class="primary" id="download">기록 JSON 저장</button>
-    <button id="restart">처음부터</button>
+    <button class="primary" id="download">점검 리포트 저장</button>
+    <button id="finish">점검 끝내기</button>
   </div>
-  <p class="note">기록에는 사진이 들어가지 않고, 사진의 해시와 좌표, 분석 결과, 내 확인만 담겨요.</p>
+  <p class="note" id="summary-note">점검을 끝내면 이 휴대폰에 저장된 출발 전 사진을 지워요. <a href="#" id="download-json">원본 기록(JSON)</a></p>
 </main>
 
 <div class="toast" id="toast" role="alert" hidden></div>
