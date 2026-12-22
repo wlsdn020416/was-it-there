@@ -1,0 +1,59 @@
+{
+  "version": "1",
+  "sets": [
+    {
+      "id": "carvana-00087a-ok",
+      "title": "공개 데이터 예시 1",
+      "note": "같은 사진에 이동·확대와 합성 자국을 적용했습니다.",
+      "sides": {
+        "front": {
+          "analysis": "carvana-00087a-ok/front.json",
+          "before": "carvana-00087a-ok/front-before.jpg",
+          "after": "carvana-00087a-ok/front-after.jpg"
+        },
+        "left": {
+          "analysis": "carvana-00087a-ok/left.json",
+          "before": "carvana-00087a-ok/left-before.jpg",
+          "after": "carvana-00087a-ok/left-after.jpg"
+        },
+        "rear": {
+          "analysis": "carvana-00087a-ok/rear.json",
+          "before": "carvana-00087a-ok/rear-before.jpg",
+          "after": "carvana-00087a-ok/rear-after.jpg"
+        },
+        "right": {
+          "analysis": "carvana-00087a-ok/right.json",
+          "before": "carvana-00087a-ok/right-before.jpg",
+          "after": "carvana-00087a-ok/right-after.jpg"
+        }
+      }
+    },
+    {
+      "id": "carvana-00087a-held",
+      "title": "공개 데이터 예시 2",
+      "note": "이웃 시점으로 촬영한 비교 보류 사례입니다.",
+      "sides": {
+        "front": {
+          "analysis": "carvana-00087a-held/front.json",
+          "before": "carvana-00087a-held/front-before.jpg",
+          "after": "carvana-00087a-held/front-after.jpg"
+        },
+        "left": {
+          "analysis": "carvana-00087a-held/left.json",
+          "before": "carvana-00087a-held/left-before.jpg",
+          "after": "carvana-00087a-held/left-after.jpg"
+        },
+        "rear": {
+          "analysis": "carvana-00087a-held/rear.json",
+          "before": "carvana-00087a-held/rear-before.jpg",
+          "after": "carvana-00087a-held/rear-after.jpg"
+        },
+        "right": {
+          "analysis": "carvana-00087a-held/right.json",
+          "before": "carvana-00087a-held/right-before.jpg",
+          "after": "carvana-00087a-held/right-after.jpg"
+        }
+      }
+    }
+  ]
+}

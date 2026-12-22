@@ -1,0 +1,75 @@
+{
+  "version": "1",
+  "request_id": "2c1b189df3f4452ea0ddaa5bc959c9cb",
+  "side": "rear",
+  "status": "ok",
+  "hold_reasons": [],
+  "images": {
+    "before": {
+      "width": 1024,
+      "height": 683,
+      "sha256": "95c9884e43322dbbdcddd0593980d6dbff15c83079b9d87a9ebfa4b92ae5ee51"
+    },
+    "after": {
+      "width": 1024,
+      "height": 683,
+      "sha256": "adc869dd924eed346b76e5ee35e66e00cb52ccc4993557e3c6c5d1465dc15c2b"
+    }
+  },
+  "vehicle": {
+    "before": {
+      "found": true,
+      "bbox": [
+        0.3046875,
+        0.3601756954612006,
+        0.7451171875,
+        0.8448023426061494
+      ],
+      "area": 0.18052823023426062
+    },
+    "after": {
+      "found": true,
+      "bbox": [
+        0.3046875,
+        0.35431918008784774,
+        0.7578125,
+        0.849194729136164
+      ],
+      "area": 0.19113887490849193
+    }
+  },
+  "alignment": {
+    "method": "mask_similarity",
+    "after_to_before": [
+      [
+        0.9718473385758366,
+        0,
+        0.00907599038607465
+      ],
+      [
+        0,
+        0.9718473385758366,
+        0.018986072443887392
+      ]
+    ],
+    "silhouette_iou": 0.9896384479717814,
+    "gate": 0.9,
+    "passed": true
+  },
+  "candidates": [],
+  "models": {
+    "vehicle": {
+      "name": "facebook/mask2former-swin-tiny-coco-instance",
+      "revision": "22c4a2f15dc88149b8b8d9f4d42c54431fbd66f6"
+    },
+    "damage": {
+      "name": "sosa123454321/cekicin-cardd-yolov8s-seg-onnx",
+      "revision": "e1d63c46f21c8d92b8a21d7860a5fbbaf0f1e195"
+    }
+  },
+  "timing_ms": {
+    "vehicle": 42346,
+    "damage": 685,
+    "total": 43047
+  }
+}

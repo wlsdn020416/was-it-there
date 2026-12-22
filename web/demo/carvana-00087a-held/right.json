@@ -1,0 +1,80 @@
+{
+  "version": "1",
+  "request_id": "62ebb9871fb94e3abdd62443bca72d8d",
+  "side": "right",
+  "status": "held",
+  "hold_reasons": [
+    {
+      "code": "silhouette_mismatch",
+      "message": "두 사진의 구도가 달라요. 가이드에 맞춰 다시 찍어 주세요."
+    }
+  ],
+  "images": {
+    "before": {
+      "width": 1024,
+      "height": 683,
+      "sha256": "e67ca094c39dd7c527a72314631949de1bebeb86fd54e5e1c63855cd3a53cc93"
+    },
+    "after": {
+      "width": 1024,
+      "height": 683,
+      "sha256": "23f5208e36f141fc4b365800e223130b377816555614054a694dab431be661ee"
+    }
+  },
+  "vehicle": {
+    "before": {
+      "found": true,
+      "bbox": [
+        0.0390625,
+        0.36603221083455345,
+        0.896484375,
+        0.7686676427525623
+      ],
+      "area": 0.24799254209370425
+    },
+    "after": {
+      "found": true,
+      "bbox": [
+        0.109375,
+        0.3601756954612006,
+        0.9140625,
+        0.8125915080527086
+      ],
+      "area": 0.24156696101756955
+    }
+  },
+  "alignment": {
+    "method": "mask_similarity",
+    "after_to_before": [
+      [
+        1.0132125076588008,
+        0,
+        -0.0678058893895564
+      ],
+      [
+        0,
+        1.0132125076588008,
+        -0.012400248257609436
+      ]
+    ],
+    "silhouette_iou": 0.8056200239371389,
+    "gate": 0.9,
+    "passed": false
+  },
+  "candidates": [],
+  "models": {
+    "vehicle": {
+      "name": "facebook/mask2former-swin-tiny-coco-instance",
+      "revision": "22c4a2f15dc88149b8b8d9f4d42c54431fbd66f6"
+    },
+    "damage": {
+      "name": "sosa123454321/cekicin-cardd-yolov8s-seg-onnx",
+      "revision": "e1d63c46f21c8d92b8a21d7860a5fbbaf0f1e195"
+    }
+  },
+  "timing_ms": {
+    "vehicle": 19443,
+    "damage": 577,
+    "total": 20038
+  }
+}
