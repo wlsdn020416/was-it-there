@@ -13,10 +13,11 @@ const REASONS = {reflection: "반사", occlusion: "가림", blur: "흐림", out_
 const LABELS = {dent: "찌그러짐", scratch: "긁힘", crack: "균열", glass_shatter: "유리 파손", lamp_broken: "램프 파손", tire_flat: "타이어 공기압 저하 의심"};
 
 const params = new URLSearchParams(location.search);
+// 배포 서버는 웹앱과 분석 서버를 같은 주소(/ 와 /api)로 연다.
+// 로컬 개발처럼 포트가 다를 때만 ?server=로 지정한다.
+const SERVER = (params.get("server") || location.origin).replace(/\/+$/, "");
+
 const state = {
-  mode: "live",
-  demoSet: null,
-  server: params.get("server") || localStorage.getItem("wit.server") || "",
   side: "left",
   sides: {},
   target: null,
@@ -38,30 +39,20 @@ function resetSides() {
 resetSides();
 
 // ---------- 화면 전환 ----------
-const SCREENS = ["home", "demo-pick", "capture", "result", "compare", "summary"];
+const SCREENS = ["home", "capture", "result", "compare", "summary"];
 function show(id, {push = true} = {}) {
   const current = SCREENS.find((s) => !$(s).hidden);
   if (push && current && current !== id) state.history.push(current);
   for (const s of SCREENS) $(s).hidden = s !== id;
+  $("toast").hidden = true;
   $("back").hidden = id === "home";
   window.scrollTo(0, 0);
   if (id === "capture") renderCapture();
   if (id === "result") renderResult();
-  if (id === "compare") renderCompare();
+  if (id === "compare") renderCompare(true);
   if (id === "summary") renderSummary();
 }
 $("back").onclick = () => show(state.history.pop() || "home", {push: false});
-
-const serverPanel = $("server-panel");
-document.addEventListener("click", (event) => {
-  if (!serverPanel.contains(event.target)) serverPanel.open = false;
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && serverPanel.open) {
-    serverPanel.open = false;
-    serverPanel.querySelector("summary").focus();
-  }
-});
 
 let toastTimer = 0;
 function toast(message) {
@@ -70,12 +61,6 @@ function toast(message) {
   el.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { el.hidden = true; }, 4200);
-}
-
-function setMode(mode) {
-  state.mode = mode;
-  $("mode-badge").hidden = mode !== "demo";
-  $("mode-badge").textContent = "오프라인 시연";
 }
 
 // ---------- 사진 ----------
@@ -124,9 +109,6 @@ async function setPhoto(sideId, slot, blob, name) {
 }
 
 // ---------- 서버 ----------
-function serverUrl() {
-  return state.server.replace(/\/+$/, "");
-}
 async function fetchWithTimeout(url, options = {}, ms = 90000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ms);
@@ -138,13 +120,7 @@ async function fetchWithTimeout(url, options = {}, ms = 90000) {
 }
 async function analyze(sideId) {
   const side = state.sides[sideId];
-  if (state.mode !== "live" || !side.before || !side.after) return;
-  if (!serverUrl()) {
-    side.status = "error";
-    side.message = "분석 서버 주소가 없어요. 처음 화면의 ‘분석 서버 설정’에서 입력하거나 오프라인 시연을 써 주세요.";
-    renderCapture();
-    return;
-  }
+  if (!side.before || !side.after) return;
   const token = side.token;
   side.status = "busy";
   side.message = "분석 중이에요…";
@@ -154,7 +130,7 @@ async function analyze(sideId) {
     form.append("side", sideId);
     form.append("before", await uploadBlob(side.before), "before.jpg");
     form.append("after", await uploadBlob(side.after), "after.jpg");
-    const response = await fetchWithTimeout(`${serverUrl()}/api/v1/compare`, {method: "POST", body: form});
+    const response = await fetchWithTimeout(`${SERVER}/api/v1/compare`, {method: "POST", body: form});
     const data = await response.json().catch(() => null);
     if (token !== side.token) return;
     if (!data || data.version !== API_VERSION) throw new Error("응답 형식이 맞지 않아요.");
@@ -162,7 +138,12 @@ async function analyze(sideId) {
   } catch (error) {
     if (token !== side.token) return;
     side.status = "error";
-    side.message = error.name === "AbortError" ? "서버 응답이 너무 늦어요. 잠시 후 다시 시도해 주세요." : `서버에 연결하지 못했어요. ${error.message || ""}`.trim();
+    side.message = error.name === "AbortError" ? "서버 응답이 너무 늦어요. 잠시 후 다시 시도해 주세요." : "분석 서버에 연결하지 못했어요. 잠시 후 다시 분석해 주세요.";
+  }
+  // 지금 보고 있는 면의 분석이 끝나면 결과 화면으로 바로 넘어간다
+  if (side.analysis && state.side === sideId && !$("capture").hidden && $("camera").hidden && $("redact").hidden) {
+    show("result");
+    return;
   }
   renderCapture();
 }
@@ -173,84 +154,17 @@ function applyAnalysis(side, data) {
     (data.status === "ok" ? `손상 후보 ${data.candidates.length}개` : "");
 }
 
-$("server-url").value = state.server;
-$("server-url").onchange = () => {
-  state.server = $("server-url").value.trim();
-  localStorage.setItem("wit.server", state.server);
-};
-$("server-check").onclick = async () => {
-  $("server-url").onchange();
-  const status = $("server-status");
-  if (!serverUrl()) { status.textContent = "주소를 입력해 주세요."; return; }
-  status.textContent = "확인 중…";
-  try {
-    const response = await fetchWithTimeout(`${serverUrl()}/api/v1/health`, {}, 10000);
-    const data = await response.json();
-    status.textContent = data.ok ? `연결됨 · ${data.device || "?"}` : "서버가 준비되지 않았어요.";
-  } catch {
-    status.textContent = "연결하지 못했어요.";
-  }
-};
-
-// ---------- 시작과 시연 ----------
-$("start-live").onclick = () => {
-  if (state.mode !== "live") resetSides();
-  setMode("live");
-  show("capture");
-};
-$("start-demo").onclick = async () => {
-  try {
-    const response = await fetch("demo/manifest.json", {cache: "no-store"});
-    if (!response.ok) throw new Error();
-    const manifest = await response.json();
-    const list = $("demo-sets");
-    list.replaceChildren();
-    for (const set of manifest.sets || []) {
-      const button = document.createElement("button");
-      button.className = "big";
-      button.textContent = set.title || set.id;
-      button.onclick = () => loadDemo(set);
-      list.append(button);
-    }
-    $("demo-note").textContent = "미리 계산한 분석 결과로 화면을 재생해요. 서버에 사진을 보내지 않아요.";
-    show("demo-pick");
-  } catch {
-    toast("시연 데이터가 아직 없어요. web/demo/manifest.json을 확인해 주세요.");
-  }
-};
-async function loadDemo(set) {
-  resetSides();
-  setMode("demo");
-  state.demoSet = set;
-  let missing = 0;
-  await Promise.all(Object.entries(set.sides || {}).map(async ([sideId, files]) => {
-    const side = state.sides[sideId];
-    if (!side) return;
-    try {
-      const [analysis, before, after] = await Promise.all([
-        fetch(`demo/${files.analysis}`).then((r) => { if (!r.ok) throw new Error(); return r.json(); }),
-        fetch(`demo/${files.before}`).then((r) => { if (!r.ok) throw new Error(); return r.blob(); }),
-        fetch(`demo/${files.after}`).then((r) => { if (!r.ok) throw new Error(); return r.blob(); }),
-      ]);
-      side.before = await photoFromBlob(before, files.before);
-      side.after = await photoFromBlob(after, files.after);
-      applyAnalysis(side, analysis);
-    } catch {
-      missing += 1;
-      side.status = "error";
-      side.message = "이 면의 시연 사진이나 결과 파일을 불러오지 못했어요.";
-    }
-  }));
-  if (missing) toast("일부 시연 사진이 없어요. 공개 저장소에는 사진을 올리지 않아요.");
-  state.side = SIDES.find((s) => state.sides[s.id].status !== "empty")?.id || "left";
-  show("capture");
-}
+// ---------- 시작 ----------
+$("start-live").onclick = () => show("capture");
 
 // ---------- 촬영 화면 ----------
 const STATUS_TEXT = {empty: "미촬영", ready: "준비", busy: "분석 중", done: "완료", held: "보류", error: "오류"};
 const STATUS_CLASS = {done: "done", held: "held", error: "error", busy: "busy"};
 
 function renderCapture() {
+  const photoCount = Object.values(state.sides).reduce((sum, s) =>
+    sum + Number(!!s.before) + Number(!!s.after), 0);
+  $("photo-count").textContent = `사진 ${photoCount} / ${SIDES.length * 2}장`;
   const tabs = $("side-tabs");
   tabs.replaceChildren();
   for (const s of SIDES) {
@@ -258,7 +172,8 @@ function renderCapture() {
     const button = document.createElement("button");
     button.setAttribute("role", "tab");
     button.setAttribute("aria-selected", String(s.id === state.side));
-    button.innerHTML = `<span>${s.ko}</span><span class="dot ${STATUS_CLASS[side.status] || ""}">${STATUS_TEXT[side.status]}</span>`;
+    const partial = side.status === "empty" && (side.before || side.after);
+    button.innerHTML = `<span>${s.ko}</span><span class="dot ${STATUS_CLASS[side.status] || ""}">${partial ? "1 / 2장" : STATUS_TEXT[side.status]}</span>`;
     button.onclick = () => { state.side = s.id; renderCapture(); };
     tabs.append(button);
   }
@@ -277,15 +192,19 @@ function renderCapture() {
       thumb.innerHTML = guideSVG(state.side);
     }
   }
-  const demo = state.mode === "demo";
-  for (const el of document.querySelectorAll(".camera-btn, .file-btn")) el.hidden = demo;
-  $("side-status").textContent = side.message || (side.status === "empty" ? "두 사진을 모두 찍으면 바로 분석해요." : "");
-  $("open-result").disabled = !side.analysis;
-  $("retry").hidden = !(state.mode === "live" && side.status === "error" && side.before && side.after);
+  for (const button of document.querySelectorAll(".redact-btn")) {
+    button.hidden = !side[button.dataset.slot] || side.status === "busy";
+  }
+  const prompt = side.before ? "반납 후 사진을 추가하면 분석을 시작해요."
+    : side.after ? "대여 전 사진을 추가하면 분석을 시작해요." : "두 사진을 모두 찍으면 바로 분석해요.";
+  $("side-status").textContent = side.message || prompt;
+  $("side-status").dataset.state = side.status;
+  $("open-result").disabled = !side.analysis || side.status === "error";
+  $("open-result").textContent = side.status === "held" ? "보류 사유 보기" : "결과 보기";
+  $("retry").hidden = !(side.status === "error" && side.before && side.after);
 }
 $("open-result").onclick = () => show("result");
 $("retry").onclick = () => analyze(state.side);
-$("open-summary").onclick = () => show("summary");
 for (const input of document.querySelectorAll('input[type="file"][data-slot]')) {
   input.onchange = () => {
     const file = input.files[0];
@@ -321,6 +240,7 @@ async function openCamera(slot) {
   $("video").srcObject = stream;
   $("camera-guide").innerHTML = guideSVG(state.side);
   $("camera-guide").hidden = false;
+  $("camera-flip").setAttribute("aria-pressed", "true");
   const meta = SIDES.find((s) => s.id === state.side);
   $("camera-tip").textContent = `${meta.ko} · ${slot === "before" ? "대여 전" : "반납 후"} — ${meta.hint}`;
   $("camera").hidden = false;
@@ -332,7 +252,11 @@ function closeCamera() {
   $("camera").hidden = true;
 }
 $("camera-cancel").onclick = closeCamera;
-$("camera-flip").onclick = () => { $("camera-guide").hidden = !$("camera-guide").hidden; };
+$("camera-flip").onclick = () => {
+  const guide = $("camera-guide");
+  guide.hidden = !guide.hidden;
+  $("camera-flip").setAttribute("aria-pressed", String(!guide.hidden));
+};
 $("shutter").onclick = () => {
   const video = $("video");
   if (!video.videoWidth) return;
@@ -343,6 +267,103 @@ $("shutter").onclick = () => {
   const sideId = state.side, slot = cameraSlot;
   closeCamera();
   canvas.toBlob((blob) => blob && setPhoto(sideId, slot, blob, `${sideId}-${slot}.jpg`), "image/jpeg", 0.92);
+};
+
+// ---------- 가리기 ----------
+// 번호판·얼굴을 모자이크한 사진으로 바꾼다. 원본은 버리고, 바뀐 사진으로 다시 분석한다.
+const redact = {slot: null, sideId: null, bitmap: null, boxes: [], drag: null};
+const redactCanvas = $("redact-canvas");
+const redactCtx = redactCanvas.getContext("2d", {alpha: false});
+const mosaicTile = document.createElement("canvas");
+function mosaic(ctx, {x, y, w, h}) {
+  const block = Math.max(12, Math.ceil(Math.max(w, h) / 4));
+  mosaicTile.width = Math.max(1, Math.ceil(w / block));
+  mosaicTile.height = Math.max(1, Math.ceil(h / block));
+  const t = mosaicTile.getContext("2d");
+  t.imageSmoothingQuality = "high";
+  t.drawImage(ctx.canvas, x, y, w, h, 0, 0, mosaicTile.width, mosaicTile.height);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(mosaicTile, x, y, w, h);
+  ctx.imageSmoothingEnabled = true;
+}
+function renderRedact() {
+  redactCtx.drawImage(redact.bitmap, 0, 0);
+  redact.boxes.forEach((box) => mosaic(redactCtx, box));
+  const empty = !redact.boxes.length || !!redact.drag;
+  $("redact-undo").disabled = $("redact-save").disabled = $("redact-apply").disabled = empty;
+}
+function openRedact(slot) {
+  const photo = state.sides[state.side][slot];
+  if (!photo) return;
+  Object.assign(redact, {slot, sideId: state.side, bitmap: photo.bitmap, boxes: [], drag: null});
+  redactCanvas.width = photo.width;
+  redactCanvas.height = photo.height;
+  renderRedact();
+  $("redact").hidden = false;
+}
+function closeRedact() {
+  $("redact").hidden = true;
+  redact.bitmap = null;
+}
+function redactPoint(event) {
+  const rect = redactCanvas.getBoundingClientRect();
+  return {
+    x: Math.max(0, Math.min(redactCanvas.width, (event.clientX - rect.left) * redactCanvas.width / rect.width)),
+    y: Math.max(0, Math.min(redactCanvas.height, (event.clientY - rect.top) * redactCanvas.height / rect.height)),
+  };
+}
+function redactBox(event) {
+  const end = redactPoint(event), start = redact.drag;
+  const x = Math.floor(Math.min(start.x, end.x)), y = Math.floor(Math.min(start.y, end.y));
+  return {x, y, w: Math.ceil(Math.max(start.x, end.x)) - x, h: Math.ceil(Math.max(start.y, end.y)) - y};
+}
+redactCanvas.onpointerdown = (event) => {
+  if (redact.drag || event.button !== 0) return;
+  redactCanvas.setPointerCapture(event.pointerId);
+  redact.drag = {...redactPoint(event), id: event.pointerId};
+};
+redactCanvas.onpointermove = (event) => {
+  if (event.pointerId !== redact.drag?.id) return;
+  const {x, y, w, h} = redactBox(event);
+  renderRedact();
+  redactCtx.strokeStyle = "#ffbc47";
+  redactCtx.lineWidth = 3 * redactCanvas.width / redactCanvas.getBoundingClientRect().width;
+  redactCtx.strokeRect(x, y, w, h);
+};
+redactCanvas.onpointerup = (event) => {
+  if (event.pointerId !== redact.drag?.id) return;
+  const box = redactBox(event);
+  redact.drag = null;
+  if (box.w > 2 && box.h > 2) redact.boxes.push(box);
+  renderRedact();
+};
+redactCanvas.onpointercancel = (event) => {
+  if (event.pointerId !== redact.drag?.id) return;
+  redact.drag = null;
+  renderRedact();
+};
+for (const button of document.querySelectorAll(".redact-btn")) button.onclick = () => openRedact(button.dataset.slot);
+$("redact-cancel").onclick = closeRedact;
+$("redact-undo").onclick = () => { redact.boxes.pop(); renderRedact(); };
+function redactedBlob() {
+  return new Promise((resolve) => redactCanvas.toBlob(resolve, "image/jpeg", 0.92));
+}
+$("redact-save").onclick = async () => {
+  const blob = await redactedBlob();
+  if (!blob) { toast("저장하지 못했어요."); return; }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${redact.sideId}-${redact.slot}-redacted.jpg`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+};
+$("redact-apply").onclick = async () => {
+  const blob = await redactedBlob();
+  if (!blob) { toast("가린 사진을 만들지 못했어요."); return; }
+  const {sideId, slot} = redact;
+  closeRedact();
+  await setPhoto(sideId, slot, blob, `${sideId}-${slot}-redacted.jpg`);
+  toast("가린 사진으로 바꿨어요.");
 };
 
 // ---------- 좌표 ----------
@@ -372,7 +393,7 @@ function renderResult() {
   const banner = $("result-banner");
   banner.className = `banner ${side.status === "done" ? "ok" : side.status === "held" ? "held" : "error"}`;
   banner.textContent = side.status === "done"
-    ? `두 사진의 차량 윤곽이 맞아요(윤곽 일치 ${analysis.alignment.silhouette_iou.toFixed(2)}). 후보를 눌러 대여 전 사진의 같은 위치와 비교해 보세요.`
+    ? `차량 윤곽 일치도 ${analysis.alignment.silhouette_iou.toFixed(2)} · 손상 후보 ${analysis.candidates.length}개`
     : side.status === "held"
       ? `비교를 보류했어요. ${side.message} 반납 사진의 후보는 참고로만 보여드려요.`
       : side.message;
@@ -397,12 +418,13 @@ function renderResult() {
     const title = t.kind === "candidate" ? (t.candidate.label_ko || LABELS[t.candidate.label] || t.candidate.label) : "직접 지정한 위치";
     const detail = t.kind === "candidate" ? `점수 ${t.candidate.score.toFixed(2)} · 확률 아님` : "내가 누른 곳";
     li.innerHTML = `<span class="badge ${t.kind === "user" ? "user" : ""}">${t.kind === "user" ? "U" + t.number : t.number}</span>
-      <div><b>${title}</b><small>${detail}</small></div>`;
+      <div><b></b><small>${detail}</small></div>`;
+    li.querySelector("b").textContent = title;
     if (review) {
       const tag = document.createElement("span");
       tag.className = `tag ${review.decision === "hard_to_compare" ? "warn" : ""}`;
-      tag.textContent = review.decision === "hard_to_compare" ? `보류 · ${REASONS[review.reason] || ""}` : DECISIONS[review.decision].slice(0, 9) + "…";
-      li.append(tag);
+      tag.textContent = review.decision === "hard_to_compare" ? `보류 · ${REASONS[review.reason] || ""}` : DECISIONS[review.decision];
+      li.querySelector("div").append(tag);
     }
     if (side.status === "done") {
       const button = document.createElement("button");
@@ -525,7 +547,7 @@ function strokePolygon(view, poly, color, dashed) {
   ctx.stroke();
   ctx.restore();
 }
-function renderCompare() {
+function renderCompare(loadReview = false) {
   const side = state.sides[state.side];
   const target = currentTarget();
   if (!target || side.status !== "done") { show("result", {push: false}); return; }
@@ -565,13 +587,19 @@ function renderCompare() {
   const outside = !beforeView.fullyInside || (target.kind === "candidate" && target.candidate.before && target.candidate.before.inside === false);
   $("compare-note").textContent = outside
     ? "대여 전 사진에서 이 위치의 일부가 사진 밖이에요(빗금). 보이지 않는 부분은 ‘없었다’는 근거가 되지 않아요."
-    : "점선은 차량 윤곽으로 옮긴 같은 위치예요. 윤곽 맞추기는 대략적이라 주변 모양을 직접 확인하세요. 반사나 가림이 있으면 ‘비교하기 어려워요’를 고르세요.";
+    : (state.outline ? "점선은 대여 전 사진에서 추정한 위치예요. " : "") +
+      "주변 모양을 대조하고, 반사나 가림이 있으면 ‘비교하기 어려워요’를 고르세요.";
+  $("toggle-outline").setAttribute("aria-pressed", String(state.outline));
+  $("toggle-outline").textContent = target.kind === "candidate" ? "후보 윤곽" : "위치 표시";
+  $("zoom-level").value = (3 / state.zoom).toFixed(1) + "×";
+  $("zoom-in").disabled = state.zoom <= 1.4;
+  $("zoom-out").disabled = state.zoom >= 10;
+  if (!loadReview) return;
   const review = side.reviews[target.id];
   for (const radio of document.querySelectorAll('input[name="decision"]')) radio.checked = review?.decision === radio.value;
   $("reason").value = review?.reason || (outside ? "out_of_frame" : "reflection");
   $("memo").value = review?.note || "";
   $("reason-field").hidden = review?.decision !== "hard_to_compare";
-  $("toggle-outline").setAttribute("aria-pressed", String(state.outline));
 }
 function circle([x, y], r) {
   return Array.from({length: 24}, (_, i) => [x + r * Math.cos((i / 24) * Math.PI * 2), y + r * Math.sin((i / 24) * Math.PI * 2)]);
@@ -589,8 +617,8 @@ $("save-review").onclick = () => {
   const review = {decision: choice.value, note: $("memo").value.trim()};
   if (choice.value === "hard_to_compare") review.reason = $("reason").value;
   side.reviews[state.target] = review;
-  toast("저장했어요.");
   show(state.history.pop() || "result", {push: false});
+  toast("확인 결과를 저장했어요.");
 };
 window.addEventListener("resize", () => {
   if (!$("result").hidden) drawResultCanvas(state.sides[state.side]);
@@ -601,27 +629,56 @@ window.addEventListener("resize", () => {
 function renderSummary() {
   const box = $("summary-cards");
   box.replaceChildren();
+  let reviewCount = 0;
+  let targetCount = 0;
   for (const s of SIDES) {
     const side = state.sides[s.id];
-    const card = document.createElement("article");
+    const card = document.createElement("button");
     card.className = "card summary-card";
     const targets = targetsOf(side);
     const reviewed = targets.filter((t) => side.reviews[t.id]).length;
+    if (side.status === "done") {
+      reviewCount += reviewed;
+      targetCount += targets.length;
+    }
     const items = [];
     if (side.status === "empty") items.push(side.before || side.after ? "사진 한 장이 더 필요해요" : "아직 찍지 않았어요");
-    if (side.status === "done") items.push(`손상 후보 ${side.analysis.candidates.length}개 · 직접 지정 ${side.userTargets.length}곳 · 확인 ${reviewed}/${targets.length}`);
+    if (side.status === "done") {
+      const details = [`손상 후보 ${side.analysis.candidates.length}개`];
+      if (side.userTargets.length) details.push(`직접 지정 ${side.userTargets.length}곳`);
+      if (targets.length) details.push(`확인 ${reviewed}/${targets.length}`);
+      items.push(details.join(" · "));
+    }
     if (side.status === "held" || side.status === "error") items.push(side.message || "비교를 보류했어요");
     for (const t of targets) {
       const r = side.reviews[t.id];
       if (!r) continue;
       const name = t.kind === "candidate" ? `후보 ${t.number}` : `U${t.number}`;
       items.push(`${name}: ${DECISIONS[r.decision]}${r.reason ? ` (${REASONS[r.reason]})` : ""}`);
+      if (r.note) items.push(r.note);
     }
-    card.innerHTML = `<h3><span>${s.ko}</span><span class="dot ${STATUS_CLASS[side.status] || ""}">${STATUS_TEXT[side.status]}</span></h3><ul>${items.map((i) => `<li></li>`).join("")}</ul>`;
-    card.querySelectorAll("li").forEach((li, i) => { li.textContent = items[i]; });
-    card.onclick = () => { state.side = s.id; show(side.analysis ? "result" : "capture"); };
+    card.innerHTML = `<span class="mini"></span><span class="summary-copy"><b>${s.ko}</b>
+      <span class="dot ${STATUS_CLASS[side.status] || ""}">${STATUS_TEXT[side.status]}</span></span>`;
+    const preview = side.after || side.before;
+    const mini = card.querySelector(".mini");
+    if (preview) {
+      const image = new Image();
+      image.src = preview.url;
+      image.alt = "";
+      mini.append(image);
+    } else {
+      mini.innerHTML = guideSVG(s.id);
+    }
+    for (const text of items) {
+      const line = document.createElement("small");
+      line.textContent = text;
+      card.querySelector(".summary-copy").append(line);
+    }
+    card.onclick = () => { state.side = s.id; show(side.analysis && side.status !== "error" ? "result" : "capture"); };
     box.append(card);
   }
+  $("review-count").textContent = targetCount ? `비교 가능한 위치 ${targetCount}곳 중 ${reviewCount}곳 확인`
+    : "차량 방향을 선택해 사진과 분석 상태를 확인하세요.";
 }
 function buildRecord() {
   const sides = {};
@@ -638,7 +695,7 @@ function buildRecord() {
       })),
     };
   }
-  return {record_version: "1", created_at: new Date().toISOString(), mode: state.mode, demo_set: state.demoSet?.id || null, sides};
+  return {record_version: "1", created_at: new Date().toISOString(), mode: "live", sides};
 }
 $("download").onclick = () => {
   const blob = new Blob([JSON.stringify(buildRecord(), null, 2)], {type: "application/json"});
@@ -650,7 +707,6 @@ $("download").onclick = () => {
 };
 $("restart").onclick = () => {
   resetSides();
-  setMode("live");
   state.history = [];
   show("home", {push: false});
 };

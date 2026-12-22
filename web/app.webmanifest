@@ -1,0 +1,13 @@
+{
+  "name": "Was It There? · 이거 원래 있었나?",
+  "short_name": "Was It There?",
+  "lang": "ko",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#212529",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "icons/car-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "icons/car-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

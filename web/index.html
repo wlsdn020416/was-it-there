@@ -6,26 +6,15 @@
 <meta name="theme-color" content="#212529">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; media-src 'self' blob:">
 <title>Was It There? · 이거 원래 있었나?</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/car-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/car-180.png">
+<link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="bar">
   <button class="ghost" id="back" aria-label="뒤로" hidden>←</button>
-  <strong><i class="bow" aria-hidden="true"></i>Was It There?</strong>
-  <span class="mode" id="mode-badge" hidden></span>
-  <a href="tools/redact.html" target="_blank" rel="noopener">사진 가리기</a>
-  <details id="server-panel">
-    <summary>분석 서버 설정</summary>
-    <div class="panel">
-    <label class="field">서버 주소
-      <input id="server-url" type="url" inputmode="url" placeholder="https://….trycloudflare.com" autocomplete="off">
-    </label>
-    <div class="row">
-      <button id="server-check">연결 확인</button>
-      <span id="server-status" role="status"></span>
-    </div>
-    </div>
-  </details>
+  <strong><img class="logo" src="icons/car-192.png" width="38" height="38" alt="">Was It There?</strong>
 </header>
 
 <main id="home">
@@ -33,10 +22,9 @@
     <div>
       <h1>Was It There?</h1>
       <h2>이거 원래 있었나?</h2>
-      <p>렌터카를 반납하기 전, 흠집이 처음부터 있었는지 대여 전 사진과 나란히 비교해 보세요.</p>
+      <p>렌터카에 보이는 흠집, 처음부터 있었을까요?<br>대여 전과 반납 후 사진을 나란히 비교해 보세요.</p>
       <div class="row">
-        <button class="primary big" id="start-live">사진 찍고 비교하기 <span aria-hidden="true">→</span></button>
-        <button class="big" id="start-demo">오프라인 시연 보기</button>
+        <button class="primary big" id="start-live"><i class="symbol photo" aria-hidden="true"></i>사진 비교 시작</button>
       </div>
     </div>
     <img src="inspection.webp" alt="" width="960" height="720">
@@ -64,15 +52,12 @@
   </footer>
 </main>
 
-<!-- 시연 세트 선택 -->
-<main id="demo-pick" class="screen" hidden>
-  <h2>시연 세트</h2>
-  <p class="note" id="demo-note"></p>
-  <div class="stack" id="demo-sets"></div>
-</main>
-
 <!-- 촬영 -->
 <main id="capture" class="screen" hidden>
+  <div class="screen-title">
+    <h2>차량 사진</h2>
+    <span id="photo-count"></span>
+  </div>
   <nav class="tabs" id="side-tabs" role="tablist" aria-label="차량 방향"></nav>
   <p class="hint" id="side-hint"></p>
   <div class="slots">
@@ -80,36 +65,51 @@
       <h3>대여 전</h3>
       <div class="thumb" id="thumb-before"></div>
       <div class="row">
-        <button class="camera-btn" data-slot="before">카메라</button>
+        <button class="camera-btn primary" data-slot="before">카메라</button>
         <label class="file-btn">앨범<input type="file" accept="image/*" data-slot="before"></label>
       </div>
+      <button class="redact-btn" data-slot="before" hidden>번호판·얼굴 가리기</button>
     </article>
     <article class="slot" data-slot="after">
       <h3>반납 후</h3>
       <div class="thumb" id="thumb-after"></div>
       <div class="row">
-        <button class="camera-btn" data-slot="after">카메라</button>
+        <button class="camera-btn primary" data-slot="after">카메라</button>
         <label class="file-btn">앨범<input type="file" accept="image/*" data-slot="after"></label>
       </div>
+      <button class="redact-btn" data-slot="after" hidden>번호판·얼굴 가리기</button>
     </article>
   </div>
   <p class="status-line" id="side-status" role="status" aria-live="polite"></p>
   <div class="stack">
     <button class="primary" id="open-result" disabled>결과 보기</button>
     <button id="retry" hidden>다시 분석</button>
-    <button id="open-summary">차량 요약</button>
   </div>
 </main>
 
 <!-- 카메라 -->
 <div id="camera" class="camera" hidden>
-  <video id="video" playsinline autoplay muted></video>
-  <div class="guide" id="camera-guide" aria-hidden="true"></div>
+  <div class="finder">
+    <video id="video" playsinline autoplay muted></video>
+    <div class="guide" id="camera-guide" aria-hidden="true"></div>
+  </div>
   <p class="camera-tip" id="camera-tip"></p>
   <div class="camera-bar">
     <button class="ghost light" id="camera-cancel">취소</button>
     <button class="shutter" id="shutter" aria-label="촬영"></button>
-    <button class="ghost light" id="camera-flip" aria-label="가이드 켜고 끄기">가이드</button>
+    <button class="ghost light" id="camera-flip" aria-label="가이드 켜고 끄기" aria-pressed="true">가이드</button>
+  </div>
+</div>
+
+<!-- 가리기 -->
+<div id="redact" class="redact" hidden>
+  <p class="camera-tip" id="redact-tip">번호판과 얼굴을 넉넉하게 감싸도록 드래그하세요. 가린 사진으로 다시 분석해요.</p>
+  <div class="redact-stage"><canvas id="redact-canvas" aria-label="사진 위에 가릴 영역을 드래그하세요"></canvas></div>
+  <div class="camera-bar">
+    <button class="ghost light" id="redact-cancel">취소</button>
+    <button class="ghost light" id="redact-undo" disabled>되돌리기</button>
+    <button class="ghost light" id="redact-save" disabled>기기에 저장</button>
+    <button class="ghost light apply" id="redact-apply" disabled>적용</button>
   </div>
 </div>
 
@@ -124,13 +124,15 @@
   <ol class="cards" id="candidate-list"></ol>
   <div class="stack">
     <button id="result-recapture">사진 다시 고르기</button>
-    <button id="result-summary">차량 요약</button>
+    <button class="primary" id="result-summary">차량 요약</button>
   </div>
 </main>
 
 <!-- 비교 -->
 <main id="compare" class="screen" hidden>
   <h2 id="compare-title"></h2>
+  <div class="review-layout">
+  <div>
   <div class="pair">
     <figure><canvas id="before-canvas"></canvas><figcaption>대여 전 · 같은 위치</figcaption></figure>
     <figure><canvas id="after-canvas"></canvas><figcaption>반납 후</figcaption></figure>
@@ -138,11 +140,14 @@
   <div class="row tools">
     <button id="zoom-out" aria-label="넓게 보기">－</button>
     <button id="zoom-in" aria-label="좁게 보기">＋</button>
+    <output id="zoom-level" aria-label="확대 배율"></output>
     <button id="toggle-outline" aria-pressed="true">후보 윤곽</button>
   </div>
   <p class="note" id="compare-note"></p>
+  </div>
+  <div>
   <fieldset class="decision">
-    <legend>내 확인</legend>
+    <legend>대여 전에도 보였나요?</legend>
     <label><input type="radio" name="decision" value="seen_before"> 이전에도 비슷한 흔적이 보여요</label>
     <label><input type="radio" name="decision" value="not_seen_before"> 이전 사진에서는 확인되지 않아요</label>
     <label><input type="radio" name="decision" value="hard_to_compare"> 비교하기 어려워요</label>
@@ -155,14 +160,17 @@
         <option value="other">기타</option>
       </select>
     </label>
-    <label class="field">메모<input id="memo" type="text" maxlength="200" placeholder="선택"></label>
+    <label class="field">메모 (선택)<input id="memo" type="text" maxlength="200" placeholder="위치나 사진 상태를 기록하세요"></label>
   </fieldset>
-  <button class="primary" id="save-review">저장</button>
+  <button class="primary" id="save-review">확인 결과 저장</button>
+  </div>
+  </div>
 </main>
 
 <!-- 요약 -->
 <main id="summary" class="screen" hidden>
   <h2>차량 요약</h2>
+  <p id="review-count"></p>
   <div class="cards" id="summary-cards"></div>
   <div class="stack">
     <button class="primary" id="download">기록 JSON 저장</button>
