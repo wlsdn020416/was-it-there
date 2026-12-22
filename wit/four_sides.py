@@ -25,8 +25,15 @@ def evaluate(key, side, runner):
         prediction = np.zeros_like(truth)
     overlap = (prediction & truth).sum() / (prediction | truth).sum()
     Image.fromarray(prediction).save(OUT / f"{stem}.png")
-    candidates = [dict(label=damage.LABELS[index], score=float(score))
-                  for index, score, _ in damage.segment(image, runner)]
+    candidates = []
+    for index, score, region in damage.segment(image, runner):
+        filename = f"{stem}-candidate-{len(candidates) + 1}.jpg"
+        overlay = Image.composite(Image.new("RGB", image.size, "red"), image,
+                                  Image.fromarray(region))
+        Image.blend(image, overlay, 0.5).save(OUT / filename, quality=95)
+        candidates.append(dict(label=damage.LABELS[index], score=float(score),
+                               preview=filename, pixels=int(region.sum()),
+                               vehicle_pixels=int((region & truth).sum())))
     return dict(key=key, side=side, found=found, iou=float(overlap),
                 area=float(prediction.mean()), candidates=candidates)
 
