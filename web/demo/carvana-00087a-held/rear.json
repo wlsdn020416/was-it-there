@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "request_id": "e23e2823b06c409e83584bd08131f36f",
+  "request_id": "53c98749d28a4a99849bced3be23e9e3",
   "side": "rear",
   "status": "held",
   "hold_reasons": [
@@ -62,6 +62,7 @@
     "passed": false
   },
   "candidates": [],
+  "dropped_outside_vehicle": 0,
   "models": {
     "vehicle": {
       "name": "facebook/mask2former-swin-tiny-coco-instance",
@@ -73,8 +74,8 @@
     }
   },
   "timing_ms": {
-    "vehicle": 19845,
-    "damage": 604,
-    "total": 20462
+    "vehicle": 14119,
+    "damage": 495,
+    "total": 14625
   }
 }
