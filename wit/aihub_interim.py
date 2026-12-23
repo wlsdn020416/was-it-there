@@ -44,6 +44,8 @@ if __name__ == "__main__":
     if checkpoint.name == "epoch4.pt":
         compare(model, "second", interim=True)
         sample(model, 640)
+        from .aihub_tiles import evaluate, yolo
+        evaluate(yolo(model), checkpoint.stem)
     elif checkpoint.name == "best.pt":
         sample(model, 512)
     else:

@@ -294,8 +294,8 @@ def external(name, run=None):
     summarize(results)
 
 
-def summarize(results):
-    for mode in ("full", "tiles"):
+def summarize(results, modes=("full", "tiles")):
+    for mode in modes:
         for cond in "ABC":
             hits = loose = total = flagged = correct = 0
             for row in results:
