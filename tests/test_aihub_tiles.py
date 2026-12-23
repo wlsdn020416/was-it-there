@@ -39,3 +39,20 @@ def test_merge_threshold_and_classes():
     high = dict(category=0, score=.8, box=[0, 0, 1, 1])
     other = dict(low, category=1)
     assert merge([low, other, high]) == [high, other]
+
+
+def test_fixed_grid_is_shared_even_for_sparse_vehicle():
+    vehicle = np.zeros((100, 100), bool)
+    vehicle[20:24, :4] = True
+    calls = []
+
+    def run(view):
+        calls.append(view.size)
+        mask = np.zeros((40, 40), bool)
+        mask[:4, :4] = True
+        yield 0, .7, mask
+
+    fixed, filtered = detect(run, Image.new("RGB", (100, 100)), vehicle, fixed_pair=True)
+    assert len(calls) == len(fixed) == 6
+    assert filtered == [fixed[0]]
+    assert not list(vtiles(vehicle))

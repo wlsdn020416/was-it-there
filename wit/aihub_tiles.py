@@ -40,7 +40,7 @@ def starts(lo, hi, extent):
                    for i in range(count)}), size
 
 
-def vtiles(vehicle):
+def vtiles(vehicle, min_fraction=.30):
     bbox = Image.fromarray(vehicle).getbbox()
     if not bbox:
         return
@@ -49,7 +49,7 @@ def vtiles(vehicle):
     ys, h = starts(y, bottom, vehicle.shape[0])
     for top in ys:
         for left in xs:
-            if vehicle[top:top+h, left:left+w].mean() >= .30:
+            if vehicle[top:top+h, left:left+w].mean() >= min_fraction:
                 yield left, top, left+w, top+h
 
 
@@ -63,26 +63,28 @@ def merge(hits):
     return kept
 
 
-def detect(run, image, vehicle=None):
+def detect(run, image, vehicle=None, *, fixed_pair=False):
     scale = np.tile(image.size, 2)
-    if vehicle is None:
+    if vehicle is None or fixed_pair:
         rects = (np.rint(rect * scale).astype(int) for _, rect in kairess.tiles(image))
     else:
         if vehicle.shape != image.size[::-1]:
             raise ValueError("Mask size mismatch")
         rects = vtiles(vehicle)
-    hits = []
+    hits, filtered = [], []
     for x, y, r, b in rects:
         for category, confidence, mask in run(image.crop((x, y, r, b))):
             area = np.count_nonzero(mask)
             if not area:
                 continue
-            if vehicle is not None and np.count_nonzero(mask & vehicle[y:b, x:r]) < .5 * area:
-                continue
             box = np.array(Image.fromarray(mask).getbbox()) + [x, y, x, y]
-            hits.append(dict(category=int(category), score=float(confidence),
-                             box=(box / scale).tolist()))
-    return merge(hits)
+            hit = dict(category=int(category), score=float(confidence), box=(box / scale).tolist())
+            hits.append(hit)
+            if vehicle is not None and np.count_nonzero(mask & vehicle[y:b, x:r]) >= .5 * area:
+                filtered.append(hit)
+    if fixed_pair:
+        return merge(hits), merge(filtered)
+    return merge(hits if vehicle is None else filtered)
 
 
 def cardd():
@@ -119,7 +121,7 @@ def yolo(model):
     return run
 
 def evaluate(run, name):
-    modes = ("tiles", "vtiles")
+    modes = ("tiles", "ftiles", "vtiles")
     cases = json.loads((ROOT / "results.json").read_text(encoding="utf-8-sig"))
     predictions = {}
     for entry in cases:
@@ -129,7 +131,8 @@ def evaluate(run, name):
             image = Image.open(io.BytesIO(raw)).convert("RGB")
             with Image.open(CACHE / (key + ".png")) as png:
                 vehicle = np.asarray(png, bool)
-            predictions[key] = dict(tiles=detect(run, image), vtiles=detect(run, image, vehicle))
+            fixed, filtered = detect(run, image, vehicle, fixed_pair=True)
+            predictions[key] = dict(tiles=fixed, ftiles=filtered, vtiles=detect(run, image, vehicle))
             print(name, len(predictions), len(list(vtiles(vehicle))))
         entry["digest"] = key
 
