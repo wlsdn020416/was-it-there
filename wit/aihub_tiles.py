@@ -63,7 +63,7 @@ def merge(hits):
     return kept
 
 
-def detect(run, image, vehicle=None, *, fixed_pair=False):
+def detect(run, image, vehicle=None, *, fixed_pair=False, cell_scores=None):
     scale = np.tile(image.size, 2)
     if vehicle is None or fixed_pair:
         rects = (np.rint(rect * scale).astype(int) for _, rect in kairess.tiles(image))
@@ -73,6 +73,7 @@ def detect(run, image, vehicle=None, *, fixed_pair=False):
         rects = vtiles(vehicle)
     hits, filtered = [], []
     for x, y, r, b in rects:
+        best = 0.0
         for category, confidence, mask in run(image.crop((x, y, r, b))):
             area = np.count_nonzero(mask)
             if not area:
@@ -82,6 +83,9 @@ def detect(run, image, vehicle=None, *, fixed_pair=False):
             hits.append(hit)
             if vehicle is not None and np.count_nonzero(mask & vehicle[y:b, x:r]) >= .5 * area:
                 filtered.append(hit)
+                best = max(best, float(confidence))
+        if cell_scores is not None:
+            cell_scores.append(dict(rect=([x, y, r, b] / scale).tolist(), score=best))
     if fixed_pair:
         return merge(hits), merge(filtered)
     return merge(hits if vehicle is None else filtered)
@@ -120,10 +124,11 @@ def yolo(model):
 
     return run
 
-def evaluate(run, name):
+def evaluate(run, name, *, cells_only=False):
+    from .aihub_cells import report
     modes = ("tiles", "ftiles", "vtiles")
     cases = json.loads((ROOT / "results.json").read_text(encoding="utf-8-sig"))
-    predictions = {}
+    predictions, cells = {}, {}
     for entry in cases:
         raw = (ROOT / (entry["tag"] + "-after.jpg")).read_bytes()
         key = hashlib.sha256(raw).hexdigest()
@@ -131,12 +136,19 @@ def evaluate(run, name):
             image = Image.open(io.BytesIO(raw)).convert("RGB")
             with Image.open(CACHE / (key + ".png")) as png:
                 vehicle = np.asarray(png, bool)
-            fixed, filtered = detect(run, image, vehicle, fixed_pair=True)
-            predictions[key] = dict(tiles=fixed, ftiles=filtered, vtiles=detect(run, image, vehicle))
+            cells[key] = []
+            fixed, filtered = detect(run, image, vehicle, fixed_pair=True, cell_scores=cells[key])
+            predictions[key] = dict(tiles=fixed, ftiles=filtered, vtiles=[] if cells_only else detect(run, image, vehicle))
             print(name, len(predictions), len(list(vtiles(vehicle))))
         entry["digest"] = key
 
     gt = json.loads((ROOT / "gt_boxes.json").read_text(encoding="utf-8-sig"))
+    cell_rows = [dict(tag=e["tag"], condition=e["cond"], truth=gt[e["tag"]],
+                      cells=cells[e["digest"]]) for e in cases]
+    (Path("outputs") / f"{name}-cells.json").write_text(json.dumps(cell_rows))
+    report(cell_rows)
+    if cells_only:
+        return
     for floor in (.35, .01):
         rows = []
         for entry in cases:
@@ -158,7 +170,7 @@ if __name__ == "__main__":
     if target == "cache":
         cache_masks()
     elif target == "cardd":
-        evaluate(cardd(), "cardd")
+        evaluate(cardd(), "cardd", cells_only="--cells" in sys.argv)
     else:
         from ultralytics import YOLO
-        evaluate(yolo(YOLO(target)), Path(target).stem)
+        evaluate(yolo(YOLO(target)), Path(target).stem, cells_only="--cells" in sys.argv)
