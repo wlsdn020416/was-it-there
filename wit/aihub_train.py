@@ -21,10 +21,12 @@ def train(name, count, validation, epochs, batch):
     data = Path(f"{name}.yaml").resolve()
     data.write_text(f"path: {ROOT}\ntrain: {name}.txt\nval: {name}_val.txt\n"
                     f"test: test.txt\nnames: {NAMES}\n")
-    model = YOLO("yolov8n-seg.pt")
+    large = name.startswith("second")
+    model = YOLO("yolov8s-seg.pt" if large else "yolov8n-seg.pt")
     start = time.monotonic()
     model.train(data=str(data), project=str(Path.cwd()), name=name, device=0,
-                batch=batch, imgsz=512, workers=2, epochs=epochs, seed=21,
+                batch=batch, imgsz=640 if large else 512, workers=2, epochs=epochs, seed=21,
+                save_period=1 if large else -1,
                 scale=0.8, mosaic=0.8, close_mosaic=0, plots=False,
                 optimizer="AdamW", lr0=0.001, warmup_epochs=0.3)
     print("seconds, peak allocated/reserved MiB", time.monotonic() - start,
@@ -32,4 +34,10 @@ def train(name, count, validation, epochs, batch):
 
 
 if __name__ == "__main__":
-    train(sys.argv[1], *map(int, sys.argv[2:]))
+    if sys.argv[1] == "--resume":
+        import torch
+        torch.cuda.set_per_process_memory_fraction(0.1)
+        from ultralytics import YOLO
+        YOLO(sys.argv[2]).train(resume=True)
+    else:
+        train(sys.argv[1], *map(int, sys.argv[2:]))

@@ -45,14 +45,16 @@ def internal(model, name, split):
             return super()._process_batch(preds, batch)
 
     metrics = model.val(validator=Validator, data=str(Path(name + ".yaml").resolve()),
-                        split=split, device=0, imgsz=512, batch=16, workers=4,
+                        split=split, device=0, imgsz=640 if name == "second" else 512,
+                        batch=8 if name == "second" else 16, workers=4,
                         plots=False, half=True, conf=.001)
     print(metrics.results_dict, dict(counts))
 
 
-def compare(model):
+def compare(model, name, *, interim=False):
     def run(image):
-        result, = model.predict(image, conf=.35, device=0, imgsz=512,
+        result, = model.predict(image, conf=.35, device="cpu" if interim else 0,
+                                imgsz=640 if name == "second" else 512,
                                 retina_masks=True, verbose=False)
         if result.masks is None:
             return []
@@ -62,7 +64,10 @@ def compare(model):
 
     print("Jijo", kairess.public(run))
     kairess.ROOT.mkdir(parents=True, exist_ok=True)
-    kairess.external("aihub", run)
+    if interim:
+        kairess.external("aihub-epoch5", run)
+        return
+    kairess.external("aihub-full" if name == "second" else "aihub", run)
     for path in sorted(Path("outputs/views").glob("*_05.jpg")):
         image = Image.open(path).convert("RGB")
         w, h = image.size
@@ -83,5 +88,5 @@ if __name__ == "__main__":
     name = sys.argv[1]
     model = YOLO(f"{name}/weights/best.pt")
     if name != "pilot":
-        compare(model)
+        compare(model, name)
     internal(model, name, "val" if name == "pilot" else "test")
