@@ -1,0 +1,1074 @@
+{
+  "source": "이 연구는 과학기술정보통신부와 한국지능정보사회진흥원의 지원을 받아 구축된 '차량 파손 이미지' 데이터(AI Hub)를 활용함",
+  "dataset": "581 damage_part",
+  "zip_testzip": {
+    "TS": "OK",
+    "TL": "OK",
+    "VS": "OK",
+    "VL": "OK"
+  },
+  "method": {
+    "areas": "bbox width * height / image area. Per-image maximum excludes images with no part.",
+    "link": "Estimated, not ground truth. Fill rounded polygons with OpenCV. Assign each damage once to the unique part class with maximum single-instance intersection / damage pixels >= 0.5. Otherwise unassigned.",
+    "share": "all damage instances including unassigned",
+    "count": "part annotation instances, not distinct labels",
+    "preview": "VS sorted JPG paths, Python random.Random(581).sample(...,24), visual estimate. Close: detail. Panel: isolated panel/corner. Wide: most of one face or vehicle visible, including oblique views.",
+    "scope": "splits and parts count both archives as supplied. unique counts a filename once across both splits; identical JPEG bytes and annotations verified on every shared filename."
+  },
+  "preview": {
+    "n": 24,
+    "close": 1,
+    "panel": 8,
+    "wide": 15
+  },
+  "splits": {
+    "V": {
+      "images": 17248,
+      "label_files": 17248,
+      "label_filenames": 17248,
+      "unpaired_images": 0,
+      "unpaired_labels": 0,
+      "overlap_damage_by_filename": {
+        "T": 0,
+        "V": 0
+      },
+      "part_instances": 29805,
+      "parts_per_image": {
+        "1": 8966,
+        "2": 5264,
+        "3": 2085,
+        "4": 698,
+        "5": 168,
+        "6": 48,
+        "7": 16,
+        "8": 3
+      },
+      "part_bbox_ratio": {
+        "min": 0.0,
+        "p10": 0.0470325,
+        "p25": 0.09322917,
+        "median": 0.19436667,
+        "p75": 0.32005,
+        "p90": 0.43482326,
+        "max": 0.90004375
+      },
+      "max_part_bbox_ratio_per_image": {
+        "min": 0.0,
+        "p10": 0.12126062,
+        "p25": 0.19954505,
+        "median": 0.29050521,
+        "p75": 0.38918144,
+        "p90": 0.48881,
+        "max": 0.90004375
+      },
+      "damage_types": {
+        "Scratched": 36664,
+        "Breakage": 9066,
+        "Separated": 13095,
+        "Crushed": 10416
+      },
+      "has_part_has_damage": {
+        "False_True": 69241,
+        "True_False": 29805
+      },
+      "part_counts": {
+        "Front bumper": 7310,
+        "Rear door(R)": 1057,
+        "Front door(R)": 824,
+        "Bonnet": 1434,
+        "Head lights(R)": 978,
+        "Rear lamp(R)": 417,
+        "Rear bumper": 4639,
+        "Trunk lid": 1444,
+        "Rear fender(R)": 1352,
+        "Front fender(R)": 1930,
+        "Head lights(L)": 957,
+        "Front fender(L)": 1875,
+        "Rear door(L)": 631,
+        "Rear fender(L)": 1065,
+        "Front Wheel(R)": 441,
+        "Front door(L)": 613,
+        "Rocker panel(L)": 302,
+        "Rear windshield": 57,
+        "Rear lamp(L)": 450,
+        "Side mirror(L)": 339,
+        "Side mirror(R)": 373,
+        "Rear Wheel(R)": 191,
+        "Rocker panel(R)": 605,
+        "Rear Wheel(L)": 133,
+        "Front Wheel(L)": 284,
+        "A pillar(L)": 15,
+        "C pillar(R)": 16,
+        "Windshield": 30,
+        "Roof": 9,
+        "Undercarriage": 10,
+        "A pillar(R)": 12,
+        "C pillar(L)": 12
+      }
+    },
+    "T": {
+      "images": 109062,
+      "label_files": 109062,
+      "label_filenames": 109062,
+      "unpaired_images": 0,
+      "unpaired_labels": 0,
+      "overlap_damage_by_filename": {
+        "T": 0,
+        "V": 0
+      },
+      "part_instances": 158937,
+      "parts_per_image": {
+        "1": 72429,
+        "2": 26610,
+        "3": 7493,
+        "4": 2007,
+        "5": 397,
+        "6": 90,
+        "7": 32,
+        "8": 4
+      },
+      "part_bbox_ratio": {
+        "min": 0.0,
+        "p10": 0.05693333,
+        "p25": 0.11377083,
+        "median": 0.22889167,
+        "p75": 0.351,
+        "p90": 0.46609,
+        "max": 0.9975
+      },
+      "max_part_bbox_ratio_per_image": {
+        "min": 0.0,
+        "p10": 0.11773125,
+        "p25": 0.201275,
+        "median": 0.29725,
+        "p75": 0.4006625,
+        "p90": 0.50625,
+        "max": 0.9975
+      },
+      "damage_types": {
+        "Scratched": 222206,
+        "Separated": 73284,
+        "Breakage": 52255,
+        "Crushed": 56031
+      },
+      "has_part_has_damage": {
+        "False_True": 403776,
+        "True_False": 158937
+      },
+      "part_counts": {
+        "Front bumper": 44400,
+        "Front Wheel(L)": 1751,
+        "Rear bumper": 27789,
+        "Rocker panel(R)": 3008,
+        "Front fender(L)": 9119,
+        "Rear door(R)": 4621,
+        "Front door(R)": 3320,
+        "Bonnet": 6245,
+        "Head lights(R)": 4548,
+        "Front fender(R)": 9647,
+        "Rear lamp(R)": 1916,
+        "Trunk lid": 7166,
+        "Rear fender(R)": 6449,
+        "Rear lamp(L)": 1969,
+        "Side mirror(R)": 2629,
+        "Side mirror(L)": 2099,
+        "Head lights(L)": 4467,
+        "Front Wheel(R)": 2865,
+        "Rear Wheel(L)": 861,
+        "Rear Wheel(R)": 1197,
+        "Rear fender(L)": 5265,
+        "Rear door(L)": 2775,
+        "Rocker panel(L)": 1530,
+        "Front door(L)": 2564,
+        "Rear windshield": 284,
+        "Undercarriage": 59,
+        "C pillar(R)": 71,
+        "A pillar(L)": 44,
+        "C pillar(L)": 45,
+        "Windshield": 146,
+        "Roof": 51,
+        "A pillar(R)": 37
+      }
+    }
+  },
+  "TS_VS_overlap": 7378,
+  "classes": 32,
+  "damage_counts": {
+    "Scratched": 258870,
+    "Breakage": 61321,
+    "Separated": 86379,
+    "Crushed": 66447
+  },
+  "parts": {
+    "A pillar(L)": {
+      "part_instances": 59,
+      "damage_count": 46,
+      "damage_share": 9.725e-05,
+      "cross": {
+        "Scratched": 26,
+        "Separated": 5,
+        "Crushed": 13,
+        "Breakage": 2
+      },
+      "median_damage_bbox_ratio": 0.00311458,
+      "median_part_bbox_ratio": 0.07256944
+    },
+    "A pillar(R)": {
+      "part_instances": 49,
+      "damage_count": 28,
+      "damage_share": 5.919e-05,
+      "cross": {
+        "Scratched": 21,
+        "Separated": 1,
+        "Crushed": 6,
+        "Breakage": 0
+      },
+      "median_damage_bbox_ratio": 0.00254167,
+      "median_part_bbox_ratio": 0.0445
+    },
+    "Bonnet": {
+      "part_instances": 7679,
+      "damage_count": 10984,
+      "damage_share": 0.02322115,
+      "cross": {
+        "Scratched": 4216,
+        "Separated": 791,
+        "Crushed": 5653,
+        "Breakage": 324
+      },
+      "median_damage_bbox_ratio": 0.00713857,
+      "median_part_bbox_ratio": 0.176
+    },
+    "C pillar(L)": {
+      "part_instances": 57,
+      "damage_count": 46,
+      "damage_share": 9.725e-05,
+      "cross": {
+        "Scratched": 36,
+        "Separated": 2,
+        "Crushed": 8,
+        "Breakage": 0
+      },
+      "median_damage_bbox_ratio": 0.00142083,
+      "median_part_bbox_ratio": 0.03975
+    },
+    "C pillar(R)": {
+      "part_instances": 87,
+      "damage_count": 97,
+      "damage_share": 0.00020507,
+      "cross": {
+        "Scratched": 68,
+        "Separated": 4,
+        "Crushed": 20,
+        "Breakage": 5
+      },
+      "median_damage_bbox_ratio": 0.00201667,
+      "median_part_bbox_ratio": 0.04202917
+    },
+    "Front Wheel(L)": {
+      "part_instances": 2035,
+      "damage_count": 4271,
+      "damage_share": 0.00902927,
+      "cross": {
+        "Scratched": 3070,
+        "Separated": 63,
+        "Crushed": 84,
+        "Breakage": 1054
+      },
+      "median_damage_bbox_ratio": 0.0053,
+      "median_part_bbox_ratio": 0.2135
+    },
+    "Front Wheel(R)": {
+      "part_instances": 3306,
+      "damage_count": 7262,
+      "damage_share": 0.01535251,
+      "cross": {
+        "Scratched": 4885,
+        "Separated": 98,
+        "Crushed": 87,
+        "Breakage": 2192
+      },
+      "median_damage_bbox_ratio": 0.00516534,
+      "median_part_bbox_ratio": 0.23279375
+    },
+    "Front bumper": {
+      "part_instances": 51710,
+      "damage_count": 130498,
+      "damage_share": 0.27588438,
+      "cross": {
+        "Scratched": 88277,
+        "Separated": 16417,
+        "Crushed": 8053,
+        "Breakage": 17751
+      },
+      "median_damage_bbox_ratio": 0.00414167,
+      "median_part_bbox_ratio": 0.33028333
+    },
+    "Front door(L)": {
+      "part_instances": 3177,
+      "damage_count": 4140,
+      "damage_share": 0.00875233,
+      "cross": {
+        "Scratched": 2341,
+        "Separated": 363,
+        "Crushed": 1147,
+        "Breakage": 289
+      },
+      "median_damage_bbox_ratio": 0.00701771,
+      "median_part_bbox_ratio": 0.09966667
+    },
+    "Front door(R)": {
+      "part_instances": 4144,
+      "damage_count": 5064,
+      "damage_share": 0.01070575,
+      "cross": {
+        "Scratched": 2987,
+        "Separated": 358,
+        "Crushed": 1417,
+        "Breakage": 302
+      },
+      "median_damage_bbox_ratio": 0.00533854,
+      "median_part_bbox_ratio": 0.09889063
+    },
+    "Front fender(L)": {
+      "part_instances": 10994,
+      "damage_count": 15373,
+      "damage_share": 0.03249989,
+      "cross": {
+        "Scratched": 6355,
+        "Separated": 2201,
+        "Crushed": 6384,
+        "Breakage": 433
+      },
+      "median_damage_bbox_ratio": 0.00875,
+      "median_part_bbox_ratio": 0.13037708
+    },
+    "Front fender(R)": {
+      "part_instances": 11577,
+      "damage_count": 16760,
+      "damage_share": 0.03543213,
+      "cross": {
+        "Scratched": 7047,
+        "Separated": 2469,
+        "Crushed": 6685,
+        "Breakage": 559
+      },
+      "median_damage_bbox_ratio": 0.00865966,
+      "median_part_bbox_ratio": 0.1305
+    },
+    "Head lights(L)": {
+      "part_instances": 5424,
+      "damage_count": 4433,
+      "damage_share": 0.00937176,
+      "cross": {
+        "Scratched": 1500,
+        "Separated": 664,
+        "Crushed": 51,
+        "Breakage": 2218
+      },
+      "median_damage_bbox_ratio": 0.02323958,
+      "median_part_bbox_ratio": 0.07335625
+    },
+    "Head lights(R)": {
+      "part_instances": 5526,
+      "damage_count": 4571,
+      "damage_share": 0.0096635,
+      "cross": {
+        "Scratched": 1560,
+        "Separated": 710,
+        "Crushed": 55,
+        "Breakage": 2246
+      },
+      "median_damage_bbox_ratio": 0.021725,
+      "median_part_bbox_ratio": 0.07498333
+    },
+    "Rear Wheel(L)": {
+      "part_instances": 994,
+      "damage_count": 2098,
+      "damage_share": 0.00443536,
+      "cross": {
+        "Scratched": 1756,
+        "Separated": 11,
+        "Crushed": 15,
+        "Breakage": 316
+      },
+      "median_damage_bbox_ratio": 0.00473542,
+      "median_part_bbox_ratio": 0.26871733
+    },
+    "Rear Wheel(R)": {
+      "part_instances": 1388,
+      "damage_count": 3021,
+      "damage_share": 0.00638666,
+      "cross": {
+        "Scratched": 2362,
+        "Separated": 26,
+        "Crushed": 27,
+        "Breakage": 606
+      },
+      "median_damage_bbox_ratio": 0.00391113,
+      "median_part_bbox_ratio": 0.26499495
+    },
+    "Rear bumper": {
+      "part_instances": 32428,
+      "damage_count": 71290,
+      "damage_share": 0.1507134,
+      "cross": {
+        "Scratched": 47999,
+        "Separated": 7381,
+        "Crushed": 5926,
+        "Breakage": 9984
+      },
+      "median_damage_bbox_ratio": 0.00367396,
+      "median_part_bbox_ratio": 0.29254167
+    },
+    "Rear door(L)": {
+      "part_instances": 3406,
+      "damage_count": 4068,
+      "damage_share": 0.00860011,
+      "cross": {
+        "Scratched": 2514,
+        "Separated": 320,
+        "Crushed": 1139,
+        "Breakage": 95
+      },
+      "median_damage_bbox_ratio": 0.0061,
+      "median_part_bbox_ratio": 0.11719167
+    },
+    "Rear door(R)": {
+      "part_instances": 5678,
+      "damage_count": 7119,
+      "damage_share": 0.0150502,
+      "cross": {
+        "Scratched": 4463,
+        "Separated": 557,
+        "Crushed": 1967,
+        "Breakage": 132
+      },
+      "median_damage_bbox_ratio": 0.00569353,
+      "median_part_bbox_ratio": 0.11993125
+    },
+    "Rear fender(L)": {
+      "part_instances": 6330,
+      "damage_count": 7799,
+      "damage_share": 0.01648778,
+      "cross": {
+        "Scratched": 4147,
+        "Separated": 977,
+        "Crushed": 2462,
+        "Breakage": 213
+      },
+      "median_damage_bbox_ratio": 0.006175,
+      "median_part_bbox_ratio": 0.1547699
+    },
+    "Rear fender(R)": {
+      "part_instances": 7801,
+      "damage_count": 8906,
+      "damage_share": 0.01882808,
+      "cross": {
+        "Scratched": 4860,
+        "Separated": 1069,
+        "Crushed": 2684,
+        "Breakage": 293
+      },
+      "median_damage_bbox_ratio": 0.00547292,
+      "median_part_bbox_ratio": 0.15580625
+    },
+    "Rear lamp(L)": {
+      "part_instances": 2419,
+      "damage_count": 2116,
+      "damage_share": 0.00447341,
+      "cross": {
+        "Scratched": 319,
+        "Separated": 206,
+        "Crushed": 15,
+        "Breakage": 1576
+      },
+      "median_damage_bbox_ratio": 0.01472188,
+      "median_part_bbox_ratio": 0.05279288
+    },
+    "Rear lamp(R)": {
+      "part_instances": 2333,
+      "damage_count": 2163,
+      "damage_share": 0.00457277,
+      "cross": {
+        "Scratched": 359,
+        "Separated": 241,
+        "Crushed": 14,
+        "Breakage": 1549
+      },
+      "median_damage_bbox_ratio": 0.0133,
+      "median_part_bbox_ratio": 0.0584375
+    },
+    "Rear windshield": {
+      "part_instances": 341,
+      "damage_count": 350,
+      "damage_share": 0.00073993,
+      "cross": {
+        "Scratched": 54,
+        "Separated": 2,
+        "Crushed": 4,
+        "Breakage": 290
+      },
+      "median_damage_bbox_ratio": 0.08325521,
+      "median_part_bbox_ratio": 0.13358333
+    },
+    "Rocker panel(L)": {
+      "part_instances": 1832,
+      "damage_count": 1478,
+      "damage_share": 0.00312462,
+      "cross": {
+        "Scratched": 974,
+        "Separated": 104,
+        "Crushed": 336,
+        "Breakage": 64
+      },
+      "median_damage_bbox_ratio": 0.00518437,
+      "median_part_bbox_ratio": 0.07406771
+    },
+    "Rocker panel(R)": {
+      "part_instances": 3613,
+      "damage_count": 3328,
+      "damage_share": 0.00703569,
+      "cross": {
+        "Scratched": 2041,
+        "Separated": 158,
+        "Crushed": 945,
+        "Breakage": 184
+      },
+      "median_damage_bbox_ratio": 0.00504062,
+      "median_part_bbox_ratio": 0.06981667
+    },
+    "Roof": {
+      "part_instances": 60,
+      "damage_count": 83,
+      "damage_share": 0.00017547,
+      "cross": {
+        "Scratched": 39,
+        "Separated": 9,
+        "Crushed": 25,
+        "Breakage": 10
+      },
+      "median_damage_bbox_ratio": 0.00967666,
+      "median_part_bbox_ratio": 0.06227368
+    },
+    "Side mirror(L)": {
+      "part_instances": 2438,
+      "damage_count": 3330,
+      "damage_share": 0.00703992,
+      "cross": {
+        "Scratched": 1343,
+        "Separated": 367,
+        "Crushed": 77,
+        "Breakage": 1543
+      },
+      "median_damage_bbox_ratio": 0.01513958,
+      "median_part_bbox_ratio": 0.13401536
+    },
+    "Side mirror(R)": {
+      "part_instances": 3002,
+      "damage_count": 4477,
+      "damage_share": 0.00946478,
+      "cross": {
+        "Scratched": 2413,
+        "Separated": 384,
+        "Crushed": 57,
+        "Breakage": 1623
+      },
+      "median_damage_bbox_ratio": 0.012,
+      "median_part_bbox_ratio": 0.20719375
+    },
+    "Trunk lid": {
+      "part_instances": 8610,
+      "damage_count": 13562,
+      "damage_share": 0.02867127,
+      "cross": {
+        "Scratched": 6469,
+        "Separated": 1062,
+        "Crushed": 5297,
+        "Breakage": 734
+      },
+      "median_damage_bbox_ratio": 0.00416667,
+      "median_part_bbox_ratio": 0.22598125
+    },
+    "Undercarriage": {
+      "part_instances": 69,
+      "damage_count": 42,
+      "damage_share": 8.879e-05,
+      "cross": {
+        "Scratched": 15,
+        "Separated": 5,
+        "Crushed": 9,
+        "Breakage": 13
+      },
+      "median_damage_bbox_ratio": 0.07227402,
+      "median_part_bbox_ratio": 0.0725625
+    },
+    "Windshield": {
+      "part_instances": 176,
+      "damage_count": 183,
+      "damage_share": 0.00038688,
+      "cross": {
+        "Scratched": 25,
+        "Separated": 6,
+        "Crushed": 0,
+        "Breakage": 152
+      },
+      "median_damage_bbox_ratio": 0.02319792,
+      "median_part_bbox_ratio": 0.1225
+    },
+    "unassigned": {
+      "part_instances": 0,
+      "damage_count": 134031,
+      "damage_share": 0.28335345,
+      "cross": {
+        "Scratched": 54329,
+        "Separated": 49348,
+        "Crushed": 15785,
+        "Breakage": 14569
+      },
+      "median_damage_bbox_ratio": 0.01460625,
+      "median_part_bbox_ratio": null
+    }
+  },
+  "shared_identical_jpeg_and_annotations": 7378,
+  "unique": {
+    "images": 118932,
+    "damage_counts": {
+      "Scratched": 240759,
+      "Breakage": 56294,
+      "Separated": 78811,
+      "Crushed": 59802
+    },
+    "parts": {
+      "A pillar(L)": {
+        "part_instances": 46,
+        "damage_count": 35,
+        "damage_share": 8.034e-05,
+        "cross": {
+          "Scratched": 21,
+          "Separated": 3,
+          "Crushed": 10,
+          "Breakage": 1
+        },
+        "median_damage_bbox_ratio": 0.00455,
+        "median_part_bbox_ratio": 0.07239097
+      },
+      "A pillar(R)": {
+        "part_instances": 39,
+        "damage_count": 24,
+        "damage_share": 5.509e-05,
+        "cross": {
+          "Scratched": 17,
+          "Separated": 1,
+          "Crushed": 6,
+          "Breakage": 0
+        },
+        "median_damage_bbox_ratio": 0.00254167,
+        "median_part_bbox_ratio": 0.0445
+      },
+      "Bonnet": {
+        "part_instances": 6463,
+        "damage_count": 9251,
+        "damage_share": 0.02123416,
+        "cross": {
+          "Scratched": 3589,
+          "Separated": 650,
+          "Crushed": 4750,
+          "Breakage": 262
+        },
+        "median_damage_bbox_ratio": 0.0071745,
+        "median_part_bbox_ratio": 0.17723958
+      },
+      "C pillar(L)": {
+        "part_instances": 47,
+        "damage_count": 41,
+        "damage_share": 9.411e-05,
+        "cross": {
+          "Scratched": 32,
+          "Separated": 2,
+          "Crushed": 7,
+          "Breakage": 0
+        },
+        "median_damage_bbox_ratio": 0.00122708,
+        "median_part_bbox_ratio": 0.04050926
+      },
+      "C pillar(R)": {
+        "part_instances": 73,
+        "damage_count": 83,
+        "damage_share": 0.00019051,
+        "cross": {
+          "Scratched": 60,
+          "Separated": 2,
+          "Crushed": 17,
+          "Breakage": 4
+        },
+        "median_damage_bbox_ratio": 0.0020167,
+        "median_part_bbox_ratio": 0.0453
+      },
+      "Front Wheel(L)": {
+        "part_instances": 1913,
+        "damage_count": 4043,
+        "damage_share": 0.00928004,
+        "cross": {
+          "Scratched": 2899,
+          "Separated": 55,
+          "Crushed": 73,
+          "Breakage": 1016
+        },
+        "median_damage_bbox_ratio": 0.00552083,
+        "median_part_bbox_ratio": 0.228375
+      },
+      "Front Wheel(R)": {
+        "part_instances": 3155,
+        "damage_count": 7015,
+        "damage_share": 0.01610178,
+        "cross": {
+          "Scratched": 4729,
+          "Separated": 96,
+          "Crushed": 83,
+          "Breakage": 2107
+        },
+        "median_damage_bbox_ratio": 0.00517216,
+        "median_part_bbox_ratio": 0.24549072
+      },
+      "Front bumper": {
+        "part_instances": 48131,
+        "damage_count": 121112,
+        "damage_share": 0.27799277,
+        "cross": {
+          "Scratched": 82445,
+          "Separated": 15031,
+          "Crushed": 7332,
+          "Breakage": 16304
+        },
+        "median_damage_bbox_ratio": 0.0041,
+        "median_part_bbox_ratio": 0.33345833
+      },
+      "Front door(L)": {
+        "part_instances": 2648,
+        "damage_count": 3493,
+        "damage_share": 0.00801761,
+        "cross": {
+          "Scratched": 1995,
+          "Separated": 293,
+          "Crushed": 972,
+          "Breakage": 233
+        },
+        "median_damage_bbox_ratio": 0.00682292,
+        "median_part_bbox_ratio": 0.10164792
+      },
+      "Front door(R)": {
+        "part_instances": 3437,
+        "damage_count": 4232,
+        "damage_share": 0.00971386,
+        "cross": {
+          "Scratched": 2511,
+          "Separated": 294,
+          "Crushed": 1186,
+          "Breakage": 241
+        },
+        "median_damage_bbox_ratio": 0.00538958,
+        "median_part_bbox_ratio": 0.10210417
+      },
+      "Front fender(L)": {
+        "part_instances": 9585,
+        "damage_count": 13504,
+        "damage_share": 0.03099622,
+        "cross": {
+          "Scratched": 5661,
+          "Separated": 1882,
+          "Crushed": 5587,
+          "Breakage": 374
+        },
+        "median_damage_bbox_ratio": 0.00879896,
+        "median_part_bbox_ratio": 0.13494583
+      },
+      "Front fender(R)": {
+        "part_instances": 10172,
+        "damage_count": 14848,
+        "damage_share": 0.03408115,
+        "cross": {
+          "Scratched": 6303,
+          "Separated": 2170,
+          "Crushed": 5891,
+          "Breakage": 484
+        },
+        "median_damage_bbox_ratio": 0.00884392,
+        "median_part_bbox_ratio": 0.13565
+      },
+      "Head lights(L)": {
+        "part_instances": 4686,
+        "damage_count": 3903,
+        "damage_share": 0.0089587,
+        "cross": {
+          "Scratched": 1339,
+          "Separated": 584,
+          "Crushed": 42,
+          "Breakage": 1938
+        },
+        "median_damage_bbox_ratio": 0.0240625,
+        "median_part_bbox_ratio": 0.07880729
+      },
+      "Head lights(R)": {
+        "part_instances": 4757,
+        "damage_count": 3999,
+        "damage_share": 0.00917905,
+        "cross": {
+          "Scratched": 1369,
+          "Separated": 620,
+          "Crushed": 46,
+          "Breakage": 1964
+        },
+        "median_damage_bbox_ratio": 0.02254792,
+        "median_part_bbox_ratio": 0.07914583
+      },
+      "Rear Wheel(L)": {
+        "part_instances": 948,
+        "damage_count": 2024,
+        "damage_share": 0.00464576,
+        "cross": {
+          "Scratched": 1690,
+          "Separated": 11,
+          "Crushed": 14,
+          "Breakage": 309
+        },
+        "median_damage_bbox_ratio": 0.00488542,
+        "median_part_bbox_ratio": 0.2829375
+      },
+      "Rear Wheel(R)": {
+        "part_instances": 1315,
+        "damage_count": 2875,
+        "damage_share": 0.00659909,
+        "cross": {
+          "Scratched": 2225,
+          "Separated": 25,
+          "Crushed": 26,
+          "Breakage": 599
+        },
+        "median_damage_bbox_ratio": 0.00414375,
+        "median_part_bbox_ratio": 0.28153125
+      },
+      "Rear bumper": {
+        "part_instances": 30136,
+        "damage_count": 66305,
+        "damage_share": 0.15219228,
+        "cross": {
+          "Scratched": 44853,
+          "Separated": 6776,
+          "Crushed": 5437,
+          "Breakage": 9239
+        },
+        "median_damage_bbox_ratio": 0.003625,
+        "median_part_bbox_ratio": 0.29479167
+      },
+      "Rear door(L)": {
+        "part_instances": 2873,
+        "damage_count": 3519,
+        "damage_share": 0.00807729,
+        "cross": {
+          "Scratched": 2183,
+          "Separated": 271,
+          "Crushed": 981,
+          "Breakage": 84
+        },
+        "median_damage_bbox_ratio": 0.00602292,
+        "median_part_bbox_ratio": 0.12035
+      },
+      "Rear door(R)": {
+        "part_instances": 4786,
+        "damage_count": 6079,
+        "damage_share": 0.01395335,
+        "cross": {
+          "Scratched": 3836,
+          "Separated": 466,
+          "Crushed": 1673,
+          "Breakage": 104
+        },
+        "median_damage_bbox_ratio": 0.00559583,
+        "median_part_bbox_ratio": 0.12277396
+      },
+      "Rear fender(L)": {
+        "part_instances": 5514,
+        "damage_count": 6811,
+        "damage_share": 0.01563354,
+        "cross": {
+          "Scratched": 3638,
+          "Separated": 852,
+          "Crushed": 2140,
+          "Breakage": 181
+        },
+        "median_damage_bbox_ratio": 0.0062,
+        "median_part_bbox_ratio": 0.15749583
+      },
+      "Rear fender(R)": {
+        "part_instances": 6783,
+        "damage_count": 7806,
+        "damage_share": 0.0179174,
+        "cross": {
+          "Scratched": 4266,
+          "Separated": 927,
+          "Crushed": 2359,
+          "Breakage": 254
+        },
+        "median_damage_bbox_ratio": 0.00546875,
+        "median_part_bbox_ratio": 0.15982292
+      },
+      "Rear lamp(L)": {
+        "part_instances": 2078,
+        "damage_count": 1868,
+        "damage_share": 0.00428769,
+        "cross": {
+          "Scratched": 282,
+          "Separated": 180,
+          "Crushed": 14,
+          "Breakage": 1392
+        },
+        "median_damage_bbox_ratio": 0.01535625,
+        "median_part_bbox_ratio": 0.05608854
+      },
+      "Rear lamp(R)": {
+        "part_instances": 2026,
+        "damage_count": 1900,
+        "damage_share": 0.00436114,
+        "cross": {
+          "Scratched": 315,
+          "Separated": 207,
+          "Crushed": 14,
+          "Breakage": 1364
+        },
+        "median_damage_bbox_ratio": 0.01466875,
+        "median_part_bbox_ratio": 0.06312708
+      },
+      "Rear windshield": {
+        "part_instances": 299,
+        "damage_count": 307,
+        "damage_share": 0.00070467,
+        "cross": {
+          "Scratched": 48,
+          "Separated": 2,
+          "Crushed": 3,
+          "Breakage": 254
+        },
+        "median_damage_bbox_ratio": 0.08242083,
+        "median_part_bbox_ratio": 0.1381875
+      },
+      "Rocker panel(L)": {
+        "part_instances": 1622,
+        "damage_count": 1376,
+        "damage_share": 0.00315838,
+        "cross": {
+          "Scratched": 896,
+          "Separated": 97,
+          "Crushed": 324,
+          "Breakage": 59
+        },
+        "median_damage_bbox_ratio": 0.00529404,
+        "median_part_bbox_ratio": 0.083875
+      },
+      "Rocker panel(R)": {
+        "part_instances": 3197,
+        "damage_count": 3084,
+        "damage_share": 0.00707882,
+        "cross": {
+          "Scratched": 1889,
+          "Separated": 145,
+          "Crushed": 878,
+          "Breakage": 172
+        },
+        "median_damage_bbox_ratio": 0.0055359,
+        "median_part_bbox_ratio": 0.07843333
+      },
+      "Roof": {
+        "part_instances": 55,
+        "damage_count": 79,
+        "damage_share": 0.00018133,
+        "cross": {
+          "Scratched": 38,
+          "Separated": 8,
+          "Crushed": 23,
+          "Breakage": 10
+        },
+        "median_damage_bbox_ratio": 0.00526367,
+        "median_part_bbox_ratio": 0.07188542
+      },
+      "Side mirror(L)": {
+        "part_instances": 2305,
+        "damage_count": 3218,
+        "damage_share": 0.00738639,
+        "cross": {
+          "Scratched": 1311,
+          "Separated": 362,
+          "Crushed": 73,
+          "Breakage": 1472
+        },
+        "median_damage_bbox_ratio": 0.01574167,
+        "median_part_bbox_ratio": 0.15054375
+      },
+      "Side mirror(R)": {
+        "part_instances": 2912,
+        "damage_count": 4399,
+        "damage_share": 0.01009718,
+        "cross": {
+          "Scratched": 2372,
+          "Separated": 384,
+          "Crushed": 56,
+          "Breakage": 1587
+        },
+        "median_damage_bbox_ratio": 0.01243125,
+        "median_part_bbox_ratio": 0.2142
+      },
+      "Trunk lid": {
+        "part_instances": 7545,
+        "damage_count": 11873,
+        "damage_share": 0.02725253,
+        "cross": {
+          "Scratched": 5680,
+          "Separated": 923,
+          "Crushed": 4621,
+          "Breakage": 649
+        },
+        "median_damage_bbox_ratio": 0.004125,
+        "median_part_bbox_ratio": 0.22894792
+      },
+      "Undercarriage": {
+        "part_instances": 63,
+        "damage_count": 42,
+        "damage_share": 9.64e-05,
+        "cross": {
+          "Scratched": 15,
+          "Separated": 5,
+          "Crushed": 9,
+          "Breakage": 13
+        },
+        "median_damage_bbox_ratio": 0.07227402,
+        "median_part_bbox_ratio": 0.09666667
+      },
+      "Windshield": {
+        "part_instances": 159,
+        "damage_count": 172,
+        "damage_share": 0.0003948,
+        "cross": {
+          "Scratched": 24,
+          "Separated": 6,
+          "Crushed": 0,
+          "Breakage": 142
+        },
+        "median_damage_bbox_ratio": 0.02319792,
+        "median_part_bbox_ratio": 0.127875
+      },
+      "unassigned": {
+        "part_instances": 0,
+        "damage_count": 126346,
+        "damage_share": 0.29000656,
+        "cross": {
+          "Scratched": 52228,
+          "Separated": 45481,
+          "Crushed": 15155,
+          "Breakage": 13482
+        },
+        "median_damage_bbox_ratio": 0.01449871,
+        "median_part_bbox_ratio": null
+      }
+    }
+  }
+}
