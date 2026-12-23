@@ -1,0 +1,984 @@
+{
+  "status": "Interim checkpoints only. No threshold or model selection on external data.",
+  "method": "21 protocol. B and C share after images. Multi-mode comparison: uniform class floors, per-view and cross-view class NMS 0.5. Cell scores before cross-view suppression. Chance uses uniform sampling without replacement and interpolation at mean number of cells.",
+  "val_5000": [
+    {
+      "epoch": 1.0,
+      "time": 3005.08,
+      "metrics/mAP50(B)": 0.19565,
+      "metrics/mAP50-95(B)": 0.09211,
+      "metrics/mAP50(M)": 0.14991,
+      "metrics/mAP50-95(M)": 0.04694
+    },
+    {
+      "epoch": 2.0,
+      "time": 8233.92,
+      "metrics/mAP50(B)": 0.24451,
+      "metrics/mAP50-95(B)": 0.118,
+      "metrics/mAP50(M)": 0.18894,
+      "metrics/mAP50-95(M)": 0.06021
+    },
+    {
+      "epoch": 3.0,
+      "time": 12371.0,
+      "metrics/mAP50(B)": 0.25957,
+      "metrics/mAP50-95(B)": 0.12915,
+      "metrics/mAP50(M)": 0.20478,
+      "metrics/mAP50-95(M)": 0.06573
+    },
+    {
+      "epoch": 4.0,
+      "time": 16406.6,
+      "metrics/mAP50(B)": 0.26781,
+      "metrics/mAP50-95(B)": 0.13448,
+      "metrics/mAP50(M)": 0.20948,
+      "metrics/mAP50-95(M)": 0.06936
+    },
+    {
+      "epoch": 5.0,
+      "time": 20387.6,
+      "metrics/mAP50(B)": 0.27671,
+      "metrics/mAP50-95(B)": 0.13988,
+      "metrics/mAP50(M)": 0.2194,
+      "metrics/mAP50-95(M)": 0.07198
+    }
+  ],
+  "external": {
+    "epoch0": {
+      "0.35": {
+        "full": {
+          "A": {
+            "images": 6,
+            "candidates": 0,
+            "flagged": 0
+          },
+          "B": {
+            "images": 18,
+            "candidates": 0,
+            "flagged": 0,
+            "hits": 0
+          },
+          "C": {
+            "images": 18,
+            "candidates": 0,
+            "flagged": 0,
+            "hits": 0
+          }
+        },
+        "tiles": {
+          "A": {
+            "images": 6,
+            "candidates": 1,
+            "flagged": 1
+          },
+          "B": {
+            "images": 18,
+            "candidates": 4,
+            "flagged": 4,
+            "hits": 1
+          },
+          "C": {
+            "images": 18,
+            "candidates": 4,
+            "flagged": 4,
+            "hits": 1
+          }
+        }
+      },
+      "0.01": {
+        "full": {
+          "A": {
+            "images": 6,
+            "candidates": 137,
+            "flagged": 6
+          },
+          "B": {
+            "images": 18,
+            "candidates": 413,
+            "flagged": 18,
+            "hits": 6
+          },
+          "C": {
+            "images": 18,
+            "candidates": 413,
+            "flagged": 18,
+            "hits": 6
+          }
+        },
+        "tiles": {
+          "A": {
+            "images": 6,
+            "candidates": 435,
+            "flagged": 6
+          },
+          "B": {
+            "images": 18,
+            "candidates": 1354,
+            "flagged": 18,
+            "hits": 9
+          },
+          "C": {
+            "images": 18,
+            "candidates": 1354,
+            "flagged": 18,
+            "hits": 9
+          }
+        }
+      }
+    },
+    "epoch2": {
+      "0.35": {
+        "full": {
+          "A": {
+            "images": 6,
+            "candidates": 0,
+            "flagged": 0
+          },
+          "B": {
+            "images": 18,
+            "candidates": 0,
+            "flagged": 0,
+            "hits": 0
+          },
+          "C": {
+            "images": 18,
+            "candidates": 0,
+            "flagged": 0,
+            "hits": 0
+          }
+        },
+        "tiles": {
+          "A": {
+            "images": 6,
+            "candidates": 0,
+            "flagged": 0
+          },
+          "B": {
+            "images": 18,
+            "candidates": 2,
+            "flagged": 2,
+            "hits": 2
+          },
+          "C": {
+            "images": 18,
+            "candidates": 2,
+            "flagged": 2,
+            "hits": 2
+          }
+        }
+      },
+      "0.01": {
+        "full": {
+          "A": {
+            "images": 6,
+            "candidates": 65,
+            "flagged": 6
+          },
+          "B": {
+            "images": 18,
+            "candidates": 209,
+            "flagged": 18,
+            "hits": 5
+          },
+          "C": {
+            "images": 18,
+            "candidates": 209,
+            "flagged": 18,
+            "hits": 5
+          }
+        },
+        "tiles": {
+          "A": {
+            "images": 6,
+            "candidates": 332,
+            "flagged": 6
+          },
+          "B": {
+            "images": 18,
+            "candidates": 1019,
+            "flagged": 18,
+            "hits": 11
+          },
+          "C": {
+            "images": 18,
+            "candidates": 1019,
+            "flagged": 18,
+            "hits": 11
+          }
+        }
+      }
+    },
+    "epoch4": {
+      "0.35": {
+        "full": {
+          "A": {
+            "images": 6,
+            "candidates": 0,
+            "flagged": 0
+          },
+          "B": {
+            "images": 18,
+            "candidates": 0,
+            "flagged": 0,
+            "hits": 0
+          },
+          "C": {
+            "images": 18,
+            "candidates": 0,
+            "flagged": 0,
+            "hits": 0
+          }
+        },
+        "tiles": {
+          "A": {
+            "images": 6,
+            "candidates": 0,
+            "flagged": 0
+          },
+          "B": {
+            "images": 18,
+            "candidates": 2,
+            "flagged": 2,
+            "hits": 2
+          },
+          "C": {
+            "images": 18,
+            "candidates": 2,
+            "flagged": 2,
+            "hits": 2
+          }
+        }
+      }
+    }
+  },
+  "tile_comparison": {
+    "cardd": {
+      "0.35": {
+        "tiles": {
+          "A": {
+            "images": 6,
+            "candidates": 4,
+            "flagged": 4
+          },
+          "B": {
+            "images": 18,
+            "candidates": 14,
+            "flagged": 11,
+            "hits": 2
+          },
+          "C": {
+            "images": 18,
+            "candidates": 14,
+            "flagged": 11,
+            "hits": 2
+          }
+        },
+        "ftiles": {
+          "A": {
+            "images": 6,
+            "candidates": 4,
+            "flagged": 4
+          },
+          "B": {
+            "images": 18,
+            "candidates": 14,
+            "flagged": 11,
+            "hits": 2
+          },
+          "C": {
+            "images": 18,
+            "candidates": 14,
+            "flagged": 11,
+            "hits": 2
+          }
+        },
+        "vtiles": {
+          "A": {
+            "images": 6,
+            "candidates": 3,
+            "flagged": 2
+          },
+          "B": {
+            "images": 18,
+            "candidates": 11,
+            "flagged": 6,
+            "hits": 2
+          },
+          "C": {
+            "images": 18,
+            "candidates": 11,
+            "flagged": 6,
+            "hits": 2
+          }
+        }
+      },
+      "0.01": {
+        "tiles": {
+          "A": {
+            "images": 6,
+            "candidates": 72,
+            "flagged": 6
+          },
+          "B": {
+            "images": 18,
+            "candidates": 217,
+            "flagged": 18,
+            "hits": 4
+          },
+          "C": {
+            "images": 18,
+            "candidates": 217,
+            "flagged": 18,
+            "hits": 4
+          }
+        },
+        "ftiles": {
+          "A": {
+            "images": 6,
+            "candidates": 47,
+            "flagged": 6
+          },
+          "B": {
+            "images": 18,
+            "candidates": 142,
+            "flagged": 18,
+            "hits": 4
+          },
+          "C": {
+            "images": 18,
+            "candidates": 142,
+            "flagged": 18,
+            "hits": 4
+          }
+        },
+        "vtiles": {
+          "A": {
+            "images": 6,
+            "candidates": 34,
+            "flagged": 5
+          },
+          "B": {
+            "images": 18,
+            "candidates": 105,
+            "flagged": 17,
+            "hits": 3
+          },
+          "C": {
+            "images": 18,
+            "candidates": 105,
+            "flagged": 17,
+            "hits": 3
+          }
+        }
+      }
+    },
+    "epoch2": {
+      "0.35": {
+        "tiles": {
+          "A": {
+            "images": 6,
+            "candidates": 0,
+            "flagged": 0
+          },
+          "B": {
+            "images": 18,
+            "candidates": 2,
+            "flagged": 2,
+            "hits": 2
+          },
+          "C": {
+            "images": 18,
+            "candidates": 2,
+            "flagged": 2,
+            "hits": 2
+          }
+        },
+        "ftiles": {
+          "A": {
+            "images": 6,
+            "candidates": 0,
+            "flagged": 0
+          },
+          "B": {
+            "images": 18,
+            "candidates": 2,
+            "flagged": 2,
+            "hits": 2
+          },
+          "C": {
+            "images": 18,
+            "candidates": 2,
+            "flagged": 2,
+            "hits": 2
+          }
+        },
+        "vtiles": {
+          "A": {
+            "images": 6,
+            "candidates": 0,
+            "flagged": 0
+          },
+          "B": {
+            "images": 18,
+            "candidates": 1,
+            "flagged": 1,
+            "hits": 1
+          },
+          "C": {
+            "images": 18,
+            "candidates": 1,
+            "flagged": 1,
+            "hits": 1
+          }
+        }
+      },
+      "0.01": {
+        "tiles": {
+          "A": {
+            "images": 6,
+            "candidates": 332,
+            "flagged": 6
+          },
+          "B": {
+            "images": 18,
+            "candidates": 1019,
+            "flagged": 18,
+            "hits": 11
+          },
+          "C": {
+            "images": 18,
+            "candidates": 1019,
+            "flagged": 18,
+            "hits": 11
+          }
+        },
+        "ftiles": {
+          "A": {
+            "images": 6,
+            "candidates": 139,
+            "flagged": 6
+          },
+          "B": {
+            "images": 18,
+            "candidates": 435,
+            "flagged": 18,
+            "hits": 10
+          },
+          "C": {
+            "images": 18,
+            "candidates": 435,
+            "flagged": 18,
+            "hits": 10
+          }
+        },
+        "vtiles": {
+          "A": {
+            "images": 6,
+            "candidates": 108,
+            "flagged": 6
+          },
+          "B": {
+            "images": 18,
+            "candidates": 332,
+            "flagged": 18,
+            "hits": 5
+          },
+          "C": {
+            "images": 18,
+            "candidates": 332,
+            "flagged": 18,
+            "hits": 5
+          }
+        }
+      }
+    },
+    "epoch4": {
+      "0.35": {
+        "tiles": {
+          "A": {
+            "images": 6,
+            "candidates": 0,
+            "flagged": 0
+          },
+          "B": {
+            "images": 18,
+            "candidates": 2,
+            "flagged": 2,
+            "hits": 2
+          },
+          "C": {
+            "images": 18,
+            "candidates": 2,
+            "flagged": 2,
+            "hits": 2
+          }
+        },
+        "ftiles": {
+          "A": {
+            "images": 6,
+            "candidates": 0,
+            "flagged": 0
+          },
+          "B": {
+            "images": 18,
+            "candidates": 2,
+            "flagged": 2,
+            "hits": 2
+          },
+          "C": {
+            "images": 18,
+            "candidates": 2,
+            "flagged": 2,
+            "hits": 2
+          }
+        },
+        "vtiles": {
+          "A": {
+            "images": 6,
+            "candidates": 0,
+            "flagged": 0
+          },
+          "B": {
+            "images": 18,
+            "candidates": 1,
+            "flagged": 1,
+            "hits": 1
+          },
+          "C": {
+            "images": 18,
+            "candidates": 1,
+            "flagged": 1,
+            "hits": 1
+          }
+        }
+      },
+      "0.01": {
+        "tiles": {
+          "A": {
+            "images": 6,
+            "candidates": 265,
+            "flagged": 6
+          },
+          "B": {
+            "images": 18,
+            "candidates": 814,
+            "flagged": 18,
+            "hits": 7
+          },
+          "C": {
+            "images": 18,
+            "candidates": 814,
+            "flagged": 18,
+            "hits": 7
+          }
+        },
+        "ftiles": {
+          "A": {
+            "images": 6,
+            "candidates": 119,
+            "flagged": 6
+          },
+          "B": {
+            "images": 18,
+            "candidates": 376,
+            "flagged": 18,
+            "hits": 7
+          },
+          "C": {
+            "images": 18,
+            "candidates": 376,
+            "flagged": 18,
+            "hits": 7
+          }
+        },
+        "vtiles": {
+          "A": {
+            "images": 6,
+            "candidates": 81,
+            "flagged": 6
+          },
+          "B": {
+            "images": 18,
+            "candidates": 264,
+            "flagged": 18,
+            "hits": 4
+          },
+          "C": {
+            "images": 18,
+            "candidates": 264,
+            "flagged": 18,
+            "hits": 4
+          }
+        }
+      }
+    }
+  },
+  "fixed_grid_cells": {
+    "cardd": {
+      "0.01": {
+        "A": {
+          "hits": 0,
+          "total": 28,
+          "mean": 4.666666666666667,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 17,
+          "total": 87,
+          "mean": 4.833333333333333,
+          "random": 0.9601851851851853
+        },
+        "C": {
+          "hits": 17,
+          "total": 87,
+          "mean": 4.833333333333333,
+          "random": 0.9601851851851853
+        }
+      },
+      "0.05": {
+        "A": {
+          "hits": 0,
+          "total": 21,
+          "mean": 3.5,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 14,
+          "total": 67,
+          "mean": 3.7222222222222223,
+          "random": 0.8675925925925926
+        },
+        "C": {
+          "hits": 14,
+          "total": 67,
+          "mean": 3.7222222222222223,
+          "random": 0.8675925925925926
+        }
+      },
+      "0.1": {
+        "A": {
+          "hits": 0,
+          "total": 18,
+          "mean": 3.0,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 13,
+          "total": 56,
+          "mean": 3.111111111111111,
+          "random": 0.7962962962962963
+        },
+        "C": {
+          "hits": 13,
+          "total": 56,
+          "mean": 3.111111111111111,
+          "random": 0.7962962962962963
+        }
+      },
+      "0.2": {
+        "A": {
+          "hits": 0,
+          "total": 9,
+          "mean": 1.5,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 8,
+          "total": 29,
+          "mean": 1.6111111111111112,
+          "random": 0.513888888888889
+        },
+        "C": {
+          "hits": 8,
+          "total": 29,
+          "mean": 1.6111111111111112,
+          "random": 0.513888888888889
+        }
+      },
+      "0.35": {
+        "A": {
+          "hits": 0,
+          "total": 4,
+          "mean": 0.6666666666666666,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 5,
+          "total": 14,
+          "mean": 0.7777777777777778,
+          "random": 0.2808641975308642
+        },
+        "C": {
+          "hits": 5,
+          "total": 14,
+          "mean": 0.7777777777777778,
+          "random": 0.2808641975308642
+        }
+      },
+      "0.5": {
+        "A": {
+          "hits": 0,
+          "total": 1,
+          "mean": 0.16666666666666666,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 2,
+          "total": 5,
+          "mean": 0.2777777777777778,
+          "random": 0.10030864197530864
+        },
+        "C": {
+          "hits": 2,
+          "total": 5,
+          "mean": 0.2777777777777778,
+          "random": 0.10030864197530864
+        }
+      }
+    },
+    "epoch2": {
+      "0.01": {
+        "A": {
+          "hits": 0,
+          "total": 34,
+          "mean": 5.666666666666667,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 18,
+          "total": 104,
+          "mean": 5.777777777777778,
+          "random": 0.9938271604938271
+        },
+        "C": {
+          "hits": 18,
+          "total": 104,
+          "mean": 5.777777777777778,
+          "random": 0.9938271604938271
+        }
+      },
+      "0.05": {
+        "A": {
+          "hits": 0,
+          "total": 16,
+          "mean": 2.6666666666666665,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 11,
+          "total": 57,
+          "mean": 3.1666666666666665,
+          "random": 0.8027777777777778
+        },
+        "C": {
+          "hits": 11,
+          "total": 57,
+          "mean": 3.1666666666666665,
+          "random": 0.8027777777777778
+        }
+      },
+      "0.1": {
+        "A": {
+          "hits": 0,
+          "total": 4,
+          "mean": 0.6666666666666666,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 9,
+          "total": 23,
+          "mean": 1.2777777777777777,
+          "random": 0.4305555555555556
+        },
+        "C": {
+          "hits": 9,
+          "total": 23,
+          "mean": 1.2777777777777777,
+          "random": 0.4305555555555556
+        }
+      },
+      "0.2": {
+        "A": {
+          "hits": 0,
+          "total": 0,
+          "mean": 0.0,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 3,
+          "total": 7,
+          "mean": 0.3888888888888889,
+          "random": 0.1404320987654321
+        },
+        "C": {
+          "hits": 3,
+          "total": 7,
+          "mean": 0.3888888888888889,
+          "random": 0.1404320987654321
+        }
+      },
+      "0.35": {
+        "A": {
+          "hits": 0,
+          "total": 0,
+          "mean": 0.0,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 2,
+          "total": 5,
+          "mean": 0.2777777777777778,
+          "random": 0.10030864197530864
+        },
+        "C": {
+          "hits": 2,
+          "total": 5,
+          "mean": 0.2777777777777778,
+          "random": 0.10030864197530864
+        }
+      },
+      "0.5": {
+        "A": {
+          "hits": 0,
+          "total": 0,
+          "mean": 0.0,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 1,
+          "total": 2,
+          "mean": 0.1111111111111111,
+          "random": 0.04012345679012346
+        },
+        "C": {
+          "hits": 1,
+          "total": 2,
+          "mean": 0.1111111111111111,
+          "random": 0.04012345679012346
+        }
+      }
+    },
+    "epoch4": {
+      "0.01": {
+        "A": {
+          "hits": 0,
+          "total": 34,
+          "mean": 5.666666666666667,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 17,
+          "total": 103,
+          "mean": 5.722222222222222,
+          "random": 0.9922839506172839
+        },
+        "C": {
+          "hits": 17,
+          "total": 103,
+          "mean": 5.722222222222222,
+          "random": 0.9922839506172839
+        }
+      },
+      "0.05": {
+        "A": {
+          "hits": 0,
+          "total": 8,
+          "mean": 1.3333333333333333,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 9,
+          "total": 36,
+          "mean": 2.0,
+          "random": 0.6111111111111112
+        },
+        "C": {
+          "hits": 9,
+          "total": 36,
+          "mean": 2.0,
+          "random": 0.6111111111111112
+        }
+      },
+      "0.1": {
+        "A": {
+          "hits": 0,
+          "total": 4,
+          "mean": 0.6666666666666666,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 8,
+          "total": 21,
+          "mean": 1.1666666666666667,
+          "random": 0.40277777777777785
+        },
+        "C": {
+          "hits": 8,
+          "total": 21,
+          "mean": 1.1666666666666667,
+          "random": 0.40277777777777785
+        }
+      },
+      "0.2": {
+        "A": {
+          "hits": 0,
+          "total": 0,
+          "mean": 0.0,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 4,
+          "total": 10,
+          "mean": 0.5555555555555556,
+          "random": 0.2006172839506173
+        },
+        "C": {
+          "hits": 4,
+          "total": 10,
+          "mean": 0.5555555555555556,
+          "random": 0.2006172839506173
+        }
+      },
+      "0.35": {
+        "A": {
+          "hits": 0,
+          "total": 0,
+          "mean": 0.0,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 2,
+          "total": 5,
+          "mean": 0.2777777777777778,
+          "random": 0.10030864197530864
+        },
+        "C": {
+          "hits": 2,
+          "total": 5,
+          "mean": 0.2777777777777778,
+          "random": 0.10030864197530864
+        }
+      },
+      "0.5": {
+        "A": {
+          "hits": 0,
+          "total": 0,
+          "mean": 0.0,
+          "random": 0.0
+        },
+        "B": {
+          "hits": 1,
+          "total": 2,
+          "mean": 0.1111111111111111,
+          "random": 0.04012345679012346
+        },
+        "C": {
+          "hits": 1,
+          "total": 2,
+          "mean": 0.1111111111111111,
+          "random": 0.04012345679012346
+        }
+      }
+    }
+  }
+}
