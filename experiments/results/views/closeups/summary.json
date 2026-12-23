@@ -1,0 +1,75 @@
+{
+  "model": "facebook/mask2former-swin-tiny-coco-instance",
+  "revision": "22c4a2f15dc88149b8b8d9f4d42c54431fbd66f6",
+  "score_threshold": 0.5,
+  "view": 5,
+  "crop_fractions": {
+    "full": null,
+    "doors": [
+      0.23,
+      0.1,
+      0.77,
+      0.91
+    ],
+    "door_tight": [
+      0.34,
+      0.38,
+      0.58,
+      0.79
+    ],
+    "front_bumper": [
+      -0.06,
+      0.34,
+      0.25,
+      1.06
+    ],
+    "rear_bumper": [
+      0.75,
+      0.34,
+      1.06,
+      1.06
+    ]
+  },
+  "results": {
+    "full": {
+      "total": 12,
+      "found": 12,
+      "mean_iou": 0.9653,
+      "min_iou": 0.9541,
+      "mean_reference_fraction": 0.2237,
+      "fully_vehicle": 0
+    },
+    "doors": {
+      "total": 12,
+      "found": 12,
+      "mean_iou": 0.9809,
+      "min_iou": 0.9631,
+      "mean_reference_fraction": 0.8567,
+      "fully_vehicle": 0
+    },
+    "door_tight": {
+      "total": 12,
+      "found": 11,
+      "mean_iou": 0.916,
+      "min_iou": 0.0,
+      "mean_reference_fraction": 1.0,
+      "fully_vehicle": 12
+    },
+    "front_bumper": {
+      "total": 12,
+      "found": 12,
+      "mean_iou": 0.9827,
+      "min_iou": 0.9774,
+      "mean_reference_fraction": 0.5733,
+      "fully_vehicle": 0
+    },
+    "rear_bumper": {
+      "total": 12,
+      "found": 12,
+      "mean_iou": 0.9831,
+      "min_iou": 0.9753,
+      "mean_reference_fraction": 0.5773,
+      "fully_vehicle": 0
+    }
+  }
+}

@@ -1,0 +1,572 @@
+[
+  {
+    "id": 0,
+    "condition": "original",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.0,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 4.360441154687209e-16,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 2.413528314402514e-16,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 0,
+    "condition": "original",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.029508558803658682,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.04314464770520673,
+        "peak_hit": true
+      },
+      "patchcore": {
+        "top": 0.032917826556249696,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 0,
+    "condition": "brightness0.6",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.22010463725625826,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.014884840946752523,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 0.013092991605778967,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 0,
+    "condition": "brightness0.6",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.23955837846926253,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.05527232615682094,
+        "peak_hit": true
+      },
+      "patchcore": {
+        "top": 0.044743885326644646,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 0,
+    "condition": "brightness1.4",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.30323526180162774,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.08689495910337006,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 0.05627635720631351,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 0,
+    "condition": "brightness1.4",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.3296257079140728,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.123703981547252,
+        "peak_hit": true
+      },
+      "patchcore": {
+        "top": 0.0821380365261997,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 0,
+    "condition": "rot0_zoom1.15_dx0",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.0,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 4.585703797364777e-16,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 2.6227007683173986e-16,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 0,
+    "condition": "rot0_zoom1.15_dx0",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.03531676890371269,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.06415790642031292,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 0.05303056925481212,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 0,
+    "condition": "rot10_zoom1_dx0",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.0,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 4.4248019097379427e-16,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 2.703151712130816e-16,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 0,
+    "condition": "rot10_zoom1_dx0",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.02993921987185704,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.05229163933815299,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 0.0388200157524451,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 2,
+    "condition": "original",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.0,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 4.617884174890144e-16,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 2.8157830334696e-16,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 2,
+    "condition": "original",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.061529070131901085,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.07071349299445316,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 0.052037401469019445,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 2,
+    "condition": "brightness0.6",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.2212001967622918,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.014847202206273441,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 0.013988871188105448,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 2,
+    "condition": "brightness0.6",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.2609242422875077,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.07937906565063674,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 0.061225101864640266,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 2,
+    "condition": "brightness1.4",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.5183217843185551,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.22805314187122427,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 0.1329566516738007,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 2,
+    "condition": "brightness1.4",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.5619110945258738,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.2671708965647048,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 0.1596041662969451,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 2,
+    "condition": "rot0_zoom1.15_dx0",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.0,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 4.296080399636475e-16,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 2.751422278418866e-16,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 2,
+    "condition": "rot0_zoom1.15_dx0",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.07391967040303064,
+        "peak_hit": true
+      },
+      "dinov2": {
+        "top": 0.08415144225042584,
+        "peak_hit": true
+      },
+      "patchcore": {
+        "top": 0.062449573168018156,
+        "peak_hit": true
+      }
+    }
+  },
+  {
+    "id": 2,
+    "condition": "rot10_zoom1_dx0",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.0,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 4.827056628805028e-16,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 2.9927751098591176e-16,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 2,
+    "condition": "rot10_zoom1_dx0",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.06000578916208029,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.06234732087350626,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 0.04746642039980793,
+        "peak_hit": true
+      }
+    }
+  },
+  {
+    "id": 3,
+    "condition": "original",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.0,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 4.183449078297691e-16,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 2.5100694469786146e-16,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 3,
+    "condition": "original",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.03007130786281605,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.03869456301470273,
+        "peak_hit": true
+      },
+      "patchcore": {
+        "top": 0.02842263475505878,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 3,
+    "condition": "brightness0.6",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.2222251612947125,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.04163421695862991,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 0.02910351668201063,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 3,
+    "condition": "brightness0.6",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.24009091428995327,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.07238719601562058,
+        "peak_hit": true
+      },
+      "patchcore": {
+        "top": 0.049385306924797485,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 3,
+    "condition": "brightness1.4",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.2257957146995521,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.07945324734285258,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 0.061260104449330895,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 3,
+    "condition": "brightness1.4",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.25458431763998873,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.10657104218135709,
+        "peak_hit": true
+      },
+      "patchcore": {
+        "top": 0.07767175888453705,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 3,
+    "condition": "rot0_zoom1.15_dx0",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.0,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 4.827056628805028e-16,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 3.0732260536725346e-16,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 3,
+    "condition": "rot0_zoom1.15_dx0",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.03594945252241177,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.04648467275125069,
+        "peak_hit": true
+      },
+      "patchcore": {
+        "top": 0.031455757308994296,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 3,
+    "condition": "rot10_zoom1_dx0",
+    "label": "control",
+    "scores": {
+      "ssim": {
+        "top": 0.0,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 4.955778138906496e-16,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 3.2502181300620526e-16,
+        "peak_hit": false
+      }
+    }
+  },
+  {
+    "id": 3,
+    "condition": "rot10_zoom1_dx0",
+    "label": "scratch",
+    "scores": {
+      "ssim": {
+        "top": 0.02976084849401131,
+        "peak_hit": false
+      },
+      "dinov2": {
+        "top": 0.053630614390029856,
+        "peak_hit": false
+      },
+      "patchcore": {
+        "top": 0.033850787376202104,
+        "peak_hit": false
+      }
+    }
+  }
+]

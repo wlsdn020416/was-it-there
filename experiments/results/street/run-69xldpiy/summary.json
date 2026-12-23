@@ -1,0 +1,157 @@
+{
+  "overall": {
+    "total": 2,
+    "missing": 1,
+    "captured": 1,
+    "analyzed": 1,
+    "ok": 1,
+    "held": 0,
+    "errors": 0,
+    "hold_reasons": {},
+    "candidates": 1,
+    "dropped_outside_vehicle": 0,
+    "total_ms": 28639,
+    "mean_ms": 28639.0
+  },
+  "pairs": [
+    {
+      "pair_id": "A-01-L",
+      "set": "A",
+      "side": "left",
+      "status": "ok",
+      "reasons": [],
+      "candidates": 1,
+      "dropped_outside_vehicle": 0,
+      "ms": 28639
+    },
+    {
+      "pair_id": "B-02-R",
+      "set": "B",
+      "side": "rear",
+      "status": "missing",
+      "reasons": [],
+      "candidates": 0,
+      "dropped_outside_vehicle": 0,
+      "ms": 0,
+      "missing_files": [
+        1
+      ]
+    }
+  ],
+  "by_set": {
+    "A": {
+      "total": 1,
+      "missing": 0,
+      "captured": 1,
+      "analyzed": 1,
+      "ok": 1,
+      "held": 0,
+      "errors": 0,
+      "hold_reasons": {},
+      "candidates": 1,
+      "dropped_outside_vehicle": 0,
+      "total_ms": 28639,
+      "mean_ms": 28639.0
+    },
+    "B": {
+      "total": 1,
+      "missing": 1,
+      "captured": 0,
+      "analyzed": 0,
+      "ok": 0,
+      "held": 0,
+      "errors": 0,
+      "hold_reasons": {},
+      "candidates": 0,
+      "dropped_outside_vehicle": 0,
+      "total_ms": 0,
+      "mean_ms": null
+    },
+    "C": {
+      "total": 0,
+      "missing": 0,
+      "captured": 0,
+      "analyzed": 0,
+      "ok": 0,
+      "held": 0,
+      "errors": 0,
+      "hold_reasons": {},
+      "candidates": 0,
+      "dropped_outside_vehicle": 0,
+      "total_ms": 0,
+      "mean_ms": null
+    },
+    "D": {
+      "total": 0,
+      "missing": 0,
+      "captured": 0,
+      "analyzed": 0,
+      "ok": 0,
+      "held": 0,
+      "errors": 0,
+      "hold_reasons": {},
+      "candidates": 0,
+      "dropped_outside_vehicle": 0,
+      "total_ms": 0,
+      "mean_ms": null
+    }
+  },
+  "by_side": {
+    "front": {
+      "total": 0,
+      "missing": 0,
+      "captured": 0,
+      "analyzed": 0,
+      "ok": 0,
+      "held": 0,
+      "errors": 0,
+      "hold_reasons": {},
+      "candidates": 0,
+      "dropped_outside_vehicle": 0,
+      "total_ms": 0,
+      "mean_ms": null
+    },
+    "rear": {
+      "total": 1,
+      "missing": 1,
+      "captured": 0,
+      "analyzed": 0,
+      "ok": 0,
+      "held": 0,
+      "errors": 0,
+      "hold_reasons": {},
+      "candidates": 0,
+      "dropped_outside_vehicle": 0,
+      "total_ms": 0,
+      "mean_ms": null
+    },
+    "left": {
+      "total": 1,
+      "missing": 0,
+      "captured": 1,
+      "analyzed": 1,
+      "ok": 1,
+      "held": 0,
+      "errors": 0,
+      "hold_reasons": {},
+      "candidates": 1,
+      "dropped_outside_vehicle": 0,
+      "total_ms": 28639,
+      "mean_ms": 28639.0
+    },
+    "right": {
+      "total": 0,
+      "missing": 0,
+      "captured": 0,
+      "analyzed": 0,
+      "ok": 0,
+      "held": 0,
+      "errors": 0,
+      "hold_reasons": {},
+      "candidates": 0,
+      "dropped_outside_vehicle": 0,
+      "total_ms": 0,
+      "mean_ms": null
+    }
+  }
+}

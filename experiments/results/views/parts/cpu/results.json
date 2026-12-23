@@ -1,0 +1,1256 @@
+{
+  "model": "Majorburn/yolov11-carparts-seg",
+  "revision": "cff8060ca063b38dc03aa9aac596f1795e0e2db5",
+  "sha256": "6759cf983e0bdefaa95d2d3fc6b37f89d3718a319c08617c3c7a339e18fdc3cd",
+  "classes": {
+    "0": "back_bumper",
+    "1": "back_door",
+    "2": "back_glass",
+    "3": "back_left_door",
+    "4": "back_left_light",
+    "5": "back_light",
+    "6": "back_right_door",
+    "7": "back_right_light",
+    "8": "front_bumper",
+    "9": "front_door",
+    "10": "front_glass",
+    "11": "front_left_door",
+    "12": "front_left_light",
+    "13": "front_light",
+    "14": "front_right_door",
+    "15": "front_right_light",
+    "16": "hood",
+    "17": "left_mirror",
+    "18": "object",
+    "19": "right_mirror",
+    "20": "tailgate",
+    "21": "trunk",
+    "22": "wheel"
+  },
+  "options": {
+    "device": "cpu",
+    "imgsz": 640,
+    "conf": 0.25,
+    "iou": 0.7,
+    "verbose": false,
+    "save": false
+  },
+  "summary": {
+    "door_tight": {
+      "images": 12,
+      "empty": 9,
+      "masks": 3,
+      "parts": {
+        "tailgate": 2,
+        "wheel": 1
+      },
+      "median_ms": 4654.18
+    },
+    "doors": {
+      "images": 12,
+      "empty": 0,
+      "masks": 70,
+      "parts": {
+        "back_glass": 1,
+        "back_left_door": 3,
+        "back_right_door": 6,
+        "front_glass": 1,
+        "front_left_door": 3,
+        "front_left_light": 2,
+        "front_right_door": 8,
+        "left_mirror": 3,
+        "right_mirror": 9,
+        "trunk": 9,
+        "wheel": 25
+      },
+      "median_ms": 4327.635
+    },
+    "front_bumper": {
+      "images": 12,
+      "empty": 2,
+      "masks": 24,
+      "parts": {
+        "back_bumper": 4,
+        "back_glass": 6,
+        "back_left_light": 3,
+        "back_right_light": 2,
+        "front_bumper": 4,
+        "front_left_light": 1,
+        "front_right_light": 1,
+        "hood": 1,
+        "trunk": 2
+      },
+      "median_ms": 5687.635
+    },
+    "rear_bumper": {
+      "images": 12,
+      "empty": 0,
+      "masks": 42,
+      "parts": {
+        "back_bumper": 8,
+        "back_glass": 3,
+        "back_left_light": 6,
+        "back_right_door": 1,
+        "back_right_light": 6,
+        "front_bumper": 2,
+        "right_mirror": 1,
+        "trunk": 12,
+        "wheel": 3
+      },
+      "median_ms": 6114.755
+    },
+    "view04": {
+      "images": 12,
+      "empty": 0,
+      "masks": 120,
+      "parts": {
+        "back_bumper": 9,
+        "back_glass": 3,
+        "back_left_door": 9,
+        "back_left_light": 12,
+        "back_right_door": 8,
+        "back_right_light": 1,
+        "front_bumper": 9,
+        "front_glass": 6,
+        "front_left_door": 11,
+        "front_left_light": 6,
+        "front_right_door": 12,
+        "front_right_light": 2,
+        "hood": 3,
+        "left_mirror": 7,
+        "right_mirror": 6,
+        "trunk": 2,
+        "wheel": 14
+      },
+      "median_ms": 4568.8099999999995
+    },
+    "view05": {
+      "images": 12,
+      "empty": 0,
+      "masks": 105,
+      "parts": {
+        "back_bumper": 8,
+        "back_glass": 1,
+        "back_left_door": 10,
+        "back_left_light": 10,
+        "back_right_door": 7,
+        "back_right_light": 4,
+        "front_bumper": 4,
+        "front_left_door": 12,
+        "front_left_light": 6,
+        "front_right_door": 8,
+        "front_right_light": 5,
+        "left_mirror": 11,
+        "right_mirror": 2,
+        "trunk": 2,
+        "wheel": 15
+      },
+      "median_ms": 4625.72
+    },
+    "view06": {
+      "images": 12,
+      "empty": 0,
+      "masks": 88,
+      "parts": {
+        "back_bumper": 9,
+        "back_door": 1,
+        "back_glass": 4,
+        "back_left_door": 9,
+        "back_left_light": 11,
+        "back_right_door": 5,
+        "back_right_light": 2,
+        "front_left_door": 11,
+        "front_left_light": 1,
+        "front_right_door": 9,
+        "front_right_light": 5,
+        "left_mirror": 4,
+        "right_mirror": 1,
+        "trunk": 3,
+        "wheel": 13
+      },
+      "median_ms": 4596.389999999999
+    }
+  },
+  "rows": [
+    {
+      "vehicle": "00087a6bd4dc",
+      "input": "view04",
+      "ms": 4545.15,
+      "masks": 10,
+      "parts": {
+        "wheel": 1,
+        "front_bumper": 1,
+        "back_left_light": 1,
+        "front_left_door": 1,
+        "back_left_door": 1,
+        "back_right_door": 1,
+        "front_right_door": 1,
+        "front_left_light": 1,
+        "left_mirror": 1,
+        "back_bumper": 1
+      }
+    },
+    {
+      "vehicle": "00087a6bd4dc",
+      "input": "view05",
+      "ms": 4592.31,
+      "masks": 12,
+      "parts": {
+        "wheel": 1,
+        "back_left_light": 1,
+        "back_bumper": 1,
+        "front_left_door": 1,
+        "back_left_door": 1,
+        "front_left_light": 1,
+        "front_right_door": 1,
+        "left_mirror": 1,
+        "back_right_light": 1,
+        "back_right_door": 1,
+        "front_right_light": 1,
+        "front_bumper": 1
+      }
+    },
+    {
+      "vehicle": "00087a6bd4dc",
+      "input": "doors",
+      "ms": 3567.9,
+      "masks": 4,
+      "parts": {
+        "right_mirror": 1,
+        "wheel": 2,
+        "front_right_door": 1
+      }
+    },
+    {
+      "vehicle": "00087a6bd4dc",
+      "input": "door_tight",
+      "ms": 4236.75,
+      "masks": 0,
+      "parts": {}
+    },
+    {
+      "vehicle": "00087a6bd4dc",
+      "input": "front_bumper",
+      "ms": 5583.03,
+      "masks": 4,
+      "parts": {
+        "front_bumper": 2,
+        "front_left_light": 1,
+        "front_right_light": 1
+      }
+    },
+    {
+      "vehicle": "00087a6bd4dc",
+      "input": "rear_bumper",
+      "ms": 7741.34,
+      "masks": 4,
+      "parts": {
+        "trunk": 1,
+        "back_left_light": 1,
+        "back_bumper": 1,
+        "back_right_light": 1
+      }
+    },
+    {
+      "vehicle": "00087a6bd4dc",
+      "input": "view06",
+      "ms": 4569.17,
+      "masks": 6,
+      "parts": {
+        "wheel": 1,
+        "back_left_light": 1,
+        "back_bumper": 1,
+        "back_left_door": 1,
+        "front_left_door": 1,
+        "front_right_light": 1
+      }
+    },
+    {
+      "vehicle": "02159e548029",
+      "input": "view04",
+      "ms": 4570.83,
+      "masks": 10,
+      "parts": {
+        "wheel": 2,
+        "back_bumper": 1,
+        "back_left_door": 1,
+        "front_right_door": 1,
+        "back_glass": 1,
+        "hood": 1,
+        "right_mirror": 1,
+        "back_right_door": 1,
+        "front_glass": 1
+      }
+    },
+    {
+      "vehicle": "02159e548029",
+      "input": "view05",
+      "ms": 4649.52,
+      "masks": 8,
+      "parts": {
+        "wheel": 1,
+        "front_right_door": 1,
+        "back_left_door": 1,
+        "left_mirror": 1,
+        "front_left_door": 1,
+        "right_mirror": 1,
+        "back_glass": 1,
+        "back_left_light": 1
+      }
+    },
+    {
+      "vehicle": "02159e548029",
+      "input": "doors",
+      "ms": 4840.61,
+      "masks": 2,
+      "parts": {
+        "wheel": 1,
+        "right_mirror": 1
+      }
+    },
+    {
+      "vehicle": "02159e548029",
+      "input": "door_tight",
+      "ms": 5679.76,
+      "masks": 1,
+      "parts": {
+        "tailgate": 1
+      }
+    },
+    {
+      "vehicle": "02159e548029",
+      "input": "front_bumper",
+      "ms": 7466.03,
+      "masks": 3,
+      "parts": {
+        "back_bumper": 1,
+        "back_left_light": 1,
+        "back_right_light": 1
+      }
+    },
+    {
+      "vehicle": "02159e548029",
+      "input": "rear_bumper",
+      "ms": 6272.38,
+      "masks": 1,
+      "parts": {
+        "front_bumper": 1
+      }
+    },
+    {
+      "vehicle": "02159e548029",
+      "input": "view06",
+      "ms": 4570.7,
+      "masks": 9,
+      "parts": {
+        "wheel": 1,
+        "back_bumper": 1,
+        "front_right_door": 1,
+        "back_left_door": 1,
+        "back_door": 1,
+        "front_left_door": 1,
+        "left_mirror": 1,
+        "back_glass": 1,
+        "right_mirror": 1
+      }
+    },
+    {
+      "vehicle": "03a857ce842d",
+      "input": "view04",
+      "ms": 4566.79,
+      "masks": 8,
+      "parts": {
+        "wheel": 1,
+        "back_left_door": 1,
+        "front_left_door": 1,
+        "back_right_door": 1,
+        "back_bumper": 1,
+        "front_right_door": 1,
+        "back_left_light": 1,
+        "front_glass": 1
+      }
+    },
+    {
+      "vehicle": "03a857ce842d",
+      "input": "view05",
+      "ms": 4559.57,
+      "masks": 6,
+      "parts": {
+        "wheel": 1,
+        "back_left_door": 1,
+        "front_left_door": 1,
+        "left_mirror": 1,
+        "back_left_light": 1,
+        "back_bumper": 1
+      }
+    },
+    {
+      "vehicle": "03a857ce842d",
+      "input": "doors",
+      "ms": 4897.97,
+      "masks": 7,
+      "parts": {
+        "wheel": 3,
+        "front_right_door": 1,
+        "back_right_door": 1,
+        "right_mirror": 1,
+        "trunk": 1
+      }
+    },
+    {
+      "vehicle": "03a857ce842d",
+      "input": "door_tight",
+      "ms": 5011.02,
+      "masks": 1,
+      "parts": {
+        "tailgate": 1
+      }
+    },
+    {
+      "vehicle": "03a857ce842d",
+      "input": "front_bumper",
+      "ms": 6621.94,
+      "masks": 1,
+      "parts": {
+        "back_glass": 1
+      }
+    },
+    {
+      "vehicle": "03a857ce842d",
+      "input": "rear_bumper",
+      "ms": 6888.3,
+      "masks": 3,
+      "parts": {
+        "back_bumper": 1,
+        "back_left_light": 1,
+        "trunk": 1
+      }
+    },
+    {
+      "vehicle": "03a857ce842d",
+      "input": "view06",
+      "ms": 4535.54,
+      "masks": 8,
+      "parts": {
+        "back_glass": 1,
+        "back_bumper": 1,
+        "wheel": 1,
+        "back_left_door": 1,
+        "back_left_light": 1,
+        "front_left_door": 1,
+        "front_right_door": 1,
+        "left_mirror": 1
+      }
+    },
+    {
+      "vehicle": "0495dcf27283",
+      "input": "view04",
+      "ms": 4530.94,
+      "masks": 9,
+      "parts": {
+        "wheel": 1,
+        "left_mirror": 1,
+        "trunk": 1,
+        "front_bumper": 1,
+        "front_left_door": 1,
+        "back_left_light": 1,
+        "front_right_door": 1,
+        "front_left_light": 1,
+        "front_right_light": 1
+      }
+    },
+    {
+      "vehicle": "0495dcf27283",
+      "input": "view05",
+      "ms": 4671.27,
+      "masks": 5,
+      "parts": {
+        "wheel": 1,
+        "front_right_door": 1,
+        "front_left_door": 1,
+        "left_mirror": 1,
+        "back_right_door": 1
+      }
+    },
+    {
+      "vehicle": "0495dcf27283",
+      "input": "doors",
+      "ms": 3335.35,
+      "masks": 6,
+      "parts": {
+        "trunk": 1,
+        "wheel": 2,
+        "front_right_door": 1,
+        "right_mirror": 1,
+        "left_mirror": 1
+      }
+    },
+    {
+      "vehicle": "0495dcf27283",
+      "input": "door_tight",
+      "ms": 3953.89,
+      "masks": 0,
+      "parts": {}
+    },
+    {
+      "vehicle": "0495dcf27283",
+      "input": "front_bumper",
+      "ms": 5174.29,
+      "masks": 3,
+      "parts": {
+        "back_glass": 2,
+        "trunk": 1
+      }
+    },
+    {
+      "vehicle": "0495dcf27283",
+      "input": "rear_bumper",
+      "ms": 5234.91,
+      "masks": 2,
+      "parts": {
+        "trunk": 1,
+        "back_right_light": 1
+      }
+    },
+    {
+      "vehicle": "0495dcf27283",
+      "input": "view06",
+      "ms": 4649.34,
+      "masks": 3,
+      "parts": {
+        "wheel": 1,
+        "front_right_door": 1,
+        "trunk": 1
+      }
+    },
+    {
+      "vehicle": "04bd942b463b",
+      "input": "view04",
+      "ms": 4620.54,
+      "masks": 9,
+      "parts": {
+        "wheel": 1,
+        "back_left_door": 1,
+        "front_left_door": 1,
+        "back_bumper": 2,
+        "front_right_door": 1,
+        "front_bumper": 1,
+        "back_left_light": 2
+      }
+    },
+    {
+      "vehicle": "04bd942b463b",
+      "input": "view05",
+      "ms": 4601.92,
+      "masks": 6,
+      "parts": {
+        "wheel": 1,
+        "back_left_door": 1,
+        "front_left_door": 1,
+        "left_mirror": 1,
+        "back_right_door": 1,
+        "back_bumper": 1
+      }
+    },
+    {
+      "vehicle": "04bd942b463b",
+      "input": "doors",
+      "ms": 3286.61,
+      "masks": 8,
+      "parts": {
+        "front_left_door": 1,
+        "front_right_door": 1,
+        "back_left_door": 1,
+        "wheel": 2,
+        "back_right_door": 1,
+        "trunk": 1,
+        "right_mirror": 1
+      }
+    },
+    {
+      "vehicle": "04bd942b463b",
+      "input": "door_tight",
+      "ms": 4007.27,
+      "masks": 0,
+      "parts": {}
+    },
+    {
+      "vehicle": "04bd942b463b",
+      "input": "front_bumper",
+      "ms": 5426.42,
+      "masks": 2,
+      "parts": {
+        "back_glass": 1,
+        "front_bumper": 1
+      }
+    },
+    {
+      "vehicle": "04bd942b463b",
+      "input": "rear_bumper",
+      "ms": 5158.99,
+      "masks": 2,
+      "parts": {
+        "back_bumper": 1,
+        "back_right_light": 1
+      }
+    },
+    {
+      "vehicle": "04bd942b463b",
+      "input": "view06",
+      "ms": 4556.65,
+      "masks": 6,
+      "parts": {
+        "wheel": 1,
+        "back_left_door": 1,
+        "front_left_door": 1,
+        "back_bumper": 1,
+        "back_left_light": 1,
+        "back_right_door": 1
+      }
+    },
+    {
+      "vehicle": "0789bed99cb8",
+      "input": "view04",
+      "ms": 4558.74,
+      "masks": 13,
+      "parts": {
+        "wheel": 1,
+        "front_bumper": 1,
+        "front_left_light": 1,
+        "back_left_light": 1,
+        "front_left_door": 1,
+        "back_left_door": 1,
+        "left_mirror": 1,
+        "right_mirror": 1,
+        "front_right_door": 1,
+        "hood": 1,
+        "front_glass": 1,
+        "back_right_door": 1,
+        "back_glass": 1
+      }
+    },
+    {
+      "vehicle": "0789bed99cb8",
+      "input": "view05",
+      "ms": 4543.84,
+      "masks": 9,
+      "parts": {
+        "wheel": 1,
+        "left_mirror": 1,
+        "front_left_light": 1,
+        "back_left_door": 1,
+        "back_right_door": 1,
+        "back_left_light": 1,
+        "front_left_door": 1,
+        "back_bumper": 1,
+        "back_right_light": 1
+      }
+    },
+    {
+      "vehicle": "0789bed99cb8",
+      "input": "doors",
+      "ms": 3579.97,
+      "masks": 3,
+      "parts": {
+        "wheel": 3
+      }
+    },
+    {
+      "vehicle": "0789bed99cb8",
+      "input": "door_tight",
+      "ms": 3939.23,
+      "masks": 1,
+      "parts": {
+        "wheel": 1
+      }
+    },
+    {
+      "vehicle": "0789bed99cb8",
+      "input": "front_bumper",
+      "ms": 5702.43,
+      "masks": 3,
+      "parts": {
+        "back_bumper": 1,
+        "back_right_light": 1,
+        "front_bumper": 1
+      }
+    },
+    {
+      "vehicle": "0789bed99cb8",
+      "input": "rear_bumper",
+      "ms": 5622.92,
+      "masks": 4,
+      "parts": {
+        "back_glass": 1,
+        "back_left_light": 1,
+        "back_right_light": 1,
+        "back_bumper": 1
+      }
+    },
+    {
+      "vehicle": "0789bed99cb8",
+      "input": "view06",
+      "ms": 4542.05,
+      "masks": 10,
+      "parts": {
+        "wheel": 1,
+        "back_bumper": 1,
+        "back_left_light": 2,
+        "back_right_light": 1,
+        "back_left_door": 1,
+        "front_left_door": 1,
+        "front_right_door": 1,
+        "back_right_door": 1,
+        "front_right_light": 1
+      }
+    },
+    {
+      "vehicle": "0795e132d090",
+      "input": "view04",
+      "ms": 4537.02,
+      "masks": 7,
+      "parts": {
+        "trunk": 1,
+        "back_bumper": 1,
+        "wheel": 2,
+        "front_left_door": 1,
+        "back_left_light": 1,
+        "front_right_door": 1
+      }
+    },
+    {
+      "vehicle": "0795e132d090",
+      "input": "view05",
+      "ms": 4580.86,
+      "masks": 11,
+      "parts": {
+        "trunk": 2,
+        "wheel": 3,
+        "back_bumper": 1,
+        "front_right_door": 1,
+        "front_left_door": 1,
+        "back_left_light": 2,
+        "back_left_door": 1
+      }
+    },
+    {
+      "vehicle": "0795e132d090",
+      "input": "doors",
+      "ms": 4314.3,
+      "masks": 4,
+      "parts": {
+        "wheel": 1,
+        "trunk": 2,
+        "back_glass": 1
+      }
+    },
+    {
+      "vehicle": "0795e132d090",
+      "input": "door_tight",
+      "ms": 6787.14,
+      "masks": 0,
+      "parts": {}
+    },
+    {
+      "vehicle": "0795e132d090",
+      "input": "front_bumper",
+      "ms": 8494.53,
+      "masks": 2,
+      "parts": {
+        "back_bumper": 1,
+        "back_left_light": 1
+      }
+    },
+    {
+      "vehicle": "0795e132d090",
+      "input": "rear_bumper",
+      "ms": 6673.75,
+      "masks": 4,
+      "parts": {
+        "trunk": 1,
+        "back_left_light": 1,
+        "back_bumper": 2
+      }
+    },
+    {
+      "vehicle": "0795e132d090",
+      "input": "view06",
+      "ms": 4666.66,
+      "masks": 7,
+      "parts": {
+        "trunk": 1,
+        "wheel": 2,
+        "front_left_door": 1,
+        "back_left_light": 1,
+        "left_mirror": 1,
+        "front_right_door": 1
+      }
+    },
+    {
+      "vehicle": "08a646be6b30",
+      "input": "view04",
+      "ms": 4759.98,
+      "masks": 6,
+      "parts": {
+        "wheel": 1,
+        "front_bumper": 1,
+        "right_mirror": 1,
+        "front_right_door": 1,
+        "front_left_door": 1,
+        "left_mirror": 1
+      }
+    },
+    {
+      "vehicle": "08a646be6b30",
+      "input": "view05",
+      "ms": 4789.06,
+      "masks": 9,
+      "parts": {
+        "wheel": 2,
+        "front_left_door": 1,
+        "front_right_door": 1,
+        "left_mirror": 1,
+        "front_left_light": 1,
+        "front_right_light": 1,
+        "front_bumper": 1,
+        "right_mirror": 1
+      }
+    },
+    {
+      "vehicle": "08a646be6b30",
+      "input": "doors",
+      "ms": 5711.69,
+      "masks": 6,
+      "parts": {
+        "trunk": 2,
+        "wheel": 1,
+        "right_mirror": 1,
+        "front_left_light": 1,
+        "front_glass": 1
+      }
+    },
+    {
+      "vehicle": "08a646be6b30",
+      "input": "door_tight",
+      "ms": 6358.53,
+      "masks": 0,
+      "parts": {}
+    },
+    {
+      "vehicle": "08a646be6b30",
+      "input": "front_bumper",
+      "ms": 5742.43,
+      "masks": 0,
+      "parts": {}
+    },
+    {
+      "vehicle": "08a646be6b30",
+      "input": "rear_bumper",
+      "ms": 7580.89,
+      "masks": 5,
+      "parts": {
+        "back_glass": 1,
+        "trunk": 1,
+        "wheel": 1,
+        "right_mirror": 1,
+        "front_bumper": 1
+      }
+    },
+    {
+      "vehicle": "08a646be6b30",
+      "input": "view06",
+      "ms": 7200.81,
+      "masks": 7,
+      "parts": {
+        "wheel": 1,
+        "front_right_door": 1,
+        "trunk": 1,
+        "back_glass": 1,
+        "front_left_door": 1,
+        "back_left_light": 1,
+        "left_mirror": 1
+      }
+    },
+    {
+      "vehicle": "0cdf5b5d0ce1",
+      "input": "view04",
+      "ms": 4768.79,
+      "masks": 10,
+      "parts": {
+        "wheel": 1,
+        "back_left_light": 1,
+        "front_bumper": 1,
+        "front_left_door": 1,
+        "back_right_door": 1,
+        "back_bumper": 1,
+        "back_left_door": 1,
+        "left_mirror": 1,
+        "right_mirror": 1,
+        "front_right_door": 1
+      }
+    },
+    {
+      "vehicle": "0cdf5b5d0ce1",
+      "input": "view05",
+      "ms": 4743.07,
+      "masks": 9,
+      "parts": {
+        "wheel": 1,
+        "back_bumper": 1,
+        "back_left_light": 1,
+        "back_left_door": 1,
+        "front_left_door": 1,
+        "back_right_door": 1,
+        "left_mirror": 1,
+        "back_right_light": 1,
+        "front_right_light": 1
+      }
+    },
+    {
+      "vehicle": "0cdf5b5d0ce1",
+      "input": "doors",
+      "ms": 3648.62,
+      "masks": 8,
+      "parts": {
+        "wheel": 3,
+        "front_right_door": 1,
+        "back_right_door": 1,
+        "front_left_door": 1,
+        "right_mirror": 1,
+        "back_left_door": 1
+      }
+    },
+    {
+      "vehicle": "0cdf5b5d0ce1",
+      "input": "door_tight",
+      "ms": 4297.34,
+      "masks": 0,
+      "parts": {}
+    },
+    {
+      "vehicle": "0cdf5b5d0ce1",
+      "input": "front_bumper",
+      "ms": 5335.88,
+      "masks": 3,
+      "parts": {
+        "back_bumper": 1,
+        "back_glass": 1,
+        "back_left_light": 1
+      }
+    },
+    {
+      "vehicle": "0cdf5b5d0ce1",
+      "input": "rear_bumper",
+      "ms": 5226.92,
+      "masks": 3,
+      "parts": {
+        "back_left_light": 1,
+        "trunk": 2
+      }
+    },
+    {
+      "vehicle": "0cdf5b5d0ce1",
+      "input": "view06",
+      "ms": 4622.08,
+      "masks": 6,
+      "parts": {
+        "wheel": 1,
+        "back_bumper": 1,
+        "back_left_door": 1,
+        "back_left_light": 1,
+        "front_left_door": 1,
+        "front_right_door": 1
+      }
+    },
+    {
+      "vehicle": "0ce66b539f52",
+      "input": "view04",
+      "ms": 4535.34,
+      "masks": 13,
+      "parts": {
+        "wheel": 1,
+        "hood": 1,
+        "back_left_light": 2,
+        "front_bumper": 1,
+        "front_left_light": 1,
+        "back_right_door": 1,
+        "front_right_door": 1,
+        "right_mirror": 1,
+        "front_glass": 1,
+        "back_left_door": 1,
+        "front_left_door": 1,
+        "back_bumper": 1
+      }
+    },
+    {
+      "vehicle": "0ce66b539f52",
+      "input": "view05",
+      "ms": 4780.24,
+      "masks": 11,
+      "parts": {
+        "wheel": 1,
+        "back_left_light": 1,
+        "back_left_door": 1,
+        "front_left_door": 1,
+        "front_left_light": 1,
+        "front_bumper": 1,
+        "front_right_door": 1,
+        "back_bumper": 1,
+        "back_right_door": 1,
+        "left_mirror": 1,
+        "front_right_light": 1
+      }
+    },
+    {
+      "vehicle": "0ce66b539f52",
+      "input": "doors",
+      "ms": 4340.97,
+      "masks": 6,
+      "parts": {
+        "front_right_door": 1,
+        "wheel": 3,
+        "back_right_door": 1,
+        "trunk": 1
+      }
+    },
+    {
+      "vehicle": "0ce66b539f52",
+      "input": "door_tight",
+      "ms": 3903.38,
+      "masks": 0,
+      "parts": {}
+    },
+    {
+      "vehicle": "0ce66b539f52",
+      "input": "front_bumper",
+      "ms": 5322.23,
+      "masks": 1,
+      "parts": {
+        "hood": 1
+      }
+    },
+    {
+      "vehicle": "0ce66b539f52",
+      "input": "rear_bumper",
+      "ms": 5210.35,
+      "masks": 4,
+      "parts": {
+        "back_bumper": 1,
+        "trunk": 1,
+        "wheel": 1,
+        "back_right_light": 1
+      }
+    },
+    {
+      "vehicle": "0ce66b539f52",
+      "input": "view06",
+      "ms": 4525.84,
+      "masks": 9,
+      "parts": {
+        "back_bumper": 1,
+        "wheel": 1,
+        "back_left_door": 1,
+        "back_left_light": 1,
+        "front_left_door": 1,
+        "front_right_door": 1,
+        "front_left_light": 1,
+        "front_right_light": 1,
+        "back_right_door": 1
+      }
+    },
+    {
+      "vehicle": "0d1a9caf4350",
+      "input": "view04",
+      "ms": 4587.57,
+      "masks": 11,
+      "parts": {
+        "wheel": 1,
+        "front_glass": 1,
+        "front_bumper": 1,
+        "back_left_door": 1,
+        "front_right_door": 1,
+        "front_right_light": 1,
+        "front_left_door": 1,
+        "back_right_door": 1,
+        "left_mirror": 1,
+        "front_left_light": 1,
+        "back_left_light": 1
+      }
+    },
+    {
+      "vehicle": "0d1a9caf4350",
+      "input": "view05",
+      "ms": 4592.33,
+      "masks": 8,
+      "parts": {
+        "wheel": 1,
+        "back_left_door": 1,
+        "front_right_door": 1,
+        "front_left_light": 1,
+        "left_mirror": 1,
+        "back_left_light": 1,
+        "front_left_door": 1,
+        "front_right_light": 1
+      }
+    },
+    {
+      "vehicle": "0d1a9caf4350",
+      "input": "doors",
+      "ms": 5151.74,
+      "masks": 8,
+      "parts": {
+        "wheel": 2,
+        "front_right_door": 1,
+        "back_left_door": 1,
+        "back_right_door": 1,
+        "front_left_light": 1,
+        "left_mirror": 1,
+        "right_mirror": 1
+      }
+    },
+    {
+      "vehicle": "0d1a9caf4350",
+      "input": "door_tight",
+      "ms": 6068.1,
+      "masks": 0,
+      "parts": {}
+    },
+    {
+      "vehicle": "0d1a9caf4350",
+      "input": "front_bumper",
+      "ms": 5672.84,
+      "masks": 0,
+      "parts": {}
+    },
+    {
+      "vehicle": "0d1a9caf4350",
+      "input": "rear_bumper",
+      "ms": 5957.13,
+      "masks": 7,
+      "parts": {
+        "trunk": 3,
+        "wheel": 1,
+        "back_glass": 1,
+        "back_left_light": 1,
+        "back_right_door": 1
+      }
+    },
+    {
+      "vehicle": "0d1a9caf4350",
+      "input": "view06",
+      "ms": 4675.33,
+      "masks": 8,
+      "parts": {
+        "wheel": 1,
+        "back_bumper": 1,
+        "back_left_door": 1,
+        "back_left_light": 1,
+        "front_left_door": 1,
+        "back_right_door": 1,
+        "back_glass": 1,
+        "front_right_light": 1
+      }
+    },
+    {
+      "vehicle": "0d3adbbc9a8b",
+      "input": "view04",
+      "ms": 4823.59,
+      "masks": 14,
+      "parts": {
+        "wheel": 1,
+        "front_bumper": 1,
+        "back_bumper": 1,
+        "back_left_door": 1,
+        "front_right_door": 1,
+        "left_mirror": 1,
+        "front_left_light": 1,
+        "back_right_light": 1,
+        "front_left_door": 1,
+        "back_right_door": 1,
+        "back_left_light": 1,
+        "front_glass": 1,
+        "right_mirror": 1,
+        "back_glass": 1
+      }
+    },
+    {
+      "vehicle": "0d3adbbc9a8b",
+      "input": "view05",
+      "ms": 4835.76,
+      "masks": 11,
+      "parts": {
+        "wheel": 1,
+        "back_bumper": 1,
+        "back_left_light": 1,
+        "left_mirror": 1,
+        "back_left_door": 1,
+        "front_left_door": 1,
+        "front_right_door": 1,
+        "front_left_light": 1,
+        "back_right_door": 1,
+        "back_right_light": 1,
+        "front_bumper": 1
+      }
+    },
+    {
+      "vehicle": "0d3adbbc9a8b",
+      "input": "doors",
+      "ms": 15316.3,
+      "masks": 8,
+      "parts": {
+        "wheel": 2,
+        "front_right_door": 1,
+        "front_left_door": 1,
+        "back_right_door": 1,
+        "right_mirror": 1,
+        "trunk": 1,
+        "left_mirror": 1
+      }
+    },
+    {
+      "vehicle": "0d3adbbc9a8b",
+      "input": "door_tight",
+      "ms": 20015.34,
+      "masks": 0,
+      "parts": {}
+    },
+    {
+      "vehicle": "0d3adbbc9a8b",
+      "input": "front_bumper",
+      "ms": 24907.95,
+      "masks": 2,
+      "parts": {
+        "trunk": 1,
+        "back_glass": 1
+      }
+    },
+    {
+      "vehicle": "0d3adbbc9a8b",
+      "input": "rear_bumper",
+      "ms": 23540.85,
+      "masks": 3,
+      "parts": {
+        "trunk": 1,
+        "back_right_light": 1,
+        "back_bumper": 1
+      }
+    },
+    {
+      "vehicle": "0d3adbbc9a8b",
+      "input": "view06",
+      "ms": 11111.24,
+      "masks": 9,
+      "parts": {
+        "wheel": 1,
+        "back_bumper": 1,
+        "back_left_light": 1,
+        "back_left_door": 1,
+        "front_left_door": 1,
+        "front_right_light": 1,
+        "back_right_door": 1,
+        "front_right_door": 1,
+        "back_right_light": 1
+      }
+    }
+  ]
+}

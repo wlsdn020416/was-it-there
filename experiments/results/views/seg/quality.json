@@ -1,0 +1,506 @@
+[
+  {
+    "vehicle": "00087a6bd4dc",
+    "view": 4,
+    "input": "real",
+    "found": true,
+    "iou": 0.9646828213187333
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "view": 4,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.970097522851609
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "view": 5,
+    "input": "real",
+    "found": true,
+    "iou": 0.9567277837696506
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "view": 5,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9642681688664724
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "view": 6,
+    "input": "real",
+    "found": true,
+    "iou": 0.9557447361580452
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "view": 6,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9687794725031709
+  },
+  {
+    "vehicle": "02159e548029",
+    "view": 4,
+    "input": "real",
+    "found": true,
+    "iou": 0.9699362283631947
+  },
+  {
+    "vehicle": "02159e548029",
+    "view": 4,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9731945397696942
+  },
+  {
+    "vehicle": "02159e548029",
+    "view": 5,
+    "input": "real",
+    "found": true,
+    "iou": 0.9660824704547949
+  },
+  {
+    "vehicle": "02159e548029",
+    "view": 5,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.969847398418827
+  },
+  {
+    "vehicle": "02159e548029",
+    "view": 6,
+    "input": "real",
+    "found": true,
+    "iou": 0.9756247959664841
+  },
+  {
+    "vehicle": "02159e548029",
+    "view": 6,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9628858447488584
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "view": 4,
+    "input": "real",
+    "found": true,
+    "iou": 0.9689077699790666
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "view": 4,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.974615836502489
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "view": 5,
+    "input": "real",
+    "found": true,
+    "iou": 0.9570762738552623
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "view": 5,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9656285605772883
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "view": 6,
+    "input": "real",
+    "found": true,
+    "iou": 0.9700253400906909
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "view": 6,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9690391102501587
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "view": 4,
+    "input": "real",
+    "found": true,
+    "iou": 0.9682434979268753
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "view": 4,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.979563643292683
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "view": 5,
+    "input": "real",
+    "found": true,
+    "iou": 0.9693537015276146
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "view": 5,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.974280030314513
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "view": 6,
+    "input": "real",
+    "found": true,
+    "iou": 0.9702260702260702
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "view": 6,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.979631425800194
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "view": 4,
+    "input": "real",
+    "found": true,
+    "iou": 0.9622706686113457
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "view": 4,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9588030888030888
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "view": 5,
+    "input": "real",
+    "found": true,
+    "iou": 0.9499825520530417
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "view": 5,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9465515229314972
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "view": 6,
+    "input": "real",
+    "found": true,
+    "iou": 0.9591298874990166
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "view": 6,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9690333821724152
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "view": 4,
+    "input": "real",
+    "found": true,
+    "iou": 0.9708069519398291
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "view": 4,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.973518985179174
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "view": 5,
+    "input": "real",
+    "found": true,
+    "iou": 0.9604965193323828
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "view": 5,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9621790277016486
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "view": 6,
+    "input": "real",
+    "found": true,
+    "iou": 0.9608274461694657
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "view": 6,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.967032497758039
+  },
+  {
+    "vehicle": "0795e132d090",
+    "view": 4,
+    "input": "real",
+    "found": true,
+    "iou": 0.9628963346076006
+  },
+  {
+    "vehicle": "0795e132d090",
+    "view": 4,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9610733182161754
+  },
+  {
+    "vehicle": "0795e132d090",
+    "view": 5,
+    "input": "real",
+    "found": true,
+    "iou": 0.9616096731532212
+  },
+  {
+    "vehicle": "0795e132d090",
+    "view": 5,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9695311004784689
+  },
+  {
+    "vehicle": "0795e132d090",
+    "view": 6,
+    "input": "real",
+    "found": true,
+    "iou": 0.9625976638044403
+  },
+  {
+    "vehicle": "0795e132d090",
+    "view": 6,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9722145912640792
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "view": 4,
+    "input": "real",
+    "found": true,
+    "iou": 0.9303699254142264
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "view": 4,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9493143115487015
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "view": 5,
+    "input": "real",
+    "found": true,
+    "iou": 0.9510521734678203
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "view": 5,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9646871631678899
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "view": 6,
+    "input": "real",
+    "found": true,
+    "iou": 0.9547254629134111
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "view": 6,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9664537598625946
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "view": 4,
+    "input": "real",
+    "found": true,
+    "iou": 0.9686461007533353
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "view": 4,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9745901984745692
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "view": 5,
+    "input": "real",
+    "found": true,
+    "iou": 0.9541436007601422
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "view": 5,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9631023784901758
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "view": 6,
+    "input": "real",
+    "found": true,
+    "iou": 0.9543081485194003
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "view": 6,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9646217538577343
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "view": 4,
+    "input": "real",
+    "found": true,
+    "iou": 0.9734251637829666
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "view": 4,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9755264848054626
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "view": 5,
+    "input": "real",
+    "found": true,
+    "iou": 0.9666111296234589
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "view": 5,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9627784094709384
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "view": 6,
+    "input": "real",
+    "found": true,
+    "iou": 0.9702389125360429
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "view": 6,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9744695532171813
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "view": 4,
+    "input": "real",
+    "found": true,
+    "iou": 0.9613754961866108
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "view": 4,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9655064423765212
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "view": 5,
+    "input": "real",
+    "found": true,
+    "iou": 0.9553965730436319
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "view": 5,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9628016532598551
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "view": 6,
+    "input": "real",
+    "found": true,
+    "iou": 0.9405697445972495
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "view": 6,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9482557618150839
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "view": 4,
+    "input": "real",
+    "found": true,
+    "iou": 0.9594652867615352
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "view": 4,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9819664947584859
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "view": 5,
+    "input": "real",
+    "found": true,
+    "iou": 0.9608488720824097
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "view": 5,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.974590028159682
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "view": 6,
+    "input": "real",
+    "found": true,
+    "iou": 0.9560625124163963
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "view": 6,
+    "input": "swapped",
+    "found": true,
+    "iou": 0.9751792054666042
+  }
+]

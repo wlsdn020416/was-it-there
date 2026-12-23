@@ -1,0 +1,50 @@
+{
+  "background": {
+    "total": 12,
+    "deferred": 2,
+    "change": 10,
+    "control": 0,
+    "near_identity": 10,
+    "mean_silhouette_iou": 1.0
+  },
+  "background_masked": {
+    "total": 12,
+    "deferred": 0,
+    "change": 0,
+    "control": 12,
+    "near_identity": 12,
+    "mean_silhouette_iou": 1.0
+  },
+  "both": {
+    "total": 24,
+    "deferred": 24,
+    "change": 0,
+    "control": 0,
+    "near_identity": 0,
+    "mean_silhouette_iou": null
+  },
+  "identity": {
+    "total": 12,
+    "deferred": 0,
+    "change": 0,
+    "control": 12,
+    "near_identity": 12,
+    "mean_silhouette_iou": 1.0
+  },
+  "view": {
+    "total": 24,
+    "deferred": 12,
+    "change": 12,
+    "control": 0,
+    "near_identity": 12,
+    "mean_silhouette_iou": 0.8457828864367571
+  },
+  "view_masked": {
+    "total": 24,
+    "deferred": 24,
+    "change": 0,
+    "control": 0,
+    "near_identity": 0,
+    "mean_silhouette_iou": null
+  }
+}

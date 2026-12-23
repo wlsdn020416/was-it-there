@@ -1,0 +1,782 @@
+[
+  {
+    "vehicle": "00087a6bd4dc",
+    "crop": "full",
+    "box": [
+      0,
+      0,
+      1918,
+      1280
+    ],
+    "found": true,
+    "reference_fraction": 0.2631317616006256,
+    "iou": 0.9637962049645379
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "crop": "doors",
+    "box": [
+      561,
+      514,
+      1467,
+      950
+    ],
+    "found": true,
+    "reference_fraction": 0.9213854628673269,
+    "iou": 0.9834305717619604
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "crop": "door_tight",
+    "box": [
+      746,
+      665,
+      1148,
+      886
+    ],
+    "found": true,
+    "reference_fraction": 1.0,
+    "iou": 0.9954638571846649
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "crop": "front_bumper",
+    "box": [
+      75,
+      643,
+      595,
+      1031
+    ],
+    "found": true,
+    "reference_fraction": 0.6114591593973038,
+    "iou": 0.9865570959444813
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "crop": "rear_bumper",
+    "box": [
+      1433,
+      643,
+      1918,
+      1031
+    ],
+    "found": true,
+    "reference_fraction": 0.6249707726644702,
+    "iou": 0.9921022972824106
+  },
+  {
+    "vehicle": "02159e548029",
+    "crop": "full",
+    "box": [
+      0,
+      0,
+      1918,
+      1280
+    ],
+    "found": true,
+    "reference_fraction": 0.2347505539624609,
+    "iou": 0.9750337579234362
+  },
+  {
+    "vehicle": "02159e548029",
+    "crop": "doors",
+    "box": [
+      631,
+      269,
+      1339,
+      775
+    ],
+    "found": true,
+    "reference_fraction": 0.9310170608070387,
+    "iou": 0.9660832718162742
+  },
+  {
+    "vehicle": "02159e548029",
+    "crop": "door_tight",
+    "box": [
+      775,
+      444,
+      1090,
+      700
+    ],
+    "found": true,
+    "reference_fraction": 1.0,
+    "iou": 1.0
+  },
+  {
+    "vehicle": "02159e548029",
+    "crop": "front_bumper",
+    "box": [
+      250,
+      419,
+      657,
+      868
+    ],
+    "found": true,
+    "reference_fraction": 0.5557093842171793,
+    "iou": 0.985616169544741
+  },
+  {
+    "vehicle": "02159e548029",
+    "crop": "rear_bumper",
+    "box": [
+      1313,
+      419,
+      1720,
+      868
+    ],
+    "found": true,
+    "reference_fraction": 0.6087018381005018,
+    "iou": 0.9877878234534361
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "crop": "full",
+    "box": [
+      0,
+      0,
+      1918,
+      1280
+    ],
+    "found": true,
+    "reference_fraction": 0.27124283107403546,
+    "iou": 0.9614528708311669
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "crop": "doors",
+    "box": [
+      470,
+      365,
+      1289,
+      898
+    ],
+    "found": true,
+    "reference_fraction": 0.848472144907417,
+    "iou": 0.9881361474913286
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "crop": "door_tight",
+    "box": [
+      637,
+      549,
+      1001,
+      819
+    ],
+    "found": true,
+    "reference_fraction": 1.0,
+    "iou": 1.0
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "crop": "front_bumper",
+    "box": [
+      30,
+      523,
+      500,
+      996
+    ],
+    "found": true,
+    "reference_fraction": 0.5640457019477306,
+    "iou": 0.9816249881144813
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "crop": "rear_bumper",
+    "box": [
+      1259,
+      523,
+      1729,
+      996
+    ],
+    "found": true,
+    "reference_fraction": 0.59879897440511,
+    "iou": 0.9808664956022605
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "crop": "full",
+    "box": [
+      0,
+      0,
+      1918,
+      1280
+    ],
+    "found": true,
+    "reference_fraction": 0.1817249413451512,
+    "iou": 0.9746974721923375
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "crop": "doors",
+    "box": [
+      558,
+      561,
+      1304,
+      934
+    ],
+    "found": true,
+    "reference_fraction": 0.8948853222548857,
+    "iou": 0.9866748195383039
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "crop": "door_tight",
+    "box": [
+      710,
+      690,
+      1041,
+      878
+    ],
+    "found": true,
+    "reference_fraction": 1.0,
+    "iou": 1.0
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "crop": "front_bumper",
+    "box": [
+      158,
+      671,
+      586,
+      1003
+    ],
+    "found": true,
+    "reference_fraction": 0.5997987276207635,
+    "iou": 0.9839520789618671
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "crop": "rear_bumper",
+    "box": [
+      1276,
+      671,
+      1704,
+      1003
+    ],
+    "found": true,
+    "reference_fraction": 0.5923600945839432,
+    "iou": 0.9846874521850688
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "crop": "full",
+    "box": [
+      0,
+      0,
+      1918,
+      1280
+    ],
+    "found": true,
+    "reference_fraction": 0.221751173096976,
+    "iou": 0.954487127931037
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "crop": "doors",
+    "box": [
+      511,
+      499,
+      1330,
+      908
+    ],
+    "found": true,
+    "reference_fraction": 0.9161210970501924,
+    "iou": 0.9889273356401385
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "crop": "door_tight",
+    "box": [
+      678,
+      641,
+      1042,
+      847
+    ],
+    "found": true,
+    "reference_fraction": 1.0,
+    "iou": 1.0
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "crop": "front_bumper",
+    "box": [
+      71,
+      620,
+      541,
+      983
+    ],
+    "found": true,
+    "reference_fraction": 0.6094894789285505,
+    "iou": 0.9813189869290447
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "crop": "rear_bumper",
+    "box": [
+      1300,
+      620,
+      1770,
+      983
+    ],
+    "found": true,
+    "reference_fraction": 0.5808686477932126,
+    "iou": 0.9876761447525687
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "crop": "full",
+    "box": [
+      0,
+      0,
+      1918,
+      1280
+    ],
+    "found": true,
+    "reference_fraction": 0.2034989246611053,
+    "iou": 0.963357982179836
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "crop": "doors",
+    "box": [
+      505,
+      547,
+      1277,
+      954
+    ],
+    "found": true,
+    "reference_fraction": 0.8755076319843159,
+    "iou": 0.9864283587390535
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "crop": "door_tight",
+    "box": [
+      662,
+      688,
+      1005,
+      894
+    ],
+    "found": true,
+    "reference_fraction": 1.0,
+    "iou": 1.0
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "crop": "front_bumper",
+    "box": [
+      90,
+      668,
+      534,
+      1029
+    ],
+    "found": true,
+    "reference_fraction": 0.6145404407177261,
+    "iou": 0.9859388258111439
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "crop": "rear_bumper",
+    "box": [
+      1248,
+      668,
+      1692,
+      1029
+    ],
+    "found": true,
+    "reference_fraction": 0.5628010281749894,
+    "iou": 0.9782305665062183
+  },
+  {
+    "vehicle": "0795e132d090",
+    "crop": "full",
+    "box": [
+      0,
+      0,
+      1918,
+      1280
+    ],
+    "found": true,
+    "reference_fraction": 0.22357069538581856,
+    "iou": 0.9624259859929716
+  },
+  {
+    "vehicle": "0795e132d090",
+    "crop": "doors",
+    "box": [
+      542,
+      401,
+      1409,
+      937
+    ],
+    "found": true,
+    "reference_fraction": 0.6819234278434816,
+    "iou": 0.9630884303317477
+  },
+  {
+    "vehicle": "0795e132d090",
+    "crop": "door_tight",
+    "box": [
+      718,
+      587,
+      1104,
+      858
+    ],
+    "found": true,
+    "reference_fraction": 1.0,
+    "iou": 1.0
+  },
+  {
+    "vehicle": "0795e132d090",
+    "crop": "front_bumper",
+    "box": [
+      76,
+      560,
+      574,
+      1037
+    ],
+    "found": true,
+    "reference_fraction": 0.5432042635952615,
+    "iou": 0.9838631818495276
+  },
+  {
+    "vehicle": "0795e132d090",
+    "crop": "rear_bumper",
+    "box": [
+      1377,
+      560,
+      1875,
+      1037
+    ],
+    "found": true,
+    "reference_fraction": 0.506449277192628,
+    "iou": 0.9779118919050993
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "crop": "full",
+    "box": [
+      0,
+      0,
+      1918,
+      1280
+    ],
+    "found": true,
+    "reference_fraction": 0.16722334462982275,
+    "iou": 0.9541412586298844
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "crop": "doors",
+    "box": [
+      540,
+      261,
+      1167,
+      769
+    ],
+    "found": true,
+    "reference_fraction": 0.7672110663200593,
+    "iou": 0.9727953333252088
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "crop": "door_tight",
+    "box": [
+      668,
+      436,
+      946,
+      693
+    ],
+    "found": true,
+    "reference_fraction": 1.0,
+    "iou": 0.9964308708675084
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "crop": "front_bumper",
+    "box": [
+      203,
+      411,
+      563,
+      863
+    ],
+    "found": true,
+    "reference_fraction": 0.4795599803343166,
+    "iou": 0.9773676479979565
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "crop": "rear_bumper",
+    "box": [
+      1144,
+      411,
+      1504,
+      863
+    ],
+    "found": true,
+    "reference_fraction": 0.56835668633235,
+    "iou": 0.9753432244458883
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "crop": "full",
+    "box": [
+      0,
+      0,
+      1918,
+      1280
+    ],
+    "found": true,
+    "reference_fraction": 0.20794691736183524,
+    "iou": 0.9609990195773289
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "crop": "doors",
+    "box": [
+      534,
+      378,
+      1338,
+      787
+    ],
+    "found": true,
+    "reference_fraction": 0.8797820190003528,
+    "iou": 0.9804099632278327
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "crop": "door_tight",
+    "box": [
+      698,
+      519,
+      1055,
+      727
+    ],
+    "found": true,
+    "reference_fraction": 1.0,
+    "iou": 1.0
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "crop": "front_bumper",
+    "box": [
+      103,
+      499,
+      564,
+      863
+    ],
+    "found": true,
+    "reference_fraction": 0.5909334700007152,
+    "iou": 0.9790725685034628
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "crop": "rear_bumper",
+    "box": [
+      1308,
+      499,
+      1769,
+      863
+    ],
+    "found": true,
+    "reference_fraction": 0.5449512526519034,
+    "iou": 0.977695407624507
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "crop": "full",
+    "box": [
+      0,
+      0,
+      1918,
+      1280
+    ],
+    "found": true,
+    "reference_fraction": 0.25714163516684047,
+    "iou": 0.9748072431926122
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "crop": "doors",
+    "box": [
+      487,
+      455,
+      1363,
+      889
+    ],
+    "found": true,
+    "reference_fraction": 0.9255123834774741,
+    "iou": 0.9827217961217026
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "crop": "door_tight",
+    "box": [
+      665,
+      605,
+      1055,
+      824
+    ],
+    "found": false,
+    "reference_fraction": 1.0,
+    "iou": 0.0
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "crop": "front_bumper",
+    "box": [
+      16,
+      583,
+      519,
+      969
+    ],
+    "found": true,
+    "reference_fraction": 0.626783341402363,
+    "iou": 0.9880338793867568
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "crop": "rear_bumper",
+    "box": [
+      1331,
+      583,
+      1834,
+      969
+    ],
+    "found": true,
+    "reference_fraction": 0.599001843859125,
+    "iou": 0.9891703534154382
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "crop": "full",
+    "box": [
+      0,
+      0,
+      1918,
+      1280
+    ],
+    "found": true,
+    "reference_fraction": 0.1929923748696559,
+    "iou": 0.965197916037891
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "crop": "doors",
+    "box": [
+      589,
+      238,
+      1268,
+      756
+    ],
+    "found": true,
+    "reference_fraction": 0.7896548979023206,
+    "iou": 0.9836244228397717
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "crop": "door_tight",
+    "box": [
+      727,
+      417,
+      1029,
+      680
+    ],
+    "found": true,
+    "reference_fraction": 1.0,
+    "iou": 1.0
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "crop": "front_bumper",
+    "box": [
+      223,
+      392,
+      614,
+      852
+    ],
+    "found": true,
+    "reference_fraction": 0.5100189035916824,
+    "iou": 0.9788994576913145
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "crop": "rear_bumper",
+    "box": [
+      1243,
+      392,
+      1634,
+      852
+    ],
+    "found": true,
+    "reference_fraction": 0.5838096297119982,
+    "iou": 0.9798680331321072
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "crop": "full",
+    "box": [
+      0,
+      0,
+      1918,
+      1280
+    ],
+    "found": true,
+    "reference_fraction": 0.25906176681438997,
+    "iou": 0.9726100509742345
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "crop": "doors",
+    "box": [
+      519,
+      362,
+      1403,
+      852
+    ],
+    "found": true,
+    "reference_fraction": 0.8492681688059839,
+    "iou": 0.9879078023721793
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "crop": "door_tight",
+    "box": [
+      699,
+      531,
+      1092,
+      780
+    ],
+    "found": true,
+    "reference_fraction": 1.0,
+    "iou": 1.0
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "crop": "front_bumper",
+    "box": [
+      44,
+      507,
+      552,
+      943
+    ],
+    "found": true,
+    "reference_fraction": 0.5740988225095717,
+    "iou": 0.980716855388121
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "crop": "rear_bumper",
+    "box": [
+      1370,
+      507,
+      1878,
+      943
+    ],
+    "found": true,
+    "reference_fraction": 0.556711876038431,
+    "iou": 0.9853196754791328
+  }
+]

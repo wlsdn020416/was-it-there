@@ -1,0 +1,3014 @@
+[
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.447694416822044e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.447694416822044e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "identity",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168165307e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "background",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1.0007178930622325,
+      0.000642291540629796,
+      -0.000647710332717196,
+      -0.000642291540629796,
+      1.0007178930622325,
+      -0.00014119437720810495,
+      0,
+      0
+    ],
+    "gate_iou": 0.9765821300546081,
+    "method": "fusion",
+    "score": 0.9252170519085097,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "background",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1.0007178930622325,
+      0.000642291540629796,
+      -0.000647710332717196,
+      -0.000642291540629796,
+      1.0007178930622325,
+      -0.00014119437720810495,
+      0,
+      0
+    ],
+    "gate_iou": 0.9765821300546081,
+    "method": "fusion",
+    "score": 0.9252170519085097,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "background",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1.0002967784939953,
+      -0.00045251196133018625,
+      -0.00012803845070741656,
+      0.00045251196133018625,
+      1.0002967784939953,
+      -0.00038062478518061316,
+      0,
+      0
+    ],
+    "gate_iou": 0.9765821300546081,
+    "method": "fusion",
+    "score": 0.9545803518340349,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "view",
+    "view": 4,
+    "system": "raw",
+    "H": [
+      0.9999293159549536,
+      7.469562535562413e-05,
+      -4.280973356030052e-05,
+      -7.469562535562413e-05,
+      0.9999293159549536,
+      2.2455206509000354e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.8071526139326959,
+    "method": "fusion",
+    "score": 0.974409708302453,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "view",
+    "view": 4,
+    "system": "raw+gate",
+    "H": [
+      0.9999293159549536,
+      7.469562535562413e-05,
+      -4.280973356030052e-05,
+      -7.469562535562413e-05,
+      0.9999293159549536,
+      2.2455206509000354e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.8071526139326959,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "view",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "both",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "both",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "both",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "view",
+    "view": 6,
+    "system": "raw",
+    "H": [
+      0.9998970176970915,
+      -9.441799414625029e-06,
+      0.00010577938873581534,
+      9.441799414625029e-06,
+      0.9998970176970915,
+      3.693037532315202e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.8220891098280174,
+    "method": "fusion",
+    "score": 0.9709930441791217,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "view",
+    "view": 6,
+    "system": "raw+gate",
+    "H": [
+      0.9998970176970915,
+      -9.441799414625029e-06,
+      0.00010577938873581534,
+      9.441799414625029e-06,
+      0.9998970176970915,
+      3.693037532315202e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.8220891098280174,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "view",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "both",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "both",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "00087a6bd4dc",
+    "condition": "both",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168236267e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168236267e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "identity",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168150526e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "background",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 0.9827148510415888,
+    "method": "fusion",
+    "score": 0.906195931579537,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "background",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 0.9827148510415888,
+    "method": "fusion",
+    "score": 0.906195931579537,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "background",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      0.9994119605349425,
+      0.001103733199081572,
+      -0.00022714471909664565,
+      -0.001103733199081572,
+      0.9994119605349425,
+      0.0008204314705810845,
+      0,
+      0
+    ],
+    "gate_iou": 0.9827148510415888,
+    "method": "fusion",
+    "score": 0.9105940562919203,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "view",
+    "view": 4,
+    "system": "raw",
+    "H": [
+      1.0000759103238863,
+      0.0005552222317541691,
+      -0.000177613565241224,
+      -0.0005552222317541691,
+      1.0000759103238863,
+      0.00016552800343410794,
+      0,
+      0
+    ],
+    "gate_iou": 0.8604717249218528,
+    "method": "fusion",
+    "score": 0.969131422004149,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "view",
+    "view": 4,
+    "system": "raw+gate",
+    "H": [
+      1.0000759103238863,
+      0.0005552222317541691,
+      -0.000177613565241224,
+      -0.0005552222317541691,
+      1.0000759103238863,
+      0.00016552800343410794,
+      0,
+      0
+    ],
+    "gate_iou": 0.8604717249218528,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "view",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "both",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "both",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "both",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "view",
+    "view": 6,
+    "system": "raw",
+    "H": [
+      1.0003057030221334,
+      7.294097177080398e-05,
+      -0.00030244358007635414,
+      -7.294097177080398e-05,
+      1.0003057030221334,
+      -0.0001518875937110719,
+      0,
+      0
+    ],
+    "gate_iou": 0.8692615117289314,
+    "method": "fusion",
+    "score": 0.9717686153143272,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "view",
+    "view": 6,
+    "system": "raw+gate",
+    "H": [
+      1.0003057030221334,
+      7.294097177080398e-05,
+      -0.00030244358007635414,
+      -7.294097177080398e-05,
+      1.0003057030221334,
+      -0.0001518875937110719,
+      0,
+      0
+    ],
+    "gate_iou": 0.8692615117289314,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "view",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "both",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "both",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "02159e548029",
+    "condition": "both",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168167483e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168167483e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "identity",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168204874e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "background",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1.0000867777248974,
+      -2.1776607100205383e-06,
+      4.071952925202549e-06,
+      2.1776607100205383e-06,
+      1.0000867777248974,
+      -4.5104283857041375e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.9739571625830898,
+    "method": "fusion",
+    "score": 0.9339610569467174,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "background",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1.0000867777248974,
+      -2.1776607100205383e-06,
+      4.071952925202549e-06,
+      2.1776607100205383e-06,
+      1.0000867777248974,
+      -4.5104283857041375e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.9739571625830898,
+    "method": "fusion",
+    "score": 0.9339610569467174,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "background",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1.0004768508986908,
+      0.0005418121975045938,
+      -0.00041235691259242346,
+      -0.0005418121975045938,
+      1.0004768508986908,
+      -1.3289755498609915e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.9739571625830898,
+    "method": "fusion",
+    "score": 0.7784132118710277,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "view",
+    "view": 4,
+    "system": "raw",
+    "H": [
+      1.0004197944688598,
+      0.0030018711004848224,
+      -0.0009630519344453086,
+      -0.0030018711004848224,
+      1.0004197944688598,
+      0.001520304686174393,
+      0,
+      0
+    ],
+    "gate_iou": 0.8526546445174854,
+    "method": "fusion",
+    "score": 0.9532629850765965,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "view",
+    "view": 4,
+    "system": "raw+gate",
+    "H": [
+      1.0004197944688598,
+      0.0030018711004848224,
+      -0.0009630519344453086,
+      -0.0030018711004848224,
+      1.0004197944688598,
+      0.001520304686174393,
+      0,
+      0
+    ],
+    "gate_iou": 0.8526546445174854,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "view",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "both",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "both",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "both",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "view",
+    "view": 6,
+    "system": "raw",
+    "H": [
+      1.0019397260948744,
+      0.0031167665034915392,
+      -0.0014321802212587853,
+      -0.0031167665034915392,
+      1.0019397260948744,
+      0.0003791423781123353,
+      0,
+      0
+    ],
+    "gate_iou": 0.8284164330123126,
+    "method": "fusion",
+    "score": 0.951896663168431,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "view",
+    "view": 6,
+    "system": "raw+gate",
+    "H": [
+      1.0019397260948744,
+      0.0031167665034915392,
+      -0.0014321802212587853,
+      -0.0031167665034915392,
+      1.0019397260948744,
+      0.0003791423781123353,
+      0,
+      0
+    ],
+    "gate_iou": 0.8284164330123126,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "view",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "both",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "both",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "03a857ce842d",
+    "condition": "both",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168149833e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168149833e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "identity",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168238967e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "background",
+    "view": 5,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "background",
+    "view": 5,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "background",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      0.9993781745444412,
+      -0.0005550168875215011,
+      0.00054470659799972,
+      0.0005550168875215011,
+      0.9993781745444412,
+      0.00011192741605356652,
+      0,
+      0
+    ],
+    "gate_iou": 0.9784265168111249,
+    "method": "fusion",
+    "score": 0.778084568364245,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "view",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "view",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "view",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "both",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "both",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "both",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "view",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "view",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "view",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "both",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "both",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0495dcf27283",
+    "condition": "both",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.447694416818775e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.447694416818775e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "identity",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.447694416809722e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "background",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1.0000850687605671,
+      -0.00019022967883654463,
+      0.00014109264087332668,
+      0.00019022967883654463,
+      1.0000850687605671,
+      -0.00017645081931255262,
+      0,
+      0
+    ],
+    "gate_iou": 0.9712264909178588,
+    "method": "fusion",
+    "score": 0.9138675934391168,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "background",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1.0000850687605671,
+      -0.00019022967883654463,
+      0.00014109264087332668,
+      0.00019022967883654463,
+      1.0000850687605671,
+      -0.00017645081931255262,
+      0,
+      0
+    ],
+    "gate_iou": 0.9712264909178588,
+    "method": "fusion",
+    "score": 0.9138675934391168,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "background",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1.0001015542532867,
+      0.0017522982587096564,
+      -0.0009297118745782459,
+      -0.0017522982587096564,
+      1.0001015542532867,
+      0.0007262535893354666,
+      0,
+      0
+    ],
+    "gate_iou": 0.9712264909178588,
+    "method": "fusion",
+    "score": 0.9122497063045314,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "view",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "view",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "view",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "both",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "both",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "both",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "view",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "view",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "view",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "both",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "both",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "04bd942b463b",
+    "condition": "both",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.447694416813357e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.447694416813357e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "identity",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.447694416820279e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "background",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 0.9721913712088851,
+    "method": "fusion",
+    "score": 0.8981813867688092,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "background",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 0.9721913712088851,
+    "method": "fusion",
+    "score": 0.8981813867688092,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "background",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1.0007306602971213,
+      0.0007235916876203454,
+      -0.0009361931820989326,
+      -0.0007235916876203454,
+      1.0007306602971213,
+      0.00021985676983839506,
+      0,
+      0
+    ],
+    "gate_iou": 0.9721913712088851,
+    "method": "fusion",
+    "score": 0.9544016975952581,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "view",
+    "view": 4,
+    "system": "raw",
+    "H": [
+      0.999420402252005,
+      -0.0008292174418166802,
+      0.0002948478626379854,
+      0.0008292174418166802,
+      0.999420402252005,
+      1.9821889116755642e-06,
+      0,
+      0
+    ],
+    "gate_iou": 0.847017011420813,
+    "method": "fusion",
+    "score": 0.9688227368008512,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "view",
+    "view": 4,
+    "system": "raw+gate",
+    "H": [
+      0.999420402252005,
+      -0.0008292174418166802,
+      0.0002948478626379854,
+      0.0008292174418166802,
+      0.999420402252005,
+      1.9821889116755642e-06,
+      0,
+      0
+    ],
+    "gate_iou": 0.847017011420813,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "view",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "both",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "both",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "both",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "view",
+    "view": 6,
+    "system": "raw",
+    "H": [
+      1.0005739908373692,
+      -0.0002159910657058551,
+      -4.731869977729602e-05,
+      0.0002159910657058551,
+      1.0005739908373692,
+      -0.00031133160574766587,
+      0,
+      0
+    ],
+    "gate_iou": 0.8591967871485944,
+    "method": "fusion",
+    "score": 0.9656534943187732,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "view",
+    "view": 6,
+    "system": "raw+gate",
+    "H": [
+      1.0005739908373692,
+      -0.0002159910657058551,
+      -4.731869977729602e-05,
+      0.0002159910657058551,
+      1.0005739908373692,
+      -0.00031133160574766587,
+      0,
+      0
+    ],
+    "gate_iou": 0.8591967871485944,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "view",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "both",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "both",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0789bed99cb8",
+    "condition": "both",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168255744e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168255744e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "identity",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168167224e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "background",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 0.9728275388314315,
+    "method": "fusion",
+    "score": 0.9164087181453131,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "background",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 0.9728275388314315,
+    "method": "fusion",
+    "score": 0.9164087181453131,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "background",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1.0006073625023528,
+      -0.000519189385245801,
+      3.8138946854944974e-05,
+      0.000519189385245801,
+      1.0006073625023528,
+      -0.0005402195476079077,
+      0,
+      0
+    ],
+    "gate_iou": 0.9728275388314315,
+    "method": "fusion",
+    "score": 0.9391481156910341,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "view",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "view",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "view",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "both",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "both",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "both",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "view",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "view",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "view",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "both",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "both",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0795e132d090",
+    "condition": "both",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168187224e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168187224e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "identity",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168236966e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "background",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 0.9728966094600251,
+    "method": "fusion",
+    "score": 0.8867934249694915,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "background",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 0.9728966094600251,
+    "method": "fusion",
+    "score": 0.8867934249694915,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "background",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      0.998927287498268,
+      0.0019830090977624036,
+      -0.0005137394006996574,
+      -0.0019830090977624036,
+      0.998927287498268,
+      0.0015444227340640172,
+      0,
+      0
+    ],
+    "gate_iou": 0.9728966094600251,
+    "method": "fusion",
+    "score": 0.7767374871940136,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "view",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "view",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "view",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "both",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "both",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "both",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "view",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "view",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "view",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "both",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "both",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "08a646be6b30",
+    "condition": "both",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168237744e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168237744e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "identity",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.44769441681307e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "background",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 0.97369533959232,
+    "method": "fusion",
+    "score": 0.907643297647908,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "background",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 0.97369533959232,
+    "method": "fusion",
+    "score": 0.907643297647908,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "background",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1.0026533539402183,
+      0.0006033936765526347,
+      -0.0015703950209391584,
+      -0.0006033936765526347,
+      1.0026533539402183,
+      -0.0009031104023748618,
+      0,
+      0
+    ],
+    "gate_iou": 0.97369533959232,
+    "method": "fusion",
+    "score": 0.7991915845783927,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "view",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "view",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "view",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "both",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "both",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "both",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "view",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "view",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "view",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "both",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "both",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0cdf5b5d0ce1",
+    "condition": "both",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168168176e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168168176e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "identity",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.447694416823983e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "background",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      0.9995277613917418,
+      -0.00038737593951592233,
+      0.0004672854853945769,
+      0.00038737593951592233,
+      0.9995277613917418,
+      1.4942233299222516e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.9760708709524133,
+    "method": "fusion",
+    "score": 0.926076712057564,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "background",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      0.9995277613917418,
+      -0.00038737593951592233,
+      0.0004672854853945769,
+      0.00038737593951592233,
+      0.9995277613917418,
+      1.4942233299222516e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.9760708709524133,
+    "method": "fusion",
+    "score": 0.926076712057564,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "background",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      0.9990886303140041,
+      -0.0005365132028891628,
+      0.0006962670613658719,
+      0.0005365132028891628,
+      0.9990886303140041,
+      0.0002994043312427927,
+      0,
+      0
+    ],
+    "gate_iou": 0.9760708709524133,
+    "method": "fusion",
+    "score": 0.9549555075852006,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "view",
+    "view": 4,
+    "system": "raw",
+    "H": [
+      0.9996189963636833,
+      0.0018450917811288685,
+      -0.0003528180390699051,
+      -0.0018450917811288685,
+      0.9996189963636833,
+      0.0009233171178765295,
+      0,
+      0
+    ],
+    "gate_iou": 0.8196629562838132,
+    "method": "fusion",
+    "score": 0.9642845420575861,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "view",
+    "view": 4,
+    "system": "raw+gate",
+    "H": [
+      0.9996189963636833,
+      0.0018450917811288685,
+      -0.0003528180390699051,
+      -0.0018450917811288685,
+      0.9996189963636833,
+      0.0009233171178765295,
+      0,
+      0
+    ],
+    "gate_iou": 0.8196629562838132,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "view",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "both",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "both",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "both",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "view",
+    "view": 6,
+    "system": "raw",
+    "H": [
+      0.9996470808198478,
+      -0.00013636077805097115,
+      2.7898660541749562e-05,
+      0.00013636077805097115,
+      0.9996470808198478,
+      6.446790997646993e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.837471783295711,
+    "method": "fusion",
+    "score": 0.9564262195256337,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "view",
+    "view": 6,
+    "system": "raw+gate",
+    "H": [
+      0.9996470808198478,
+      -0.00013636077805097115,
+      2.7898660541749562e-05,
+      0.00013636077805097115,
+      0.9996470808198478,
+      6.446790997646993e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.837471783295711,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "view",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "both",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "both",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0ce66b539f52",
+    "condition": "both",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168239745e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168239745e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "identity",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.447694416816775e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "background",
+    "view": 5,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "background",
+    "view": 5,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "background",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      0.9996475377161657,
+      -0.0014217997840697846,
+      0.0007145232981926426,
+      0.0014217997840697846,
+      0.9996475377161657,
+      -6.485552685714807e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.9792514239218877,
+    "method": "fusion",
+    "score": 0.9221186875634922,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "view",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "view",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "view",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "both",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "both",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "both",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "view",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "view",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "view",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "both",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "both",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d1a9caf4350",
+    "condition": "both",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168305835e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "identity",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.4476944168305835e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "identity",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 1.0,
+    "method": "fusion",
+    "score": 2.447694416820331e-07,
+    "threshold": 0.5245412432514418,
+    "decision": "control"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "background",
+    "view": 5,
+    "system": "raw",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 0.9723110393249168,
+    "method": "fusion",
+    "score": 0.9196339904808116,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "background",
+    "view": 5,
+    "system": "raw+gate",
+    "H": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gate_iou": 0.9723110393249168,
+    "method": "fusion",
+    "score": 0.9196339904808116,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "background",
+    "view": 5,
+    "system": "cut+gate",
+    "H": [
+      1.00032167424713,
+      -0.0001824244450608963,
+      -0.0001508572097030041,
+      0.0001824244450608963,
+      1.00032167424713,
+      -7.21134779695376e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.9723110393249168,
+    "method": "fusion",
+    "score": 0.8655971790932814,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "view",
+    "view": 4,
+    "system": "raw",
+    "H": [
+      1.000281616780454,
+      -0.000543653147413025,
+      0.0001892165933232619,
+      0.000543653147413025,
+      1.000281616780454,
+      -7.957888872906365e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.8766994254136707,
+    "method": "fusion",
+    "score": 0.9619790111040345,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "view",
+    "view": 4,
+    "system": "raw+gate",
+    "H": [
+      1.000281616780454,
+      -0.000543653147413025,
+      0.0001892165933232619,
+      0.000543653147413025,
+      1.000281616780454,
+      -7.957888872906365e-05,
+      0,
+      0
+    ],
+    "gate_iou": 0.8766994254136707,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "view",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "both",
+    "view": 4,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "both",
+    "view": 4,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "both",
+    "view": 4,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "view",
+    "view": 6,
+    "system": "raw",
+    "H": [
+      0.9991667105752521,
+      0.00013709950684962942,
+      0.0004858164349086653,
+      -0.00013709950684962942,
+      0.9991667105752521,
+      0.0003939330025629372,
+      0,
+      0
+    ],
+    "gate_iou": 0.8661427184770016,
+    "method": "fusion",
+    "score": 0.9557700763062548,
+    "threshold": 0.5245412432514418,
+    "decision": "change"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "view",
+    "view": 6,
+    "system": "raw+gate",
+    "H": [
+      0.9991667105752521,
+      0.00013709950684962942,
+      0.0004858164349086653,
+      -0.00013709950684962942,
+      0.9991667105752521,
+      0.0003939330025629372,
+      0,
+      0
+    ],
+    "gate_iou": 0.8661427184770016,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "view",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "both",
+    "view": 6,
+    "system": "raw",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "both",
+    "view": 6,
+    "system": "raw+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  },
+  {
+    "vehicle": "0d3adbbc9a8b",
+    "condition": "both",
+    "view": 6,
+    "system": "cut+gate",
+    "H": null,
+    "gate_iou": null,
+    "decision": "deferred"
+  }
+]

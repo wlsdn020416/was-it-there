@@ -1,0 +1,1 @@
+{"alignment": {"method": "mask_similarity", "after_to_before": [[0.9997668068653832, 0, 0.026837762339617488], [0, 0.9997668068653832, -0.004406573355686283]], "silhouette_iou": 0.9535571506422988, "gate": 0.9, "passed": true}, "hits": [], "size": [4284, 5712]}
