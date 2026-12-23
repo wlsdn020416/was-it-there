@@ -262,13 +262,14 @@ def detect(run, image):
     return result
 
 
-def external(name):
+def external(name, run=None):
     import hashlib
 
     path = Path("outputs/external")
     gt = json.loads((path / "gt_boxes.json").read_text(encoding="utf-8-sig"))
     cases = json.loads((path / "results.json").read_text(encoding="utf-8-sig"))
-    run = {"unet": unet, "cardd": cardd}[name]()
+    if run is None:
+        run = {"unet": unet, "cardd": cardd}[name]()
     cache = {}
     results = []
     for entry in cases:
