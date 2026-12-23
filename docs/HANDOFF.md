@@ -19,6 +19,12 @@
 - 디스크: `~/work`(/dev/sdb1, 7TB, 약 6.5TB 여유)만 쓴다. 홈과 `/tmp`(컨테이너 기본 디스크)는 100% 사용 중이라 쓰지 않는다. 임시 파일이 생기는 작업은 `TMPDIR`을 `~/work` 아래로 지정한다.
 - GPU: L40S 46GB를 여러 사용자가 나눠 쓴다. 우리 프로세스는 `CUDA_MEMORY_FRACTION=0.1`(약 4.6GB) 상한을 지킨다. 학습도 같은 상한으로 한다. 2026-12-22 저녁 측정: 우리 분석 서버 1.9GB, GPU 전체 13.4GB 사용.
 
+### 배포와 복구 스크립트 (이 PC의 Git Bash에서)
+
+- `bash scripts/deploy.sh`: 테스트 → 커밋된 HEAD의 `server web wit pyproject.toml uv.lock` 전송 → 압축 해제 → 지난 배포 이후 `server/`·`wit/`·의존성이 바뀌었을 때만 분석 서버 재시작(`uv.lock`이 바뀌면 `uv sync`) → 상태 확인. 배포한 커밋은 서버 `~/work/was-it-there/.deployed`에 남는다. 연구실 서버 반영이므로 사용자 승인 후 실행한다.
+- `bash scripts/server-up.sh`: 꺼진 프로세스(tailscaled, 분석 서버, 웹 서버)만 다시 띄우고 health, 웹, Funnel 경로를 확인한다. `--status`는 확인만 한다. 서버 컨테이너 재시작(2026-12-22 23:52에 실제로 있었음) 뒤에 쓴다.
+- CI: `.github/workflows/test.yml`이 push·PR마다 GitHub 임시 컴퓨터에서 pytest와 JS 테스트를 돌린다. 연구실 서버에는 접속하지 않는다.
+
 ### 실행 중인 프로세스와 다시 띄우는 법
 
 | 역할 | 명령(서버에서, `source ~/work/wit-env.sh` 후) | 로그 |

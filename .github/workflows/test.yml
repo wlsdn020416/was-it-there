@@ -1,0 +1,39 @@
+# push와 pull request마다 테스트를 돌린다.
+# 테스트는 모델 파일, 사진, 네트워크 모델 다운로드 없이 돌도록 만들어져 있다(가짜 엔진 사용).
+# 연구실 서버에는 접속하지 않으며, 접속 정보도 여기에 두지 않는다.
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_HUB_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Python 의존성 설치
+        # 연구실 서버와 같은 3.14. 지정하지 않으면 onnxruntime이 없는 버전이 골라질 수 있다.
+        run: uv sync --frozen --python 3.14
+
+      - name: Python 테스트
+        run: uv run --frozen python -m pytest -q
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 웹 기하 계산 테스트
+        run: node --test tests/*.test.js
