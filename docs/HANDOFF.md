@@ -83,7 +83,9 @@
 ## 6. 작업 분담과 규칙
 
 - Claude Code(Herdr 탭 2): 문서, 웹앱, 배포. Codex(탭 1, `t5k`): 모델, 서버, 실험. 서로의 영역(`web/` ↔ `server/`)은 작업 지시 없이 바꾸지 않는다.
-- push와 연구실 서버 반영은 사용자 승인 후에만 한다. Codex는 push하지 않는다.
+- **브랜치와 PR(2026-12-23부터, 과제 규칙):** `main`에 직접 push하지 않는다. `feat/기능명` 또는 `fix/버그명` 브랜치에서 커밋하고 PR을 연 뒤 CI가 통과하면 머지한다. 커밋 메시지와 PR 제목은 `feat:`, `fix:`, `docs:`, `style:`, `refactor:` 접두사로 시작하고 내용은 한국어로 쓴다.
+- push, PR 머지, 연구실 서버 반영은 사용자 승인 후에만 한다. Codex는 push하지 않는다.
+- 연구실 서버에는 머지된 `main`만 배포한다(`scripts/deploy.sh`가 `origin/main`과 다르면 멈춘다).
 - 사진·가중치·외부 데이터는 `outputs/`(git 제외) 또는 서버 `~/work`에만 둔다. 길거리 샘플 원본(`C:\Users\Woori\Desktop\smaple`)과 Carvana 사진은 커밋하지 않는다. 문서용 사진은 번호판·얼굴을 가린다.
 - 기획서 PDF는 `outputs/make-proposal.cjs`로 `docs/박진우_기획서.pdf`에 만들고 커밋하지 않는다.
 - 비밀번호·토큰·API 키는 Claude가 입력하지 않는다. 로그인, OAuth, 정책 승인은 사용자가 한다.
@@ -214,4 +216,4 @@ Ghost Overlay(v0.16)로 대여 전과 몇 도 이내로 맞춰 찍게 하고 부
 - `.obsidian/`, 사진, 모델 가중치는 `.gitignore`로 제외한다. 문서용 이미지는 번호판과 얼굴을 가린 뒤 `docs/assets/`에만 둔다.
 - `outputs/`는 git에서 제외되어 있다. 사진과 마스크는 그 아래 `views/<차량ID>/`에 있다(`*-auto-*.png`는 자동 마스크, `*-cut-*.png`는 배경을 지운 사진).
 - Mask2Former 체크포인트 라이선스는 Hugging Face 카드에 "other"로 표기되어 있다. 상업적으로 쓰기 전에 확인해야 한다.
-- 커밋 메시지는 한국어로 `유형(범위): 내용` 형식을 쓰고, 검증 후 main에 직접 반영한다.
+- (이전 규칙) 커밋 메시지는 한국어로 `유형(범위): 내용` 형식을 쓰고 main에 직접 반영했다. 2026-12-23부터는 위 6절의 브랜치·PR 규칙을 따른다.

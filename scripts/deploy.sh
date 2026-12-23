@@ -2,6 +2,7 @@
 # 커밋된 코드(HEAD)를 연구실 GPU 서버에 배포한다. 이 PC의 Git Bash에서 실행한다.
 #   bash scripts/deploy.sh               # 테스트 → 전송 → 압축 해제 → (필요하면) 재시작 → 확인
 #   bash scripts/deploy.sh --skip-tests  # 테스트 생략
+# - 머지된 origin/main과 같은 커밋에서만 배포한다(브랜치·PR 규칙).
 # - 커밋되지 않은 변경은 배포되지 않는다(git archive HEAD).
 # - server/, wit/, pyproject.toml, uv.lock이 지난 배포 이후 바뀌었을 때만 분석 서버를 재시작한다.
 #   uv.lock이 바뀌면 서버에서 uv sync도 한다. web/만 바뀌면 재시작하지 않는다.
@@ -12,7 +13,7 @@ set -euo pipefail
 HOST="${WIT_HOST:-gpu24}"
 cd "$(git rev-parse --show-toplevel)"
 
-if [ "${1:-}" != "--skip-tests" ]; then
+if [[ " $* " != *" --skip-tests "* ]]; then
   echo "== 테스트"
   HF_HUB_OFFLINE=1 uv run --frozen python -m pytest -q
   node --test tests/*.test.js > /dev/null
@@ -20,6 +21,13 @@ fi
 
 if [ -n "$(git status --porcelain -- server web wit pyproject.toml uv.lock)" ]; then
   echo "주의: server/web/wit에 커밋되지 않은 변경이 있다. 커밋된 HEAD만 배포한다."
+fi
+
+# 머지된 main만 배포한다. 다른 커밋을 꼭 배포해야 하면 --force-head(시험용, 사용자 승인 필요).
+git fetch -q origin main
+if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ] && [[ " $* " != *" --force-head "* ]]; then
+  echo "중단: HEAD가 origin/main과 다르다. main으로 전환해 최신으로 맞춘 뒤 배포한다(git switch main && git pull)."
+  exit 1
 fi
 
 HEAD_SHA=$(git rev-parse HEAD)
