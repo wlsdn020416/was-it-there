@@ -1,4 +1,4 @@
-﻿"""CPU-only comparison on a fixed test subset, independent of training caches."""
+"""CPU-only comparison on a fixed test subset, independent of training caches."""
 import os
 import sys
 from collections import defaultdict
@@ -32,6 +32,9 @@ def sample(model, size):
 
 if __name__ == "__main__":
     os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+    # Ultralytics resets torch threads based on CPU affinity.
+    if hasattr(os, 'sched_getaffinity'):
+        os.sched_setaffinity(0, sorted(os.sched_getaffinity(0))[:2])
     import torch
     torch.set_num_threads(2)
     from ultralytics import YOLO
