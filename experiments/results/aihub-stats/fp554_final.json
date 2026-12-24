@@ -1,0 +1,109 @@
+{
+  "dataset": "AI Hub 554 Validation",
+  "sample": {
+    "total_frames": 32660,
+    "total_groups": 3112,
+    "sampled_groups": 201,
+    "max_frames_per_group": 5,
+    "seed": 554
+  },
+  "n": 1000,
+  "group": "filename fields 1..7 (capture date, make, model, year, color, trim with prefix); proxy, not VIN",
+  "interpretation": "Candidates under an assumed negative set; damage ground truth unavailable.",
+  "method": "CPU. All classes. Per-view NMS .5, max_det 300. tiles=fixed 2x3, ftiles=vehicle >=50% of predicted mask before cross-tile NMS .5. Filtered views abstain when no vehicle. Means include all sampled frames.",
+  "models": {
+    "ft_second": {
+      "0.35": {
+        "full": {
+          "count": 52,
+          "per_image": 0.052,
+          "flagged": 50
+        },
+        "full_filtered": {
+          "count": 47,
+          "per_image": 0.047,
+          "flagged": 45
+        },
+        "tiles": {
+          "count": 336,
+          "per_image": 0.336,
+          "flagged": 264
+        },
+        "ftiles": {
+          "count": 255,
+          "per_image": 0.255,
+          "flagged": 202
+        }
+      },
+      "0.1": {
+        "full": {
+          "count": 880,
+          "per_image": 0.88,
+          "flagged": 479
+        },
+        "full_filtered": {
+          "count": 736,
+          "per_image": 0.736,
+          "flagged": 403
+        },
+        "tiles": {
+          "count": 3895,
+          "per_image": 3.895,
+          "flagged": 917
+        },
+        "ftiles": {
+          "count": 3025,
+          "per_image": 3.025,
+          "flagged": 803
+        }
+      }
+    },
+    "ft_final": {
+      "0.35": {
+        "full": {
+          "count": 13,
+          "per_image": 0.013,
+          "flagged": 13
+        },
+        "full_filtered": {
+          "count": 13,
+          "per_image": 0.013,
+          "flagged": 13
+        },
+        "tiles": {
+          "count": 115,
+          "per_image": 0.115,
+          "flagged": 94
+        },
+        "ftiles": {
+          "count": 98,
+          "per_image": 0.098,
+          "flagged": 79
+        }
+      },
+      "0.1": {
+        "full": {
+          "count": 242,
+          "per_image": 0.242,
+          "flagged": 159
+        },
+        "full_filtered": {
+          "count": 230,
+          "per_image": 0.23,
+          "flagged": 151
+        },
+        "tiles": {
+          "count": 1386,
+          "per_image": 1.386,
+          "flagged": 589
+        },
+        "ftiles": {
+          "count": 1186,
+          "per_image": 1.186,
+          "flagged": 511
+        }
+      }
+    }
+  },
+  "missing_vehicle": 13
+}
