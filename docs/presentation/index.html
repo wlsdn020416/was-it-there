@@ -236,7 +236,7 @@ EXISTING_MATCH_IOU = <span class="s">0.2</span>
   <h1>문제는 비교가 아니라 "작은 손상 찾기"였다</h1>
   <div class="review" style="grid-template-columns:.85fr 1.4fr">
     <div class="steps">
-      <div><b>맥락 / 문제</b><p>외부 평가 세트(차 한 면 사진에 실제 손상 18곳)에서 CarDD는 0/18. 정답 위치를 알려 주면 전후 비교기는 16–17/18을 맞혔다.</p></div>
+      <div><b>맥락 / 문제</b><p>외부 평가 세트(차 한 면 사진에 실제 손상 조각을 합성한 18곳)에서 CarDD는 0/18. 정답 위치를 알려 주면 전후 비교기는 16–17/18을 맞혔다.</p></div>
       <div><b>대안</b><p>사진을 2×3 조각으로 나눠 탐지(2/18), 공개 분할 모델 kairess(긁힘 오탐 802건), 데이터를 모아 직접 학습</p></div>
       <div><b>선택 + 근거</b><p>AI Hub "차량 파손 이미지" 40만 장으로 YOLOv8 분할을 직접 학습. 데이터가 근접 사진이라 축소 증강으로 손상을 작게 만든다.</p></div>
       <div><b>효과</b><p>1차(3만 장)는 CarDD보다 낮아 보류. 2차(40만 장, 640px)를 학습 중이며, CarDD를 넘을 때만 서버에 넣는다.</p></div>
@@ -266,34 +266,7 @@ EXISTING_MATCH_IOU = <span class="s">0.2</span>
   <footer>Was It There? · 박진우<i>9</i></footer>
 </section>
 
-<!-- 10. 개발 히스토리 -->
-<section class="slide">
-  <header><img src="../../web/icons/ribbon.svg" alt=""><b>Was It There?</b><span>개발 히스토리</span></header>
-  <div class="fill"><img src="../assets/charts/01-journey.png" alt="실험 여정 13단계와 채택 여부"></div>
-  <footer>보고서 18편: docs/reports/ · 결과 원자료: experiments/results/<i>10</i></footer>
-</section>
-
-<!-- 11. 실험 근거 -->
-<section class="slide">
-  <header><img src="../../web/icons/ribbon.svg" alt=""><b>Was It There?</b><span>개발 히스토리 · 실험 근거</span></header>
-  <div class="grid" style="grid-template-rows:1fr 1fr;flex:1;min-height:0;gap:10px">
-    <div class="fill"><img src="../assets/charts/03-pair-methods.png" alt="전후 비교 방식 비교"></div>
-    <div class="fill"><img src="../assets/charts/04-detectors.png" alt="손상 탐지기 비교"></div>
-  </div>
-  <footer>Was It There? · 박진우<i>11</i></footer>
-</section>
-
-<!-- 12. 자체 학습 -->
-<section class="slide">
-  <header><img src="../../web/icons/ribbon.svg" alt=""><b>Was It There?</b><span>개발 히스토리 · 자체 모델 학습</span></header>
-  <div class="grid" style="grid-template-rows:1fr 1fr;flex:1;min-height:0;gap:10px">
-    <div class="fill"><img src="../assets/charts/06-aihub-size.png" alt="AI Hub 손상 크기 분포"></div>
-    <div class="fill"><img src="../assets/charts/07-training.png" alt="학습 곡선"></div>
-  </div>
-  <footer>공용 GPU 메모리 10% 상한에서 학습 · 데이터와 가중치는 저장소에 올리지 않음<i>12</i></footer>
-</section>
-
-<!-- 13. 활용 방안 -->
+<!-- 10. 활용 방안 -->
 <section class="slide">
   <header><img src="../../web/icons/ribbon.svg" alt=""><b>Was It There?</b><span>활용 방안</span></header>
   <h1>개인 반납 확인에서 사업자 촬영 단계로</h1>
@@ -304,10 +277,10 @@ EXISTING_MATCH_IOU = <span class="s">0.2</span>
     <div class="card"><h2>주차·세차·정비 맡기기</h2><p>발렛, 세차장, 정비소에 맡기기 전과 찾을 때의 상태를 기록합니다.</p></div>
     <div class="card"><h2>보험·분쟁 상담 자료</h2><p>위치별 판단과 원본 사진이 담긴 리포트를 상담 자료로 제출합니다.</p></div>
   </div>
-  <footer>Was It There? · 박진우<i>13</i></footer>
+  <footer>Was It There? · 박진우<i>10</i></footer>
 </section>
 
-<!-- 14. 기대 효과 -->
+<!-- 11. 기대 효과 -->
 <section class="slide">
   <header><img src="../../web/icons/ribbon.svg" alt=""><b>Was It There?</b><span>기대 효과</span></header>
   <h1>"말"이 아니라 "같은 위치의 사진"으로</h1>
@@ -320,7 +293,34 @@ EXISTING_MATCH_IOU = <span class="s">0.2</span>
     <p><b>측정 계획</b> — 같은 차 무변화 쌍에서 오탐률, 실제 흠집 차량에서 후보 표시율, 반납 점검에 걸리는 시간. 길거리 실차 사진으로 확인합니다.</p>
   </div>
   <img src="../assets/charts/08-speed.png" alt="분석 속도 CPU 29초, GPU 0.3초" style="width:62%;margin-top:18px">
-  <footer>Was It There? · 박진우<i>14</i></footer>
+  <footer>Was It There? · 박진우<i>11</i></footer>
+</section>
+
+<!-- 12. 개발 히스토리 -->
+<section class="slide">
+  <header><img src="../../web/icons/ribbon.svg" alt=""><b>Was It There?</b><span>개발 히스토리</span></header>
+  <div class="fill"><img src="../assets/charts/01-journey.png" alt="실험 여정 13단계와 채택 여부"></div>
+  <footer>보고서 18편: docs/reports/ · 결과 원자료: experiments/results/<i>12</i></footer>
+</section>
+
+<!-- 13. 실험 근거 -->
+<section class="slide">
+  <header><img src="../../web/icons/ribbon.svg" alt=""><b>Was It There?</b><span>개발 히스토리 · 실험 근거</span></header>
+  <div class="grid" style="grid-template-rows:1fr 1fr;flex:1;min-height:0;gap:10px">
+    <div class="fill"><img src="../assets/charts/03-pair-methods.png" alt="전후 비교 방식 비교"></div>
+    <div class="fill"><img src="../assets/charts/04-detectors.png" alt="손상 탐지기 비교"></div>
+  </div>
+  <footer>Was It There? · 박진우<i>13</i></footer>
+</section>
+
+<!-- 14. 자체 학습 -->
+<section class="slide">
+  <header><img src="../../web/icons/ribbon.svg" alt=""><b>Was It There?</b><span>개발 히스토리 · 자체 모델 학습</span></header>
+  <div class="grid" style="grid-template-rows:1fr 1fr;flex:1;min-height:0;gap:10px">
+    <div class="fill"><img src="../assets/charts/06-aihub-size.png" alt="AI Hub 손상 크기 분포"></div>
+    <div class="fill"><img src="../assets/charts/07-training.png" alt="학습 곡선"></div>
+  </div>
+  <footer>공용 GPU 메모리 10% 상한에서 학습 · 데이터와 가중치는 저장소에 올리지 않음<i>14</i></footer>
 </section>
 
 <!-- 15. 결론 -->
