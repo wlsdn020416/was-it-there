@@ -90,7 +90,8 @@ def journey():
         ("18·20", "전후 비교 분류기(DINOv2+kairess)", "161곳 중 137곳 숨김, 놓침 3/80", "보류"),
         ("19", "kairess U-Net 탐지기", "긁힘 오탐 802건(CarDD 43)", "불채택"),
         ("21", "AI Hub 자체 학습 1차", "3만 장 5회, 외부 새 손상 0/18", "보류"),
-        ("22", "AI Hub 자체 학습 2차", "40만 장 15회", "진행 중"),
+        ("22", "AI Hub 자체 학습 2차", "40만 장 15회, 외부 새 손상 3/18", "보류"),
+        ("22", "비슷한 구도로 미세 조정", "작은 손상 재현율 3.0% → 2.9%", "보류"),
     ]
     fig, ax = plt.subplots(figsize=(11, 0.48 * len(rows) + 0.6))
     ax.set_xlim(0, 100)
@@ -149,11 +150,11 @@ def pair_methods():
     save(fig, "03-pair-methods")
 
 
-# 4. 손상 탐지기: docs/reports/19-kairess.md, 21-aihub-yolo.md (JijoJS 공개 벤치마크)
+# 4. 손상 탐지기: docs/reports/19-kairess.md, 22-aihub-yolo-full.md (JijoJS 공개 벤치마크)
 def detectors():
-    models = ["CarDD(현재)", "kairess U-Net", "AI Hub 1차 학습"]
-    recall = {"긁힘": [22 / 379, 25 / 379, 11 / 379], "찌그러짐": [22 / 66, 26 / 66, 0 / 66]}
-    false_pos = [43, 802, 27]
+    models = ["CarDD(현재)", "kairess U-Net", "자체 학습 2차"]
+    recall = {"긁힘": [22 / 379, 25 / 379, 18 / 379], "찌그러짐": [22 / 66, 26 / 66, 5 / 66]}
+    false_pos = [43, 802, 30]
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.6), gridspec_kw={"width_ratios": [1.3, 1]})
     ax = axes[0]
     w = 0.26
@@ -179,21 +180,22 @@ def detectors():
     save(fig, "04-detectors")
 
 
-# 5. 병목: 19·20·21번 외부 평가 세트 B(새 손상 18쌍)
+# 5. 병목: 19·20·21·22번 외부 평가 세트 B(새 손상 18쌍)
 def bottleneck():
-    fig, axes = plt.subplots(2, 1, figsize=(10, 4.6), gridspec_kw={"height_ratios": [4, 2]}, sharex=True)
-    hbars(axes[0], ["CarDD 전체 사진", "CarDD 2×3 조각", "kairess 조각", "AI Hub 1차 조각"], [0, 2, 0, 0],
+    fig, axes = plt.subplots(2, 1, figsize=(10, 5.2), gridspec_kw={"height_ratios": [6, 2]}, sharex=True)
+    hbars(axes[0], ["CarDD 전체 사진", "CarDD 2×3 조각", "kairess 조각", "자체 1차 조각", "자체 2차 조각",
+                    "2차 + 미세 조정 조각"], [0, 2, 0, 0, 3, 2],
           total=18, xmax=18)
     axes[0].set_title("탐지기가 스스로 찾은 새 손상", loc="left")
     hbars(axes[1], ["DINOv2 비교기", "DINOv2 + kairess 비교기"], [16, 17], total=18, highlight=(0, 1), xmax=18)
     axes[1].set_title("정답 위치를 알려 주고 전후만 비교했을 때 맞힌 수", loc="left")
     title(fig, "병목은 비교가 아니라 '작은 손상 찾기'다",
-          "외부 평가 세트: 차 한 면 전체 사진에 실제 손상(차 폭 7–11%)을 붙인 새 손상 18쌍")
+          "외부 평가 세트: 차 한 면 전체 사진에 실제 손상 조각(차 폭 7–11%)을 합성한 새 손상 18쌍")
     fig.tight_layout(rect=(0, 0, 1, 0.9))
     save(fig, "05-bottleneck")
 
 
-# 6. AI Hub 손상 크기: experiments/results/aihub-stats/size_hist.json, 재현율은 21번 보고서
+# 6. AI Hub 손상 크기: experiments/results/aihub-stats/size_hist.json, 재현율은 22번 보고서(시험 25,223장)
 def aihub_size():
     d = json.loads((RESULTS / "aihub-stats" / "size_hist.json").read_text(encoding="utf-8"))
     edges = [e * 100 for e in d["edges"]]
@@ -215,11 +217,11 @@ def aihub_size():
     ax.set_ylabel("손상 비율 %")
     ax.set_xticks([0.01, 0.1, 1, 10, 100], ["0.01", "0.1", "1", "10", "100"])
     ax.set_title(f"AI Hub 학습 라벨 {total:,}개의 손상 크기", loc="left")
-    hbars(axes[1], ["0.5% 미만", "0.5–1%", "1–3%", "3% 이상"], [0.71, 2.70, 4.30, 16.18],
+    hbars(axes[1], ["0.5% 미만", "0.5–1%", "1–3%", "3% 이상"], [2.56, 10.59, 15.80, 34.44],
           highlight=(0,), fmt="{:.1f}%")
-    axes[1].set_title("1차 모델 재현율 (크기별)", loc="left")
+    axes[1].set_title("2차 최종 모델 재현율 (크기별)", loc="left")
     title(fig, "AI Hub 데이터는 근접 사진: 우리 구도에선 손상이 훨씬 작다",
-          "근접 사진의 2% 손상은 차 한 면 전체 사진에서 0.1–0.5% · 1차 모델은 작은 손상을 거의 못 찾음")
+          "근접 사진의 2% 손상은 차 한 면 전체 사진에서 0.1–0.5% · 40만 장을 학습해도 작은 손상은 거의 못 찾음")
     fig.tight_layout(rect=(0, 0, 1, 0.9))
     save(fig, "06-aihub-size")
 

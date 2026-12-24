@@ -239,11 +239,11 @@ EXISTING_MATCH_IOU = <span class="s">0.2</span>
       <div><b>맥락 / 문제</b><p>외부 평가 세트(차 한 면 사진에 실제 손상 조각을 합성한 18곳)에서 CarDD는 0/18. 정답 위치를 알려 주면 전후 비교기는 16–17/18을 맞혔다.</p></div>
       <div><b>대안</b><p>사진을 2×3 조각으로 나눠 탐지(2/18), 공개 분할 모델 kairess(긁힘 오탐 802건), 데이터를 모아 직접 학습</p></div>
       <div><b>선택 + 근거</b><p>AI Hub "차량 파손 이미지" 40만 장으로 YOLOv8 분할을 직접 학습. 데이터가 근접 사진이라 축소 증강으로 손상을 작게 만든다.</p></div>
-      <div><b>효과</b><p>1차(3만 장)는 CarDD보다 낮아 보류. 2차(40만 장, 640px)를 학습 중이며, CarDD를 넘을 때만 서버에 넣는다.</p></div>
+      <div><b>효과</b><p>오탐은 줄었지만 18곳 중 3곳에 그쳤고, 구도를 맞춘 미세 조정도 작은 손상 재현율이 3.0% → 2.9%로 그대로였다. CarDD를 확실히 넘지 못해 서버 모델을 바꾸지 않았다.</p></div>
     </div>
-    <div class="fill"><img src="../assets/charts/05-bottleneck.png" alt="외부 평가 세트에서 탐지기는 0~2/18, 전후 비교기는 16~17/18"></div>
+    <div class="fill"><img src="../assets/charts/05-bottleneck.png" alt="외부 평가 세트에서 탐지기는 0~3/18, 전후 비교기는 16~17/18"></div>
   </div>
-  <footer>근거: docs/reports/19–21 · AI Hub 데이터는 과학기술정보통신부·한국지능정보사회진흥원 지원으로 구축됨<i>8</i></footer>
+  <footer>근거: docs/reports/19–22 · AI Hub 데이터는 과학기술정보통신부·한국지능정보사회진흥원 지원으로 구축됨<i>8</i></footer>
 </section>
 
 <!-- 9. 시연 -->
@@ -299,7 +299,7 @@ EXISTING_MATCH_IOU = <span class="s">0.2</span>
 <!-- 12. 개발 히스토리 -->
 <section class="slide">
   <header><img src="../../web/icons/ribbon.svg" alt=""><b>Was It There?</b><span>개발 히스토리</span></header>
-  <div class="fill"><img src="../assets/charts/01-journey.png" alt="실험 여정 13단계와 채택 여부"></div>
+  <div class="fill"><img src="../assets/charts/01-journey.png" alt="실험 여정 14단계와 채택 여부"></div>
   <footer>보고서 18편: docs/reports/ · 결과 원자료: experiments/results/<i>12</i></footer>
 </section>
 
@@ -337,7 +337,7 @@ EXISTING_MATCH_IOU = <span class="s">0.2</span>
     <div>
       <h2>한계와 다음 단계</h2>
       <ul class="clean">
-        <li>차 전체 사진의 작은 흠집 탐지 — 자체 모델 2차 학습 결과로 판단</li>
+        <li>차 전체 사진의 작은 흠집 탐지 — 40만 장 학습과 구도 맞춤으로도 미해결, 원인 확인 중</li>
         <li>실제 길거리 차량 검증 — 흠집 차량 전후 촬영</li>
         <li>전후 비교 분류기 서버 반영 — 실차 검증 후</li>
         <li>좌우·앞뒤 구분, 반사광 — 촬영 순서와 다시 찍기로 대응</li>
