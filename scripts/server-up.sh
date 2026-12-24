@@ -25,7 +25,8 @@ start() { # 이름, 패턴, 로그, 명령...
   elif [ "$MODE" = "--status" ]; then
     echo "  $name: 꺼짐"
   else
-    (cd "$APP" && setsid nohup "$@" > "$log" 2>&1 < /dev/null &)
+    # 출력 연결을 괄호 전체에 걸고 exec로 바꿔야 중간 bash가 SSH 출력을 잡고 남지 않는다.
+    (cd "$APP" && exec setsid nohup "$@") > "$log" 2>&1 < /dev/null &
     echo "  $name: 시작함"
   fi
 }
